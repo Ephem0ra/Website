@@ -1,0 +1,26 @@
+{
+  "prefix": "task25-before",
+  "subworld_cell_metrics": {
+    "err": "no three devtools"
+  },
+  "tCell": 2.200223941368078,
+  "home_cell_metrics": {
+    "err": "no three devtools"
+  },
+  "fps_scrolling": 4,
+  "hoverProjection": {
+    "err": "no three devtools"
+  },
+  "clickNav": {
+    "toUrl": "http://localhost:3001/",
+    "ok": false,
+    "clicked": false
+  },
+  "home_enterprise_metrics": {
+    "err": "no three devtools"
+  },
+  "mobile390": {
+    "scrollWidth": 390,
+    "innerWidth": 390
+  }
+}

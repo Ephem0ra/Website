@@ -1,0 +1,23 @@
+import { chromium } from "file:///Users/mimiai/ephemora-site-v2-atlas/node_modules/playwright-core/index.mjs";
+import { existsSync } from "node:fs";
+const EXES=["/Users/mimiai/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing","/Users/mimiai/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell"];
+const browser = await chromium.launch({ executablePath: EXES.find(existsSync), args:["--no-sandbox","--use-gl=swiftshader","--enable-unsafe-swiftshader"] });
+const page = await browser.newPage({ viewport:{width:900,height:600} });
+page.setDefaultTimeout(60000);
+const errs=[];
+page.on("console", m=>{ if(m.type()==="error") errs.push(m.text().slice(0,300)); });
+page.on("pageerror", e=>errs.push("PAGEERROR: "+String(e).slice(0,400)));
+await page.addInitScript(()=>{
+  window.__three_objs=[];
+  window.__THREE_DEVTOOLS__={ dispatchEvent:(e)=>{ if(e&&e.detail) window.__three_objs.push(e.detail); } };
+});
+await page.goto("http://localhost:3001/",{waitUntil:"domcontentloaded"});
+await page.waitForSelector("#paper-cover button:not([disabled])",{timeout:60000});
+await page.click("#paper-cover button:not([disabled])");
+await page.keyboard.press("Enter");
+await page.waitForTimeout(12000);
+console.log("OBJS", await page.evaluate(()=> (window.__three_objs||[]).map(o=> o.type||(o.isWebGLRenderer?"WEBGLRenderer":o.isScene?"Scene":o.isCamera?"Camera":"obj")).slice(0,40)));
+console.log("CANVASES", await page.evaluate(()=>[...document.querySelectorAll("canvas")].map(c=>{const r=c.getBoundingClientRect();return {w:Math.round(r.width),h:Math.round(r.height),vis:getComputedStyle(c).display,op:getComputedStyle(c).opacity};})));
+console.log("RAF_TEST", await page.evaluate(()=>new Promise(res=>{let n=0;const t0=performance.now();const l=()=>{if(++n<30)requestAnimationFrame(l);else res(n/((performance.now()-t0)/1000));};requestAnimationFrame(l);})));
+console.log("ERRS", JSON.stringify(errs.slice(0,8),null,1));
+await browser.close();

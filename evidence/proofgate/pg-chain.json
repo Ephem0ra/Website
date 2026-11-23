@@ -1,0 +1,27 @@
+{
+  "verified": true,
+  "checks": {
+    "receiptPresent": "pass",
+    "receiptPayload": "pass",
+    "releaseTxDumpPresent": "pass",
+    "releaseMethod": "pass",
+    "releaseSigner": "pass",
+    "releaseContract": "pass",
+    "releaseJobBinding": "pass",
+    "releaseDigestMatchesReceipt": "pass",
+    "releaseSucceeded": "pass",
+    "createTxDumpPresent": "pass",
+    "createMethod": "pass",
+    "createSigner": "pass",
+    "createContract": "pass",
+    "createJobBinding": "pass",
+    "createBeneficiary": "pass",
+    "createDeposit": "pass",
+    "refundTxDumpPresent": "pass",
+    "refundMethod": "pass",
+    "refundSigner": "pass",
+    "refundIsSeparateJob": "pass",
+    "refundSucceeded": "pass"
+  },
+  "errors": []
+}

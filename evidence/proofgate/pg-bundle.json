@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "cellSigner": "pass",
+    "envelopeShape": "pass",
+    "evidenceDigest": "pass",
+    "freshness": "pass",
+    "inputDigest": "pass",
+    "jobBinding": "pass",
+    "outputDigest": "pass",
+    "receiptDecision": "pass",
+    "receiptSchema": "pass",
+    "receiptShape": "pass",
+    "receiptSignature": "pass",
+    "reportBinding": "pass",
+    "reportId": "pass",
+    "reportStatus": "pass",
+    "schema": "pass",
+    "signature": "pass",
+    "tenantBinding": "pass"
+  },
+  "errors": [],
+  "verified": true
+}

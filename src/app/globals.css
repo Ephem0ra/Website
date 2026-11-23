@@ -1,26 +1,249 @@
 @import "tailwindcss";
 
+/* EPHEMØRA · The Paper World — subject-derived kraft palette (carried from the
+   Living Paper Atlas tokens). Cool paper field, near-black graphite, one functional red signal.
+   Micro-interaction utilities live at the foot of this file. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --c-paper: #E9E7E2;
+  --c-paper-warm: #D9D8D3;
+  --c-paper-shade: #AEB4BB;
+  --c-paper-deep: #7E858D;
+  --c-carbon: #0A0C0F;
+  --c-carbon-raised: #1A1E24;
+  --c-ink-soft: #2A2E33;
+  --c-ash: #9AA0A6;
+  --c-rule: #5A6068;
+  --c-red-ink: #B32F22;   /* the thread · sealing wax — AA on cool paper (5.08:1) */
+  --c-ember: #e8543f;     /* the Ø · pull highlight */
+  --c-cobalt: #2f6fed;    /* electric cobalt · the technical accent */
+  --c-amber: #f0b45e;     /* light at a folded edge */
+  --c-sage: #5c7a52;
+  --c-slate: #4a6d8c;
+  --c-clay: #b5651d;
+  --background: var(--c-paper-warm);
+  --foreground: var(--c-carbon);
 }
 
 @theme inline {
+  --color-paper: var(--c-paper);
+  --color-paper-warm: var(--c-paper-warm);
+  --color-paper-shade: var(--c-paper-shade);
+  --color-paper-deep: var(--c-paper-deep);
+  --color-carbon: var(--c-carbon);
+  --color-carbon-raised: var(--c-carbon-raised);
+  --color-ink-soft: var(--c-ink-soft);
+  --color-ash: var(--c-ash);
+  --color-rule: var(--c-rule);
+  --color-red-ink: var(--c-red-ink);
+  --color-ember: var(--c-ember);
+  --color-cobalt: var(--c-cobalt);
+  --color-amber: var(--c-amber);
+  --color-sage: var(--c-sage);
+  --color-slate: var(--c-slate);
+  --color-clay: var(--c-clay);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), sans-serif;
+  --font-serif: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Font baselines in @layer base (lower priority than next/font's unlayered variable
+   class on <html>): when the hashed class is present it wins; if a Turbopack dev chunk
+   drops it, these still resolve to the real loaded families instead of an empty var. */
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --font-inter: "Inter", system-ui, sans-serif;
+    --font-inter-tight: "Inter Tight", "Inter", sans-serif;
+    --font-plex-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --font-fraunces: "Fraunces", "Iowan Old Style", Georgia, serif;
   }
 }
 
+html { color-scheme: light; }
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--c-red-ink); color: var(--c-paper); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* custom paper cursor */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+.cursor-ring { transition: border-color 0.25s ease, background-color 0.25s ease; will-change: transform; }
+.cursor-ring.cursor-active { border-color: rgba(139, 30, 20, 0.85); background: rgba(139, 30, 20, 0.07); }
+/* nav underline draws in like a thread */
+/* task-17 G2 (ux.md): ≥44×44 hit areas for header/contact/footer tap targets.
+   Gated to coarse pointers AND to phone widths (width gate lets emulated-mobile
+   QA measure the same boxes); desktop (fine pointer, ≥768px) stays untouched. */
+@media (pointer: coarse), (max-width: 767px) {
+  .tap-ok { display: inline-flex; align-items: center; min-inline-size: 44px; min-block-size: 44px; }
+  /* task-18: the keyboard-twin button inside zone cards (SheetControl) predates
+     .tap-ok and sits in a file outside this task's write scope — enforce the
+     same 44px floor where it is hosted instead. */
+  [data-kind="card"] button { min-inline-size: 44px; min-block-size: 44px; }
+}
+.nav-link { position: relative; }
+.nav-link::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 100%; background: var(--c-red-ink); transform: scaleX(0); transform-origin: left; transition: transform .34s cubic-bezier(.22,.61,.36,1); }
+@media (hover:hover) and (pointer:fine) { .nav-link:hover::after { transform: scaleX(1); } }
+/* hero words fold up like paper */
+.word-fold { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
+/* branded focus ring — the red thread on kraft, not the UA default blue.
+   Only keyboard-focusable controls (tabindex=0); programmatic focus anchors
+   (tabindex=-1, e.g. the hero h1 focus-move target) must never show a ring. */
+a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
+  outline: 2px solid var(--c-red-ink);
+  outline-offset: 3px;
+}
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
+
+/* ——— paper-tactile micro-interactions ——— */
+/* paper lift — rises off the page, settles back */
+.lift-hover { transition: transform .3s cubic-bezier(.22,.61,.36,1), box-shadow .3s ease; }
+@media (hover:hover) and (pointer:fine) {
+  .lift-hover:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgba(21,18,15,.45); }
+}
+/* lift + press on one control: a single shared settle easing */
+.lift-hover.btn-press { transition: transform .24s cubic-bezier(.22,.61,.36,1), box-shadow .24s ease, background-color .2s ease, color .2s ease; }
+/* pressed paper — a thumbprint dip, declared after .lift-hover so :active wins */
+.btn-press { transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, background-color .2s ease, border-color .2s ease, color .2s ease; }
+.btn-press:active { transform: translateY(1px) scale(.985); box-shadow: inset 0 2px 6px rgba(21,18,15,.38); }
+/* ink-bleed link — the red thread seeps in from the left */
+.link-ink { position: relative; transition: color .25s ease; }
+.link-ink::after { content: ""; position: absolute; left: 0; bottom: -3px; height: 1px; width: 100%; background: var(--c-red-ink); transform: scaleX(0); transform-origin: left; transition: transform .32s cubic-bezier(.22,.61,.36,1); }
+@media (hover:hover) and (pointer:fine) {
+  .link-ink:hover { color: var(--c-red-ink); }
+  .link-ink:hover::after { transform: scaleX(1); }
+}
+/* family index — the current page carries a red-ink thread marker */
+.link-index { position: relative; padding-left: 16px; }
+.link-index::before { content: ""; position: absolute; left: 0; top: 50%; width: 10px; height: 2px; margin-top: -1px; background: var(--c-red-ink); opacity: 0; transform: scaleX(0); transform-origin: left; transition: opacity .25s ease, transform .25s cubic-bezier(.22,.61,.36,1); }
+.link-index[aria-current="page"]::before { opacity: 1; transform: scaleX(1); }
+/* paper unfold — a slight fold-back layered on the GSAP translate. Uses the
+   independent `rotate` property so it composes with GSAP's transform instead
+   of fighting it (a competing opacity/transform animation would double-fire). */
+.paper-unfold { transform-origin: 50% 100%; animation: paper-unfold .7s cubic-bezier(.22,.61,.36,1) both; }
+@keyframes paper-unfold { from { rotate: x -10deg; } to { rotate: x 0deg; } }
+
+/* keyboard focus draws the same thread underline as hover (outside the
+   hover-only @media queries, so it applies whenever :focus-visible matches) */
+.nav-link:focus-visible::after, .link-ink:focus-visible::after { transform: scaleX(1); }
+
+/* ——— envelope: pure-CSS origami on the contact cards ——— */
+/* Flaps are triangles clipped to the fold edges; open = rotated back out of
+   sight, closed = flat over the body. Transform/opacity only, so folding never
+   moves layout. `.group` is the contact card, so hover and keyboard focus
+   (focus-within) both drive it. */
+.env { position: relative; width: 100%; max-width: 120px; aspect-ratio: 5 / 4; perspective: 640px; }
+.env__body {
+  position: absolute; inset: 0; border-radius: 3px;
+  border: 1px solid var(--c-rule); background: var(--c-paper-warm);
+  box-shadow: 0 10px 24px -16px rgba(21,18,15,.5);
+}
+.env__flap {
+  position: absolute; background: var(--c-paper);
+  transition: transform .5s cubic-bezier(.22,.61,.36,1);
+  will-change: transform;
+}
+.env__flap--top {
+  inset: 0 0 50% 0; clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0; transform: rotateX(166deg); transition-delay: 0ms;
+}
+.env__flap--right {
+  inset: 0 0 0 50%; clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  transform-origin: 100% 50%; transform: rotateY(-166deg); transition-delay: 90ms;
+}
+.env__flap--left {
+  inset: 0 50% 0 0; clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform-origin: 0 50%; transform: rotateY(166deg); transition-delay: 180ms;
+}
+.env__flap--bottom {
+  inset: 50% 0 0 0; clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 100%; transform: rotateX(-166deg); transition-delay: 270ms;
+  background: var(--c-paper-shade);
+}
+.env__seal {
+  position: absolute; left: 50%; top: 50%; width: 14px; height: 14px;
+  margin: -7px 0 0 -7px; border-radius: 9999px; background: var(--c-red-ink);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.35);
+}
+/* fold in, one flap after another */
+.group:hover .env__flap, .group:focus-within .env__flap { transform: rotateX(0deg) rotateY(0deg); }
+/* reduced motion: already folded, static, no transition — same readable card */
+@media (prefers-reduced-motion: reduce) {
+  .btn-press:active, .lift-hover:hover { transform: none !important; }
+  .paper-unfold { animation: none !important; }
+  /* underline still reads as ink, just without the draw */
+  .link-ink:hover::after, .nav-link:hover::after { transform: scaleX(1); }
+  .env__flap { transition: none; transform: rotateX(0deg) rotateY(0deg); }
+}
+/* task-18 rebuild nudge 1795409436 */
+
+/* ── ThreadRail (task-21, motion.md §1) ────────────────────────────────────
+   Unlayered on purpose: these rules must beat Tailwind utilities (house
+   cascade pattern, cf. .tap-ok above). Replaces the old bottom progress bar
+   and zone chip; the rail itself is static CSS — tab/fills are GSAP-driven
+   from page.tsx and respect journey.reduced there. */
+.thread-rail__ground {
+  position: absolute; left: 50%; top: 96px; bottom: 56px; width: 12px;
+  margin-left: -6px; background: rgb(233 231 226 / 0.08);
+}
+.thread-rail__track {
+  position: absolute; left: 50%; top: 96px; bottom: 56px; width: 2px;
+  margin-left: -1px; background: var(--c-red-ink);
+}
+.thread-rail__node {
+  position: absolute; right: 0; width: 44px; height: 44px; /* WCAG 2.5.5 */
+  margin-top: -22px; display: flex; align-items: center; justify-content: center;
+  background: transparent; border: 0; padding: 0; cursor: pointer;
+}
+.thread-rail__dot {
+  position: relative; width: 8px; height: 8px; border-radius: 9999px; /* Ø8 visual */
+  background: var(--c-paper); border: 1px solid rgb(179 47 34 / 0.6);
+  display: block; will-change: transform;
+}
+.thread-rail__fill {
+  position: absolute; inset: 0; border-radius: 9999px; background: var(--c-red-ink);
+  transform: scaleX(0.2); transform-origin: left center; will-change: transform;
+}
+.thread-rail__tab {
+  position: absolute; top: 0; left: 50%; width: 12px; height: 24px; /* paper roll 12×24 */
+  margin-left: -6px; border-radius: 2px; background: var(--c-paper);
+  box-shadow: 0 2px 6px rgb(10 12 15 / 0.35); cursor: grab; touch-action: none;
+}
+.thread-rail__tab:active { cursor: grabbing; }
+.thread-rail__cap {
+  position: absolute; left: 0; right: 0; top: 0; height: 4px; /* drawn top cap */
+  border-top: 1px solid rgb(90 96 104 / 0.55); border-radius: 2px 2px 0 0;
+  background: linear-gradient(to bottom, rgb(90 96 104 / 0.28), rgb(90 96 104 / 0));
+}
+.thread-rail__readout {
+  position: absolute; top: 0; right: 52px; display: flex; flex-direction: column;
+  gap: 2px; max-width: 240px; white-space: nowrap; padding: 5px 8px;
+  border: 1px solid var(--c-rule); border-radius: 2px; background: rgb(233 231 226 / 0.92);
+  font-family: var(--font-mono), ui-monospace, monospace; text-transform: uppercase;
+  letter-spacing: 0.18em; color: var(--c-ink-soft);
+}
+.thread-rail__name { font-size: 10px; line-height: 1.2; }
+.thread-rail__status { font-size: 9px; line-height: 1.25; color: var(--c-rule); }
+/* coarse pointers / small screens: the 44px targets above are the gate itself,
+   but keep them locked even if a utility shrinks them (cf. .tap-ok) */
+@media (pointer: coarse), (max-width: 767px) {
+  .thread-rail__node { min-width: 44px; min-height: 44px; }
+}
+/* task-21 PL follow-up (<md): the floating readout card would cover body copy
+   beside the fixed rail, and the 44px rail gutter would eat the text column.
+   Readout hides below md (tab keeps aria-valuetext, nodes keep zone names in
+   aria-label); main + footer get a right gutter so copy never sits under the
+   thread/tab column. Rebuild trigger. */
+@media (max-width: 767px) {
+  .thread-rail__readout { display: none; }
+  main#top,
+  footer { padding-right: 44px; }
 }

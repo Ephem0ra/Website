@@ -1,0 +1,18 @@
+subworld_cell_metrics {"glTriangles":15704,"glCalls":114,"sceneTriangles":35178,"meshes":171,"dpr":1}
+shot task25-after-world-cell.png
+shot task25-after-world-enterprise.png
+shot task25-after-world-proofgate.png
+home_cell_metrics {"glTriangles":37694,"glCalls":10,"sceneTriangles":23424,"meshes":6,"dpr":1}
+shot task25-after-home-cell.png t= 2.200223941368078
+fps_scrolling 2
+hoverProof_cell {"err":"no handler groups"}
+hoverProof_cell {"err":"no handler groups"}
+home_enterprise_metrics {"glTriangles":37694,"glCalls":10,"sceneTriangles":23424,"meshes":6,"dpr":1}
+hoverProof_enterprise {"err":"no handler groups"}
+hoverProof_enterprise {"err":"no handler groups"}
+shot task25-after-home-proofgate-run.png
+shot task25-after-home-proofgate.png
+shot task25-after-reduced-motion.png
+mobile390 {"scrollWidth":390,"innerWidth":390}
+REPORT {"prefix":"task25-after","subworld_cell_metrics":{"glTriangles":15704,"glCalls":114,"sceneTriangles":35178,"meshes":171,"dpr":1},"tCell":2.200223941368078,"home_cell_metrics":{"glTriangles":37694,"glCalls":10,"sceneTriangles":23424,"meshes":6,"dpr":1},"fps_scrolling":2,"hoverProof_cell":{"err":"no handler groups"},"clickNav_cell":{"ok":false},"tEnterprise":7.199714983713355,"home_enterprise_metrics":{"glTriangles":37694,"glCalls":10,"sceneTriangles":23424,"meshes":6,"dpr":1},"hoverProof_enterprise":{"err":"no handler groups"},"clickNav_enterprise":{"ok":false},"mobile390":{"scrollWidth":390,"innerWidth":390}}
+done

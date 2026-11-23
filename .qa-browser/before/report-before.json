@@ -1,0 +1,2252 @@
+{
+  "meta": {
+    "BASE": "http://127.0.0.1:3001",
+    "at": "2026-11-23T00:15:47.218Z"
+  },
+  "pages": {
+    "/": {
+      "consoleErrors": 0,
+      "scroll": {
+        "H": 10373,
+        "vh": 900,
+        "reveals": 9,
+        "maxVisible": 1,
+        "maxProgress": 0,
+        "zones": [
+          "01 · HERO",
+          "02 · VISION",
+          "03 · CELL",
+          "04 · EPHE",
+          "05 · OMEGA",
+          "06 · SKYLINE",
+          "07 · PROOFGATE",
+          "08 · ENTERPRISE",
+          "09 · THREAD"
+        ]
+      },
+      "clickables": [
+        {
+          "tag": "a",
+          "text": "EPHEMØRA",
+          "href": "#top",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 40,
+          "y": 20,
+          "w": 93,
+          "h": 28,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "VISION",
+          "href": "#vision",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1082,
+          "y": 26,
+          "w": 50,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "PRODUCTS",
+          "href": "#products",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1160,
+          "y": 26,
+          "w": 67,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "COMPANY",
+          "href": "#company",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1255,
+          "y": 26,
+          "w": 59,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "CONTACT",
+          "href": "#contact",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1341,
+          "y": 26,
+          "w": 59,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Skip to content",
+          "href": "#top",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": -1,
+          "y": -1,
+          "w": 1,
+          "h": 1,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Cell AVAILABLE A sealed room for untrusted code.",
+          "href": "/world/cell",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 208,
+          "y": 8278,
+          "w": 333,
+          "h": 161,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "EPHE IN DEVELOPMENT An AI assistant that keeps t",
+          "href": "/world/ephe",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 553,
+          "y": 8278,
+          "w": 333,
+          "h": 161,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ØMEGA OPEN SOURCE A method that makes AI agents ",
+          "href": "/world/omega",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 899,
+          "y": 8278,
+          "w": 333,
+          "h": 161,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Skyline OPEN SOURCE A codebase you can walk like",
+          "href": "/world/skyline",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 208,
+          "y": 8450,
+          "w": 333,
+          "h": 161,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ProofGate TESTNET PROTOTYPE An agent gets paid o",
+          "href": "/world/proofgate",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 553,
+          "y": 8450,
+          "w": 333,
+          "h": 161,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Ephemora Enterprise NOT RELEASED One governed pi",
+          "href": "/world/enterprise",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 899,
+          "y": 8450,
+          "w": 333,
+          "h": 161,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "START THE CONVERSATION →",
+          "href": "mailto:ephem0ra@proton.me?subject=Investor%20%E2%80%94%20the%20ephemeral%20era",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 237,
+          "y": 9954,
+          "w": 208,
+          "h": 33,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "BECOME A DESIGN PARTNER →",
+          "href": "mailto:ephem0ra@proton.me?subject=Design%20partner",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 586,
+          "y": 9954,
+          "w": 217,
+          "h": 33,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "TELL US YOUR USE CASE →",
+          "href": "mailto:ephem0ra@proton.me?subject=Builder%20%E2%80%94%20use%20case",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 936,
+          "y": 9913,
+          "w": 200,
+          "h": 33,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "GET CELL",
+          "href": "https://pypi.org/project/ephemora-cell/",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 936,
+          "y": 9954,
+          "w": 67,
+          "h": 33,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ephem0ra@proton.me",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 918,
+          "y": 10104,
+          "w": 314,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "GITHUB",
+          "href": "https://github.com/MichaelS1011",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 564,
+          "y": 10292,
+          "w": 50,
+          "h": 33,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "VISION",
+          "href": "#vision",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 638,
+          "y": 10292,
+          "w": 50,
+          "h": 33,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "CONTACT",
+          "href": "#contact",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 712,
+          "y": 10292,
+          "w": 59,
+          "h": 33,
+          "visible": true
+        }
+      ],
+      "nav_Vision": {
+        "from": 0,
+        "to": 900,
+        "moved": true
+      },
+      "nav_Products": {
+        "from": 0,
+        "to": 1800,
+        "moved": true
+      },
+      "nav_Company": {
+        "from": 0,
+        "to": 8595,
+        "moved": true
+      },
+      "nav_Contact": {
+        "from": 0,
+        "to": 9170,
+        "moved": true
+      },
+      "familyLink": {
+        "ok": false
+      },
+      "links": {
+        "ext": [
+          {
+            "href": "https://pypi.org/project/ephemora-cell/",
+            "rel": "noopener noreferrer"
+          }
+        ],
+        "mailCount": 5,
+        "mailSample": [
+          "mailto:ephem0ra@proton.me",
+          "mailto:ephem0ra@proton.me?subject=Investor%20%E2%80%94%20the",
+          "mailto:ephem0ra@proton.me?subject=Design%20partner"
+        ]
+      },
+      "sheetPhase": "running",
+      "sheetHandoff": {
+        "ok": true,
+        "url": "http://127.0.0.1:3001/world/cell"
+      }
+    },
+    "/world/cell": {
+      "consoleErrors": 0,
+      "scroll": {
+        "H": 5495,
+        "vh": 900,
+        "reveals": 9,
+        "maxVisible": 9,
+        "maxProgress": 0,
+        "zones": []
+      },
+      "clickables": [
+        {
+          "tag": "a",
+          "text": "← THE PAPER WORLD",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 40,
+          "y": 26,
+          "w": 150,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "EPHEMØRA",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1307,
+          "y": 20,
+          "w": 93,
+          "h": 28,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Install from PyPI →",
+          "href": "https://pypi.org/project/ephemora-cell/",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 508,
+          "w": 179,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Read the source →",
+          "href": "https://github.com/MichaelS1011/ephemora-cell",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 255,
+          "y": 508,
+          "w": 182,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "button",
+          "text": "a polite job",
+          "href": null,
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 2339,
+          "w": 105,
+          "h": 31,
+          "visible": true
+        },
+        {
+          "tag": "button",
+          "text": "a greedy job",
+          "href": null,
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 214,
+          "y": 2339,
+          "w": 105,
+          "h": 31,
+          "visible": true
+        },
+        {
+          "tag": "button",
+          "text": "Run",
+          "href": null,
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 2628,
+          "w": 66,
+          "h": 42,
+          "visible": true
+        },
+        {
+          "tag": "button",
+          "text": "Reset",
+          "href": null,
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 179,
+          "y": 2628,
+          "w": 80,
+          "h": 42,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Install from PyPI →",
+          "href": "https://pypi.org/project/ephemora-cell/",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 4717,
+          "w": 179,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Read the source →",
+          "href": "https://github.com/MichaelS1011/ephemora-cell",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 255,
+          "y": 4717,
+          "w": 182,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "← BACK TO THE PAPER WORLD",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 64,
+          "y": 4795,
+          "w": 217,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "PREVIOUS ← Ephemora Enterprise",
+          "href": "/world/enterprise",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 5094,
+          "w": 173,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "NEXT EPHE →",
+          "href": "/world/ephe",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 542,
+          "y": 5094,
+          "w": 61,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Cell",
+          "href": "/world/cell",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 5179,
+          "w": 45,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "EPHE",
+          "href": "/world/ephe",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 166,
+          "y": 5179,
+          "w": 45,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ØMEGA",
+          "href": "/world/omega",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 231,
+          "y": 5179,
+          "w": 52,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Skyline",
+          "href": "/world/skyline",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 303,
+          "y": 5179,
+          "w": 66,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ProofGate",
+          "href": "/world/proofgate",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 389,
+          "y": 5179,
+          "w": 81,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Ephemora Enterprise",
+          "href": "/world/enterprise",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 5231,
+          "w": 153,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ephem0ra@proton.me",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 603,
+          "y": 5435,
+          "w": 119,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "button",
+          "text": "Ø Open evidence inspector PROOF",
+          "href": null,
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1356,
+          "y": 812,
+          "w": 64,
+          "h": 64,
+          "visible": true
+        }
+      ],
+      "ctas": [
+        {
+          "tag": "a",
+          "text": "Install from PyPI →",
+          "href": "https://pypi.org/project/ephemora-cell/",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 508,
+          "w": 179,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Read the source →",
+          "href": "https://github.com/MichaelS1011/ephemora-cell",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 255,
+          "y": 508,
+          "w": 182,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Install from PyPI →",
+          "href": "https://pypi.org/project/ephemora-cell/",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 4717,
+          "w": 179,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Read the source →",
+          "href": "https://github.com/MichaelS1011/ephemora-cell",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 255,
+          "y": 4717,
+          "w": 182,
+          "h": 46,
+          "visible": true
+        }
+      ],
+      "evidence": {
+        "open": true,
+        "focusIn": {
+          "tag": "BUTTON",
+          "inDialog": true
+        },
+        "closed": true,
+        "focusBack": "Evidence for cell: 8 of 8 attack vectors blocked — and every run leaves a signed receipt"
+      },
+      "nav": {
+        "back": "/",
+        "family": [
+          "/world/enterprise",
+          "/world/ephe",
+          "/world/cell",
+          "/world/omega",
+          "/world/skyline",
+          "/world/proofgate"
+        ]
+      },
+      "nextNav": {
+        "ok": true,
+        "url": "http://127.0.0.1:3001/world/cell"
+      },
+      "cellRunDemo": {
+        "reachedFinal": true,
+        "waxLink": 1
+      }
+    },
+    "/world/ephe": {
+      "consoleErrors": 0,
+      "scroll": {
+        "H": 4902,
+        "vh": 900,
+        "reveals": 8,
+        "maxVisible": 8,
+        "maxProgress": 0,
+        "zones": []
+      },
+      "clickables": [
+        {
+          "tag": "a",
+          "text": "← THE PAPER WORLD",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 40,
+          "y": 26,
+          "w": 150,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "EPHEMØRA",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1307,
+          "y": 20,
+          "w": 93,
+          "h": 28,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "View source →",
+          "href": "https://github.com/bemlerlabs/ephe",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 508,
+          "w": 154,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Talk to us →",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 230,
+          "y": 508,
+          "w": 137,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "View source →",
+          "href": "https://github.com/bemlerlabs/ephe",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 4123,
+          "w": 154,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Talk to us →",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 230,
+          "y": 4123,
+          "w": 137,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "← BACK TO THE PAPER WORLD",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 64,
+          "y": 4201,
+          "w": 217,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "PREVIOUS ← Cell",
+          "href": "/world/cell",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 4501,
+          "w": 61,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "NEXT ØMEGA →",
+          "href": "/world/omega",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 525,
+          "y": 4501,
+          "w": 78,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Cell",
+          "href": "/world/cell",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 4586,
+          "w": 45,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "EPHE",
+          "href": "/world/ephe",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 166,
+          "y": 4586,
+          "w": 45,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ØMEGA",
+          "href": "/world/omega",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 231,
+          "y": 4586,
+          "w": 52,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Skyline",
+          "href": "/world/skyline",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 303,
+          "y": 4586,
+          "w": 66,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ProofGate",
+          "href": "/world/proofgate",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 389,
+          "y": 4586,
+          "w": 81,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Ephemora Enterprise",
+          "href": "/world/enterprise",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 4638,
+          "w": 153,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ephem0ra@proton.me",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 603,
+          "y": 4841,
+          "w": 119,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "button",
+          "text": "Ø Open evidence inspector PROOF",
+          "href": null,
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1356,
+          "y": 812,
+          "w": 64,
+          "h": 64,
+          "visible": true
+        }
+      ],
+      "ctas": [
+        {
+          "tag": "a",
+          "text": "View source →",
+          "href": "https://github.com/bemlerlabs/ephe",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 508,
+          "w": 154,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "View source →",
+          "href": "https://github.com/bemlerlabs/ephe",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 4123,
+          "w": 154,
+          "h": 46,
+          "visible": true
+        }
+      ],
+      "evidence": {
+        "open": true,
+        "focusIn": {
+          "tag": "BUTTON",
+          "inDialog": true
+        },
+        "closed": true,
+        "focusBack": "Evidence for ephe: In development — no public run evidence yet"
+      },
+      "nav": {
+        "back": "/",
+        "family": [
+          "/world/cell",
+          "/world/omega",
+          "/world/ephe",
+          "/world/skyline",
+          "/world/proofgate",
+          "/world/enterprise"
+        ]
+      },
+      "nextNav": {
+        "ok": true,
+        "url": "http://127.0.0.1:3001/world/ephe"
+      }
+    },
+    "/world/omega": {
+      "consoleErrors": 0,
+      "scroll": {
+        "H": 4902,
+        "vh": 900,
+        "reveals": 8,
+        "maxVisible": 8,
+        "maxProgress": 0,
+        "zones": []
+      },
+      "clickables": [
+        {
+          "tag": "a",
+          "text": "← THE PAPER WORLD",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 40,
+          "y": 26,
+          "w": 150,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "EPHEMØRA",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1307,
+          "y": 20,
+          "w": 93,
+          "h": 28,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "View on GitHub →",
+          "href": "https://github.com/MichaelS1011/0mega-Modus",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 493,
+          "w": 175,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "View on GitHub →",
+          "href": "https://github.com/MichaelS1011/0mega-Modus",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 4124,
+          "w": 175,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "← BACK TO THE PAPER WORLD",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 64,
+          "y": 4200,
+          "w": 217,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "PREVIOUS ← EPHE",
+          "href": "/world/ephe",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 4501,
+          "w": 61,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "NEXT Skyline →",
+          "href": "/world/skyline",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 529,
+          "y": 4501,
+          "w": 74,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Cell",
+          "href": "/world/cell",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 4586,
+          "w": 45,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "EPHE",
+          "href": "/world/ephe",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 166,
+          "y": 4586,
+          "w": 45,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ØMEGA",
+          "href": "/world/omega",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 231,
+          "y": 4586,
+          "w": 52,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Skyline",
+          "href": "/world/skyline",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 303,
+          "y": 4586,
+          "w": 66,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ProofGate",
+          "href": "/world/proofgate",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 389,
+          "y": 4586,
+          "w": 81,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Ephemora Enterprise",
+          "href": "/world/enterprise",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 4638,
+          "w": 153,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ephem0ra@proton.me",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 603,
+          "y": 4841,
+          "w": 119,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "button",
+          "text": "Ø Open evidence inspector PROOF",
+          "href": null,
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1356,
+          "y": 812,
+          "w": 64,
+          "h": 64,
+          "visible": true
+        }
+      ],
+      "ctas": [
+        {
+          "tag": "a",
+          "text": "View on GitHub →",
+          "href": "https://github.com/MichaelS1011/0mega-Modus",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 493,
+          "w": 175,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "View on GitHub →",
+          "href": "https://github.com/MichaelS1011/0mega-Modus",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 4124,
+          "w": 175,
+          "h": 44,
+          "visible": true
+        }
+      ],
+      "evidence": {
+        "open": true,
+        "focusIn": {
+          "tag": "BUTTON",
+          "inDialog": true
+        },
+        "closed": true,
+        "focusBack": "Evidence for omega: Seven functions, one rule: never claim what you did not verify"
+      },
+      "nav": {
+        "back": "/",
+        "family": [
+          "/world/ephe",
+          "/world/skyline",
+          "/world/cell",
+          "/world/omega",
+          "/world/proofgate",
+          "/world/enterprise"
+        ]
+      },
+      "nextNav": {
+        "ok": true,
+        "url": "http://127.0.0.1:3001/world/omega"
+      }
+    },
+    "/world/skyline": {
+      "consoleErrors": 0,
+      "scroll": {
+        "H": 4902,
+        "vh": 900,
+        "reveals": 8,
+        "maxVisible": 8,
+        "maxProgress": 0,
+        "zones": []
+      },
+      "clickables": [
+        {
+          "tag": "a",
+          "text": "← THE PAPER WORLD",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 40,
+          "y": 26,
+          "w": 150,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "EPHEMØRA",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1307,
+          "y": 20,
+          "w": 93,
+          "h": 28,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "View source →",
+          "href": "https://github.com/MichaelS1011/ephemora-skyline",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 508,
+          "w": 154,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Talk to us →",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 230,
+          "y": 508,
+          "w": 137,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "View source →",
+          "href": "https://github.com/MichaelS1011/ephemora-skyline",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 4140,
+          "w": 154,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Talk to us →",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 230,
+          "y": 4140,
+          "w": 137,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "← BACK TO THE PAPER WORLD",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 64,
+          "y": 4218,
+          "w": 217,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "PREVIOUS ← ØMEGA",
+          "href": "/world/omega",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 4517,
+          "w": 78,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "NEXT ProofGate →",
+          "href": "/world/proofgate",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 508,
+          "y": 4517,
+          "w": 95,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Cell",
+          "href": "/world/cell",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 4602,
+          "w": 45,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "EPHE",
+          "href": "/world/ephe",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 166,
+          "y": 4602,
+          "w": 45,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ØMEGA",
+          "href": "/world/omega",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 231,
+          "y": 4602,
+          "w": 52,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Skyline",
+          "href": "/world/skyline",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 303,
+          "y": 4602,
+          "w": 66,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ProofGate",
+          "href": "/world/proofgate",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 389,
+          "y": 4602,
+          "w": 81,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Ephemora Enterprise",
+          "href": "/world/enterprise",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 4654,
+          "w": 153,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ephem0ra@proton.me",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 603,
+          "y": 4841,
+          "w": 119,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "button",
+          "text": "Ø Open evidence inspector PROOF",
+          "href": null,
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1356,
+          "y": 812,
+          "w": 64,
+          "h": 64,
+          "visible": true
+        }
+      ],
+      "ctas": [
+        {
+          "tag": "a",
+          "text": "View source →",
+          "href": "https://github.com/MichaelS1011/ephemora-skyline",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 508,
+          "w": 154,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "View source →",
+          "href": "https://github.com/MichaelS1011/ephemora-skyline",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 4140,
+          "w": 154,
+          "h": 46,
+          "visible": true
+        }
+      ],
+      "evidence": {
+        "open": true,
+        "focusIn": {
+          "tag": "BUTTON",
+          "inDialog": true
+        },
+        "closed": true,
+        "focusBack": "Evidence for skyline: A real 3D city rendered by the app — and a classroom mode that ships with it"
+      },
+      "nav": {
+        "back": "/",
+        "family": [
+          "/world/omega",
+          "/world/proofgate",
+          "/world/cell",
+          "/world/ephe",
+          "/world/skyline",
+          "/world/enterprise"
+        ]
+      },
+      "nextNav": {
+        "ok": true,
+        "url": "http://127.0.0.1:3001/world/skyline"
+      }
+    },
+    "/world/proofgate": {
+      "consoleErrors": 0,
+      "scroll": {
+        "H": 4902,
+        "vh": 900,
+        "reveals": 8,
+        "maxVisible": 8,
+        "maxProgress": 0,
+        "zones": []
+      },
+      "clickables": [
+        {
+          "tag": "a",
+          "text": "← THE PAPER WORLD",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 40,
+          "y": 26,
+          "w": 150,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "EPHEMØRA",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1307,
+          "y": 20,
+          "w": 93,
+          "h": 28,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "View source →",
+          "href": "https://github.com/MichaelS1011/ephemora-proofgate",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 508,
+          "w": 154,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Talk to us →",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 230,
+          "y": 508,
+          "w": 137,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "View source →",
+          "href": "https://github.com/MichaelS1011/ephemora-proofgate",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 4121,
+          "w": 154,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Talk to us →",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 230,
+          "y": 4121,
+          "w": 137,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "← BACK TO THE PAPER WORLD",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 64,
+          "y": 4199,
+          "w": 217,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "PREVIOUS ← Skyline",
+          "href": "/world/skyline",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 4498,
+          "w": 74,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "NEXT Ephemora Enterprise →",
+          "href": "/world/enterprise",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 430,
+          "y": 4498,
+          "w": 173,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Cell",
+          "href": "/world/cell",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 4583,
+          "w": 45,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "EPHE",
+          "href": "/world/ephe",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 166,
+          "y": 4583,
+          "w": 45,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ØMEGA",
+          "href": "/world/omega",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 231,
+          "y": 4583,
+          "w": 52,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Skyline",
+          "href": "/world/skyline",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 303,
+          "y": 4583,
+          "w": 66,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ProofGate",
+          "href": "/world/proofgate",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 389,
+          "y": 4583,
+          "w": 81,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Ephemora Enterprise",
+          "href": "/world/enterprise",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 4635,
+          "w": 153,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ephem0ra@proton.me",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 603,
+          "y": 4841,
+          "w": 119,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "button",
+          "text": "Ø Open evidence inspector PROOF",
+          "href": null,
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1356,
+          "y": 812,
+          "w": 64,
+          "h": 64,
+          "visible": true
+        }
+      ],
+      "ctas": [
+        {
+          "tag": "a",
+          "text": "View source →",
+          "href": "https://github.com/MichaelS1011/ephemora-proofgate",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 508,
+          "w": 154,
+          "h": 46,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "View source →",
+          "href": "https://github.com/MichaelS1011/ephemora-proofgate",
+          "target": "_blank",
+          "rel": "noopener noreferrer",
+          "disabled": false,
+          "x": 64,
+          "y": 4121,
+          "w": 154,
+          "h": 46,
+          "visible": true
+        }
+      ],
+      "evidence": {
+        "open": true,
+        "focusIn": {
+          "tag": "BUTTON",
+          "inDialog": true
+        },
+        "closed": true,
+        "focusBack": "Evidence for proofgate: Testnet prototype — you can re-run every check yourself"
+      },
+      "nav": {
+        "back": "/",
+        "family": [
+          "/world/skyline",
+          "/world/enterprise",
+          "/world/cell",
+          "/world/ephe",
+          "/world/omega",
+          "/world/proofgate"
+        ]
+      },
+      "nextNav": {
+        "ok": true,
+        "url": "http://127.0.0.1:3001/world/proofgate"
+      }
+    },
+    "/world/enterprise": {
+      "consoleErrors": 0,
+      "scroll": {
+        "H": 4362,
+        "vh": 900,
+        "reveals": 7,
+        "maxVisible": 7,
+        "maxProgress": 0,
+        "zones": []
+      },
+      "clickables": [
+        {
+          "tag": "a",
+          "text": "← THE PAPER WORLD",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 40,
+          "y": 26,
+          "w": 150,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "EPHEMØRA",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1307,
+          "y": 20,
+          "w": 93,
+          "h": 28,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Talk to us →",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 64,
+          "y": 545,
+          "w": 135,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Talk to us →",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 64,
+          "y": 3591,
+          "w": 135,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "← BACK TO THE PAPER WORLD",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 64,
+          "y": 3667,
+          "w": 217,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "PREVIOUS ← ProofGate",
+          "href": "/world/proofgate",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 3968,
+          "w": 95,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "NEXT Cell →",
+          "href": "/world/cell",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 554,
+          "y": 3968,
+          "w": 49,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Cell",
+          "href": "/world/cell",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 4053,
+          "w": 45,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "EPHE",
+          "href": "/world/ephe",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 166,
+          "y": 4053,
+          "w": 45,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ØMEGA",
+          "href": "/world/omega",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 231,
+          "y": 4053,
+          "w": 52,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Skyline",
+          "href": "/world/skyline",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 303,
+          "y": 4053,
+          "w": 66,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ProofGate",
+          "href": "/world/proofgate",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 389,
+          "y": 4053,
+          "w": 81,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "Ephemora Enterprise",
+          "href": "/world/enterprise",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 101,
+          "y": 4105,
+          "w": 153,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "tag": "a",
+          "text": "ephem0ra@proton.me",
+          "href": "mailto:ephem0ra@proton.me",
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 603,
+          "y": 4301,
+          "w": 119,
+          "h": 17,
+          "visible": true
+        },
+        {
+          "tag": "button",
+          "text": "Ø Open evidence inspector PROOF",
+          "href": null,
+          "target": null,
+          "rel": null,
+          "disabled": false,
+          "x": 1356,
+          "y": 812,
+          "w": 64,
+          "h": 64,
+          "visible": true
+        }
+      ],
+      "ctas": [],
+      "evidence": {
+        "open": true,
+        "focusIn": {
+          "tag": "BUTTON",
+          "inDialog": true
+        },
+        "closed": true,
+        "focusBack": "Evidence for enterprise: Not released — nothing to install or buy"
+      },
+      "nav": {
+        "back": "/",
+        "family": [
+          "/world/proofgate",
+          "/world/cell",
+          "/world/ephe",
+          "/world/omega",
+          "/world/skyline",
+          "/world/enterprise"
+        ]
+      },
+      "nextNav": {
+        "ok": true,
+        "url": "http://127.0.0.1:3001/world/enterprise"
+      }
+    },
+    "mobile-320": {
+      "homeOverflow": {
+        "top": {
+          "scrollW": 320,
+          "innerW": 320,
+          "over": 0
+        },
+        "mid": {
+          "scrollW": 320,
+          "innerW": 320,
+          "over": 0
+        }
+      },
+      "subOverflow": {
+        "scrollW": 460,
+        "innerW": 320,
+        "over": 140
+      }
+    },
+    "mobile-390": {
+      "homeOverflow": {
+        "top": {
+          "scrollW": 390,
+          "innerW": 390,
+          "over": 0
+        },
+        "mid": {
+          "scrollW": 390,
+          "innerW": 390,
+          "over": 0
+        }
+      },
+      "subOverflow": {
+        "scrollW": 460,
+        "innerW": 390,
+        "over": 70
+      }
+    },
+    "reduced": {
+      "hiddenReveals": 0,
+      "wordsHidden": 0
+    }
+  },
+  "issues": [
+    {
+      "where": "home",
+      "level": "touch",
+      "msg": "13 clickable(s) under 44px: EPHEMØRA 93x28, VISION 50x17, PRODUCTS 67x17, COMPANY 59x17, CONTACT 59x17, Skip to content 1x1"
+    },
+    {
+      "where": "home",
+      "level": "click",
+      "msg": "family 'Enter the world of Cell' nav failed: page.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('a[aria-label=\"Ente"
+    },
+    {
+      "where": "/world/cell",
+      "level": "touch",
+      "msg": "8 clickable(s) under 44px: ← THE PAPER WORLD 150x17, EPHEMØRA 93x28, a polite job 105x31, a greedy job 105x31, Run 66x42, Reset 80x42"
+    },
+    {
+      "where": "/world/cell",
+      "level": "net-fail",
+      "msg": "http://127.0.0.1:3001/world/enterprise?_rsc=9uEsk4Bch153P6lQ"
+    },
+    {
+      "where": "/world/ephe",
+      "level": "touch",
+      "msg": "4 clickable(s) under 44px: ← THE PAPER WORLD 150x17, EPHEMØRA 93x28, ← BACK TO THE PAPER WORLD 217x17, ephem0ra@proton.me 119x17"
+    },
+    {
+      "where": "/world/omega",
+      "level": "touch",
+      "msg": "4 clickable(s) under 44px: ← THE PAPER WORLD 150x17, EPHEMØRA 93x28, ← BACK TO THE PAPER WORLD 217x17, ephem0ra@proton.me 119x17"
+    },
+    {
+      "where": "/world/skyline",
+      "level": "touch",
+      "msg": "4 clickable(s) under 44px: ← THE PAPER WORLD 150x17, EPHEMØRA 93x28, ← BACK TO THE PAPER WORLD 217x17, ephem0ra@proton.me 119x17"
+    },
+    {
+      "where": "/world/proofgate",
+      "level": "touch",
+      "msg": "4 clickable(s) under 44px: ← THE PAPER WORLD 150x17, EPHEMØRA 93x28, ← BACK TO THE PAPER WORLD 217x17, ephem0ra@proton.me 119x17"
+    },
+    {
+      "where": "/world/enterprise",
+      "level": "touch",
+      "msg": "4 clickable(s) under 44px: ← THE PAPER WORLD 150x17, EPHEMØRA 93x28, ← BACK TO THE PAPER WORLD 217x17, ephem0ra@proton.me 119x17"
+    },
+    {
+      "where": "mobile-320",
+      "level": "overflow",
+      "msg": "/world/cell horizontal overflow 140px"
+    },
+    {
+      "where": "mobile-390",
+      "level": "overflow",
+      "msg": "/world/cell horizontal overflow 70px"
+    }
+  ],
+  "shots": [
+    "home-00-cover.png",
+    "home-01-entered.png",
+    "home-scroll-00.png",
+    "home-scroll-01.png",
+    "home-scroll-02.png",
+    "home-scroll-03.png",
+    "home-scroll-04.png",
+    "home-scroll-05.png",
+    "home-scroll-06.png",
+    "home-scroll-07.png",
+    "home-scroll-08.png",
+    "home-scroll-09.png",
+    "home-scroll-10.png",
+    "home-02-after-nav.png",
+    "home-03-sheet-running.png",
+    "sub-cell-00-hero.png",
+    "sub-cell-scroll-00.png",
+    "sub-cell-scroll-01.png",
+    "sub-cell-scroll-02.png",
+    "sub-cell-scroll-03.png",
+    "sub-cell-scroll-04.png",
+    "sub-cell-scroll-05.png",
+    "sub-cell-scroll-06.png",
+    "sub-cell-scroll-07.png",
+    "sub-cell-scroll-08.png",
+    "sub-cell-scroll-09.png",
+    "sub-cell-scroll-10.png",
+    "sub-cell-01-evidence-open.png",
+    "sub-cell-run-final.png",
+    "sub-ephe-00-hero.png",
+    "sub-ephe-scroll-00.png",
+    "sub-ephe-scroll-01.png",
+    "sub-ephe-scroll-02.png",
+    "sub-ephe-scroll-03.png",
+    "sub-ephe-scroll-04.png",
+    "sub-ephe-scroll-05.png",
+    "sub-ephe-scroll-06.png",
+    "sub-ephe-scroll-07.png",
+    "sub-ephe-scroll-08.png",
+    "sub-ephe-scroll-09.png",
+    "sub-ephe-scroll-10.png",
+    "sub-ephe-01-evidence-open.png",
+    "sub-omega-00-hero.png",
+    "sub-omega-scroll-00.png",
+    "sub-omega-scroll-01.png",
+    "sub-omega-scroll-02.png",
+    "sub-omega-scroll-03.png",
+    "sub-omega-scroll-04.png",
+    "sub-omega-scroll-05.png",
+    "sub-omega-scroll-06.png",
+    "sub-omega-scroll-07.png",
+    "sub-omega-scroll-08.png",
+    "sub-omega-scroll-09.png",
+    "sub-omega-scroll-10.png",
+    "sub-omega-01-evidence-open.png",
+    "sub-skyline-00-hero.png",
+    "sub-skyline-scroll-00.png",
+    "sub-skyline-scroll-01.png",
+    "sub-skyline-scroll-02.png",
+    "sub-skyline-scroll-03.png",
+    "sub-skyline-scroll-04.png",
+    "sub-skyline-scroll-05.png",
+    "sub-skyline-scroll-06.png",
+    "sub-skyline-scroll-07.png",
+    "sub-skyline-scroll-08.png",
+    "sub-skyline-scroll-09.png",
+    "sub-skyline-scroll-10.png",
+    "sub-skyline-01-evidence-open.png",
+    "sub-proofgate-00-hero.png",
+    "sub-proofgate-scroll-00.png",
+    "sub-proofgate-scroll-01.png",
+    "sub-proofgate-scroll-02.png",
+    "sub-proofgate-scroll-03.png",
+    "sub-proofgate-scroll-04.png",
+    "sub-proofgate-scroll-05.png",
+    "sub-proofgate-scroll-06.png",
+    "sub-proofgate-scroll-07.png",
+    "sub-proofgate-scroll-08.png",
+    "sub-proofgate-scroll-09.png",
+    "sub-proofgate-scroll-10.png",
+    "sub-proofgate-01-evidence-open.png",
+    "sub-enterprise-00-hero.png",
+    "sub-enterprise-scroll-00.png",
+    "sub-enterprise-scroll-01.png",
+    "sub-enterprise-scroll-02.png",
+    "sub-enterprise-scroll-03.png",
+    "sub-enterprise-scroll-04.png",
+    "sub-enterprise-scroll-05.png",
+    "sub-enterprise-scroll-06.png",
+    "sub-enterprise-scroll-07.png",
+    "sub-enterprise-scroll-08.png",
+    "sub-enterprise-scroll-09.png",
+    "sub-enterprise-scroll-10.png",
+    "sub-enterprise-01-evidence-open.png",
+    "mobile-320-home-mid.png",
+    "mobile-320-cell.png",
+    "mobile-390-home-mid.png",
+    "mobile-390-cell.png",
+    "reduced-bottom.png"
+  ]
+}

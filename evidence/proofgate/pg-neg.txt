@@ -1,0 +1,16 @@
+test_tampered_receipt_is_rejected (__main__.OfflineVerifierTests.test_tampered_receipt_is_rejected) ... ok
+test_valid_bundle_verifies (__main__.OfflineVerifierTests.test_valid_bundle_verifies) ... ok
+test_wrong_key_is_rejected (__main__.OfflineVerifierTests.test_wrong_key_is_rejected) ... ok
+test_positive_control_reaches_verified (__main__.VerifierNegativeTests.test_positive_control_reaches_verified) ... ok
+test_replay_is_blocked (__main__.VerifierNegativeTests.test_replay_is_blocked) ... ok
+test_settlement_rejects_mismatches_and_records_once (__main__.VerifierNegativeTests.test_settlement_rejects_mismatches_and_records_once) ... ok
+test_stale_evidence_is_blocked (__main__.VerifierNegativeTests.test_stale_evidence_is_blocked) ... ok
+test_tampered_payload_is_blocked (__main__.VerifierNegativeTests.test_tampered_payload_is_blocked) ... ok
+test_wrong_output_is_blocked (__main__.VerifierNegativeTests.test_wrong_output_is_blocked) ... ok
+test_wrong_signature_is_blocked (__main__.VerifierNegativeTests.test_wrong_signature_is_blocked) ... ok
+test_wrong_tenant_is_blocked (__main__.VerifierNegativeTests.test_wrong_tenant_is_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.921s
+
+OK

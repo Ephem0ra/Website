@@ -1,0 +1,153 @@
+{
+ "t0": 1795453118260,
+ "consoleErrors": {
+  "desktop-1440x900": [],
+  "reduced-1440x900": [],
+  "mobile-390x844": [],
+  "fallback-nocanvas": []
+ },
+ "pageErrors": {
+  "desktop-1440x900": [],
+  "reduced-1440x900": [],
+  "mobile-390x844": [],
+  "fallback-nocanvas": []
+ },
+ "results": {
+  "routeDesktop": 200,
+  "desktop": {
+   "contentRevealed": true,
+   "texts": {
+    "kicker": {
+     "contains": true,
+     "leafExact": true,
+     "tag": "p"
+    },
+    "title": {
+     "contains": true,
+     "leafExact": true,
+     "tag": "h1"
+    },
+    "value": {
+     "contains": true,
+     "leafExact": true,
+     "tag": "p"
+    },
+    "sub": {
+     "contains": true,
+     "leafExact": true,
+     "tag": "p"
+    },
+    "enter": {
+     "contains": true,
+     "leafExact": false,
+     "tag": null
+    },
+    "_canvas": {
+     "present": true,
+     "ariaHiddenAncestor": true,
+     "wrapperPointerNone": false
+    }
+   },
+   "enterFlow": {
+    "before": {
+     "label": "Enter the paper world↓",
+     "disabled": false
+    },
+    "after": {
+     "coverHidden": true,
+     "coverAriaHidden": "true",
+     "mainFocused": true,
+     "mainInert": false,
+     "headerInert": false,
+     "journeyT": null
+    }
+   }
+  },
+  "reducedMotion": {
+   "status": 200,
+   "contentRevealed": true,
+   "contentMs": 311,
+   "enterEnabled": true,
+   "enterMs": 312,
+   "enterLabel": "Loading the paper world…↓",
+   "enterFlow": {
+    "before": {
+     "label": "Loading the paper world…↓",
+     "disabled": false
+    },
+    "after": {
+     "coverHidden": true,
+     "coverAriaHidden": "true",
+     "mainFocused": true,
+     "mainInert": false,
+     "headerInert": false,
+     "journeyT": null
+    }
+   }
+  },
+  "mobile": {
+   "status": 200,
+   "contentRevealed": true,
+   "pageOverflowX": 0,
+   "pageOverflowYBody": 0,
+   "innerWidth": 390,
+   "problems": [],
+   "h1Centered": true,
+   "h1Size": 36,
+   "enterEnabled": true,
+   "texts": {
+    "kicker": {
+     "contains": true,
+     "leafExact": true,
+     "tag": "p"
+    },
+    "title": {
+     "contains": true,
+     "leafExact": true,
+     "tag": "h1"
+    },
+    "value": {
+     "contains": true,
+     "leafExact": true,
+     "tag": "p"
+    },
+    "sub": {
+     "contains": true,
+     "leafExact": true,
+     "tag": "p"
+    },
+    "enter": {
+     "contains": true,
+     "leafExact": false,
+     "tag": null
+    },
+    "_canvas": {
+     "present": true,
+     "ariaHiddenAncestor": true,
+     "wrapperPointerNone": false
+    }
+   }
+  },
+  "noCanvasFallback": {
+   "contentRevealed": true,
+   "enterEnabled": true,
+   "canvas": true,
+   "label": "Enter the paper world↓",
+   "disabled": false,
+   "enterFlow": {
+    "before": {
+     "label": "Enter the paper world↓",
+     "disabled": false
+    },
+    "after": {
+     "coverHidden": true,
+     "coverAriaHidden": "true",
+     "mainFocused": true,
+     "mainInert": false,
+     "headerInert": false,
+     "journeyT": null
+    }
+   }
+  }
+ }
+}

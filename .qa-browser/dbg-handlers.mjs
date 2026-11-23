@@ -1,0 +1,22 @@
+import { chromium } from "file:///Users/mimiai/ephemora-site-v2-atlas/node_modules/playwright-core/index.mjs";
+import { existsSync } from "node:fs";
+const EXES=["/Users/mimiai/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing","/Users/mimiai/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell"];
+const browser = await chromium.launch({ executablePath: EXES.find(existsSync), args:["--no-sandbox","--use-gl=swiftshader","--enable-unsafe-swiftshader"] });
+const page = await browser.newPage({ viewport:{width:900,height:600} });
+page.setDefaultTimeout(60000);
+await page.addInitScript(()=>{
+  window.__three_objs=[];
+  window.__THREE_DEVTOOLS__={ dispatchEvent:(e)=>{ if(e&&e.detail) window.__three_objs.push(e.detail); } };
+  const hook=(r)=>{ if(r.__hooked)return; r.__hooked=true; const o=r.render.bind(r); r.render=(s,c)=>{ r.__lastScene=s; r.__lastCam=c; return o(s,c); }; };
+  const scan=()=>{(window.__three_objs||[]).forEach(o=>{if(o.isWebGLRenderer)hook(o);});};
+  const iv=setInterval(scan,300);
+  window.__threeGet=()=>{ const rs=(window.__three_objs||[]).filter(o=>o.isWebGLRenderer&&o.__lastScene&&o.__lastCam).map(r=>({r,a:(r.domElement.width||1)*(r.domElement.height||1)})); rs.sort((x,y)=>y.a-x.a); return rs[0]?{gl:rs[0].r,scene:rs[0].r.__lastScene,camera:rs[0].r.__lastCam}:null; };
+});
+await page.goto("http://localhost:3001/",{waitUntil:"domcontentloaded"});
+await page.waitForSelector("#paper-cover button:not([disabled])",{timeout:60000});
+await page.click("#paper-cover button:not([disabled])");
+await page.keyboard.press("Enter");
+await page.waitForTimeout(12000);
+console.log("GET", await page.evaluate(()=>{ const st=window.__threeGet(); if(!st)return null; const size={}; try{st.gl.getSize(size);}catch(e){} return {canvas:[size.width,size.height],cam:st.camera.type,pos:st.camera.position.toArray().map(n=>+n.toFixed(2))}; }));
+console.log("HANDLER_GROUPS", await page.evaluate(()=>{ const st=window.__threeGet(); if(!st)return "nostate"; let n=0,shapes=[],sampleKeys=null,withR3f=0; st.scene.traverse(o=>{ if(o.__r3f){withR3f++; if(!sampleKeys&&o.__r3f.handlers)sampleKeys=Object.keys(o.__r3f.handlers);} const h=o.__r3f&&o.__r3f.handlers; if(h&&h.onPointerOver&&h.onClick&&o.isGroup){n++; shapes.push({children:o.children.length,y:+o.position.y.toFixed(3),name:o.name||""});} }); return {n,withR3f,sampleKeys,shapes:shapes.slice(0,10)}; }));
+await browser.close();

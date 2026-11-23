@@ -1,0 +1,23 @@
+webglRenderer {"vendor":"Google Inc. (Google)","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"}
+gate: handler groups = 6 (0.7s)
+home_cell_metrics_v2 {"glTriangles":23590,"glCalls":156,"sceneTriangles":35442,"meshes":204,"pickedMeshesTotal":204,"dpr":1}
+hoverProof_cell cand 0.5 0.5 {"lift":-0.004,"cursor":"","haloOpacity":0,"haloVisible":false}
+hoverProof_cell cand 0.5 0.4 {"lift":0,"cursor":"","haloOpacity":0,"haloVisible":false}
+hoverProof_cell cand 0.5 0.6 {"lift":0,"cursor":"","haloOpacity":0,"haloVisible":false}
+hoverProof_cell cand 0.4 0.5 {"lift":0,"cursor":"","haloOpacity":0,"haloVisible":false}
+hoverProof_cell {"ok":true,"sx":665,"sy":516,"groups":6,"lift":0.27,"cursor":"pointer","haloOpacity":0.5,"haloVisible":true}
+shot task25-after-hover-cell.png
+hoverProof_cell cand 0.5 0.5 {"lift":-0.009,"cursor":"","haloOpacity":0,"haloVisible":false}
+hoverProof_cell cand 0.5 0.4 {"lift":0,"cursor":"","haloOpacity":0,"haloVisible":false}
+hoverProof_cell cand 0.5 0.6 {"lift":0,"cursor":"","haloOpacity":0,"haloVisible":false}
+hoverProof_cell cand 0.4 0.5 {"lift":0,"cursor":"","haloOpacity":0,"haloVisible":false}
+hoverProof_cell {"ok":true,"sx":666,"sy":482,"groups":6,"lift":0.283,"cursor":"pointer","haloOpacity":0.5,"haloVisible":true}
+clickNav_cell {"toUrl":"http://localhost:3001/world/cell","ok":true}
+gate: handler groups = 6 (0.1s)
+home_enterprise_metrics_v2 {"glTriangles":15252,"glCalls":91,"sceneTriangles":35602,"meshes":205,"pickedMeshesTotal":205,"dpr":1}
+hoverProof_enterprise {"ok":true,"sx":620,"sy":559,"groups":6,"lift":0.286,"cursor":"pointer","haloOpacity":0.5,"haloVisible":true}
+shot task25-after-hover-enterprise.png
+hoverProof_enterprise {"ok":true,"sx":619,"sy":542,"groups":6,"lift":0.28,"cursor":"pointer","haloOpacity":0.5,"haloVisible":true}
+clickNav_enterprise {"toUrl":"http://localhost:3001/world/enterprise","ok":true}
+REPORT_V2 {"prefix":"task25-after","run":"v2-hover-clicknav","webglRenderer":{"vendor":"Google Inc. (Google)","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"},"enterGate":{"groups":6,"waitedMs":60},"tCell":2.200223941368078,"home_cell_metrics_v2":{"glTriangles":23590,"glCalls":156,"sceneTriangles":35442,"meshes":204,"pickedMeshesTotal":204,"dpr":1},"hoverProof_cell":{"ok":true,"sx":666,"sy":482,"groups":6,"lift":0.283,"cursor":"pointer","haloOpacity":0.5,"haloVisible":true},"clickNav_cell":{"toUrl":"http://localhost:3001/world/cell","ok":true},"tEnterprise":7.199714983713355,"home_enterprise_metrics_v2":{"glTriangles":15252,"glCalls":91,"sceneTriangles":35602,"meshes":205,"pickedMeshesTotal":205,"dpr":1},"hoverProof_enterprise":{"ok":true,"sx":619,"sy":542,"groups":6,"lift":0.28,"cursor":"pointer","haloOpacity":0.5,"haloVisible":true},"clickNav_enterprise":{"toUrl":"http://localhost:3001/world/enterprise","ok":true}}
+done

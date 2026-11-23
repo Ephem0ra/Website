@@ -1,0 +1,190 @@
+{
+  "home-1440": {
+    "sw": 1440,
+    "iw": 1440,
+    "sx": 0,
+    "offenderCount": 2,
+    "offenders": [
+      {
+        "tag": "P",
+        "cls": "sr-only",
+        "left": -1,
+        "right": 0
+      },
+      {
+        "tag": "A",
+        "cls": "sr-only focus:not-sr-only focus:pointer-events-auto focus:fixed focus:left-4 focus:top-4 f",
+        "left": -1,
+        "right": 0
+      }
+    ],
+    "pre": {
+      "clientWidth": 502,
+      "scrollWidth": 502,
+      "rectRightDoc": 603,
+      "wrapped": true,
+      "whiteSpace": "pre-wrap",
+      "overflowWrap": "anywhere",
+      "wordBreak": "normal",
+      "overflowX": "auto"
+    },
+    "screenshot": ".qa-browser/artifacts/task24-after-block-1440.png"
+  },
+  "home-390": {
+    "sw": 390,
+    "iw": 390,
+    "sx": 0,
+    "offenderCount": 6,
+    "offenders": [
+      {
+        "tag": "P",
+        "cls": "sr-only",
+        "left": -1,
+        "right": 0
+      },
+      {
+        "tag": "A",
+        "cls": "sr-only focus:not-sr-only focus:pointer-events-auto focus:fixed focus:left-4 focus:top-4 f",
+        "left": -1,
+        "right": 0
+      },
+      {
+        "tag": "DIV",
+        "cls": "pointer-events-none absolute -inset-x-8 -inset-y-14 -z-10 hidden max-md:block [background:",
+        "left": -8,
+        "right": 354
+      },
+      {
+        "tag": "DIV",
+        "cls": "env__flap env__flap--left",
+        "left": -3,
+        "right": 53
+      },
+      {
+        "tag": "DIV",
+        "cls": "env__flap env__flap--left",
+        "left": -3,
+        "right": 53
+      },
+      {
+        "tag": "DIV",
+        "cls": "env__flap env__flap--left",
+        "left": -3,
+        "right": 53
+      }
+    ],
+    "pre": {
+      "clientWidth": 248,
+      "scrollWidth": 248,
+      "rectRightDoc": 297,
+      "wrapped": true,
+      "whiteSpace": "pre-wrap",
+      "overflowWrap": "anywhere",
+      "wordBreak": "normal",
+      "overflowX": "auto"
+    },
+    "screenshot": ".qa-browser/artifacts/task24-after-block-390.png"
+  },
+  "home-320": {
+    "sw": 320,
+    "iw": 320,
+    "sx": 0,
+    "offenderCount": 6,
+    "offenders": [
+      {
+        "tag": "P",
+        "cls": "sr-only",
+        "left": -1,
+        "right": 0
+      },
+      {
+        "tag": "A",
+        "cls": "sr-only focus:not-sr-only focus:pointer-events-auto focus:fixed focus:left-4 focus:top-4 f",
+        "left": -1,
+        "right": 0
+      },
+      {
+        "tag": "DIV",
+        "cls": "pointer-events-none absolute -inset-x-8 -inset-y-14 -z-10 hidden max-md:block [background:",
+        "left": -8,
+        "right": 284
+      },
+      {
+        "tag": "DIV",
+        "cls": "env__flap env__flap--left",
+        "left": -3,
+        "right": 53
+      },
+      {
+        "tag": "DIV",
+        "cls": "env__flap env__flap--left",
+        "left": -3,
+        "right": 53
+      },
+      {
+        "tag": "DIV",
+        "cls": "env__flap env__flap--left",
+        "left": -3,
+        "right": 53
+      }
+    ],
+    "pre": {
+      "clientWidth": 178,
+      "scrollWidth": 178,
+      "rectRightDoc": 227,
+      "wrapped": true,
+      "whiteSpace": "pre-wrap",
+      "overflowWrap": "anywhere",
+      "wordBreak": "normal",
+      "overflowX": "auto"
+    }
+  },
+  "world-390": {
+    "sw": 390,
+    "iw": 390,
+    "sx": 0,
+    "offenderCount": 1,
+    "offenders": [
+      {
+        "tag": "P",
+        "cls": "sr-only",
+        "left": -1,
+        "right": 0
+      }
+    ],
+    "pre": {
+      "clientWidth": 284,
+      "scrollWidth": 284,
+      "rectRightDoc": 337,
+      "wrapped": true,
+      "whiteSpace": "pre-wrap",
+      "overflowWrap": "normal",
+      "wordBreak": "break-all",
+      "overflowX": "auto"
+    }
+  },
+  "world-320": {
+    "sw": 320,
+    "iw": 320,
+    "sx": 0,
+    "offenderCount": 1,
+    "offenders": [
+      {
+        "tag": "P",
+        "cls": "sr-only",
+        "left": -1,
+        "right": 0
+      }
+    ],
+    "pre": {
+      "clientWidth": 214,
+      "scrollWidth": 214,
+      "rectRightDoc": 267,
+      "wrapped": true,
+      "whiteSpace": "pre-wrap",
+      "overflowWrap": "normal",
+      "wordBreak": "break-all",
+      "overflowX": "auto"
+    }
+  }
+}
