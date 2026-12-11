@@ -362,6 +362,7 @@ export default function TrustHomeScripts() {
         lastTf: string;
         lastOp: string;
         ctmDirty: boolean;
+        culled: boolean;
       }> = [];
       for (const plan of regionPlans) {
         plan.figures.forEach((fig, figIndex) => {
@@ -392,7 +393,7 @@ export default function TrustHomeScripts() {
             ? mountStrokes(qc, figStrokes, { singlePass: LOW, skipConstruction: LOW })
             : mountStrokes(svg, figStrokes, { singlePass: LOW });
           const seq = sequence(mounted);
-          prints.push({ lane: plan.lane, figIndex, vb: fig.vb, mounted, seq, wrap, svg, pLo: 0, pHi: 1, docY: 0, x: 0, w: 0, lastD: -1, lastVis: "", lastTf: "", lastOp: "", ctmDirty: true });
+          prints.push({ lane: plan.lane, figIndex, vb: fig.vb, mounted, seq, wrap, svg, pLo: 0, pHi: 1, docY: 0, x: 0, w: 0, lastD: -1, lastVis: "", lastTf: "", lastOp: "", ctmDirty: true, culled: false });
         });
       }
 
@@ -664,9 +665,13 @@ export default function TrustHomeScripts() {
       /* vorherige f-Werte: Staub nur beim Aufwärts-Kreuzen von 0.5 (Spec 4). */
       let prevF = [0, 0, 0, 0, 0, 0];
       const F_ONES = [1, 1, 1, 1, 1, 1];
+      const F_ZEROS = [0, 0, 0, 0, 0, 0];
       /* Dirty-Flag: Canvas repaintet nur bei Bewegung oder aktivem Staub (D5). */
       let lastCanvasY = -1;
       let lastCanvasP = -1;
+      /* PERF: Drucke-Schleife nur bei Bewegung (Stillstand ⇒ keine Writes). */
+      let lastPrintsY = -1;
+      let lastPrintsShown = -1;
       let lastHooks = { p: -1, shown: -1 };
       const activePen: { mounted: Mounted | null; print: PrintRec | null } = { mounted: null, print: null };
 
@@ -691,7 +696,26 @@ export default function TrustHomeScripts() {
         };
       };
 
-      const applyPrint = (pr: PrintRec, shownV: number, y: number, reduce: boolean) => {
+      const applyPrint = (pr: PrintRec, shownV: number, y: number, reduce: boolean, fLanes: number[]) => {
+        /* PERF: Viewport-Culling — Drucke weit außerhalb bekommen keine
+           Stil-Writes. Bei Rückkehr werden die Cache-Felder invalidiert;
+           applyProgress ist eine reine Funktion von d, Nachziehen genügt. */
+        const vy = pr.docY - y;
+        if (!reduce && (vy < -900 || vy > innerHeight + 900)) {
+          if (pr.lastVis !== "hidden") {
+            pr.lastVis = "hidden";
+            pr.wrap.style.visibility = "hidden";
+          }
+          pr.culled = true;
+          return;
+        }
+        if (pr.culled) {
+          pr.culled = false;
+          pr.lastD = -1;
+          pr.lastVis = "";
+          pr.lastOp = "";
+          pr.lastTf = "";
+        }
         const d = reduce ? 1 : M.max(0, M.min(1, (shownV - pr.pLo) / M.max(1e-4, pr.pHi - pr.pLo)));
         const dRounded = M.round(d * 2000) / 2000;
         if (dRounded !== pr.lastD) {
@@ -702,7 +726,7 @@ export default function TrustHomeScripts() {
             activePen.print = pr;
           }
         }
-        const fSh = reduce ? 1 : model ? foldStates(model, shownV)[pr.lane - 1] ?? 0 : 0;
+        const fSh = reduce ? 1 : fLanes[pr.lane - 1] ?? 0;
         const reveal = printReveal(fSh);
         const vis = reveal.opacity < 0.02 ? "hidden" : "visible";
         if (vis !== pr.lastVis) {
@@ -728,19 +752,22 @@ export default function TrustHomeScripts() {
         const reduce = motionReduce();
         const shownV = reduce ? 1 : shown;
         const y = scrollY;
+        /* PERF: foldStates genau zweimal pro Frame — Ziel-p (Canvas, Hooks)
+           und gezeigter Stand (Staub, Drucke). Vorher lief sie pro Druck
+           erneut (N-fach redundant pro Frame). */
+        const fTarget = !model || reduce ? F_ONES : foldStates(model, reduce ? 1 : p);
+        const fShown = !model ? F_ZEROS : reduce ? F_ONES : foldStates(model, shownV);
         /* Canvas: Papier-Wäsche, Konturen, Falt-Schattierung, Route (D2). */
         if (stage && model) {
           const pEff = reduce ? 1 : p;
-          const f = reduce ? F_ONES : foldStates(model, pEff);
           if (reduce || y !== lastCanvasY || M.abs(pEff - lastCanvasP) > 0.0004 || stage.dustAlive) {
             lastCanvasY = y;
             lastCanvasP = pEff;
-            stage.render({ y, p: pEff, f, reduced: reduce });
+            stage.render({ y, p: pEff, f: fTarget, reduced: reduce });
           }
         }
         /* Staub: Emission nur beim Knick-Öffnen (f_i kreuzt 0.5 aufwärts). */
         if (stage && model && !reduce && !LOW) {
-          const fShown = foldStates(model, shownV);
           for (let k = 0; k < 6; k += 1) {
             if (prevF[k] < 0.5 && fShown[k] >= 0.5) {
               const cy = model.creases[k].at - y;
@@ -750,9 +777,16 @@ export default function TrustHomeScripts() {
           prevF = fShown;
         }
         /* SVG-Tinte über dem Canvas (A2): je Druck die eigene Band-Öffnung. */
-        activePen.mounted = null;
-        activePen.print = null;
-        for (const pr of prints) applyPrint(pr, shownV, y, reduce);
+        /* PERF: Schleife nur bei Bewegung; im Stillstand bleiben die Felder
+           von activePen erhalten, damit der zeitbasierte Stift-Wobble unten
+           weiterläuft, ohne die Drucke neu zu schreiben. */
+        if (y !== lastPrintsY || shownV !== lastPrintsShown || reduce) {
+          activePen.mounted = null;
+          activePen.print = null;
+          for (const pr of prints) applyPrint(pr, shownV, y, reduce, fShown);
+          lastPrintsY = y;
+          lastPrintsShown = shownV;
+        }
         /* Stempel: Einmal-Animation, danach statisch gesetzt (D7). */
         updateStamps();
         /* The top bar tracks reading progress directly (scrollY over the
@@ -826,7 +860,7 @@ export default function TrustHomeScripts() {
             phE.classList.add("swap");
           }
         }
-        publishHooks(reduce ? 1 : p, shownV, model ? foldStates(model, reduce ? 1 : p) : F_ONES, reduce);
+        publishHooks(reduce ? 1 : p, shownV, fTarget, reduce);
       };
 
       /* Scroll only sets the target; the ink catches up in the frame loop
