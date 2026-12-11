@@ -6,7 +6,7 @@ import styles from "./playground.module.css";
 
 const TITLE = "EPHEMØRA Playground — Paper Pass.";
 const DESCRIPTION =
-  "An optional 3D paper world with free drive and a pass-hunt mode. The world is supplementary: every product keeps its status, evidence limits and canonical page on the regular website.";
+  "An optional 3D paper world with free drive, a pass-hunt mode and a knowledge route of 13 stations on AI and quantum. The world is supplementary: every product keeps its status, evidence limits and canonical page on the regular website.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -68,8 +68,10 @@ export default function PlaygroundPage() {
           <h2>About this playground</h2>
           <p>
             Paper Pass is an optional 3D paper world: free drive and a pass-hunt mode across a mountain,
-            a quarry and a forest. It is a supplement to the website, not a product page. The world runs
-            in your browser and keeps its progress in local storage on your device.
+            a quarry and a forest — starting on the Ephem0ra campus. A knowledge route lines the world
+            with 13 stations of simple, funny facts on AI and quantum, and a drone camera follows your
+            drive. It is a supplement to the website, not a product page. The world runs in your browser
+            and keeps its progress in local storage on your device.
           </p>
           <p>The canonical product records, with their exact status and evidence limits:</p>
           <ul>

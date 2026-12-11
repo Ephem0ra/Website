@@ -73,6 +73,17 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;
 #wayfinding.fold .wfsites{display:none}
 #wayfinding .wfsites button{font-family:var(--hand);font-size:13px;padding:5px 9px;background:var(--paper);color:var(--ink);border:1.4px solid var(--ink);cursor:pointer;white-space:nowrap}
 #wayfinding .wfsites button:hover,#wayfinding .wfsites button:focus-visible{background:var(--ink);color:var(--paper)}
+#wfRoute{position:relative;z-index:1;border-top:1px dashed var(--lineSoft);padding-top:4px;margin-top:2px}
+#wfRToggle{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:3px 2px 2px;background:transparent;border:0;color:var(--ink);cursor:pointer;font-family:var(--hand)}
+#wfRToggle:hover,#wfRToggle:focus-visible{background:transparent;color:var(--stamp)}
+#wfRToggle .chev{width:14px;height:14px;transition:transform .22s;flex:0 0 auto}
+#wfRoute.fold #wfRToggle .chev{transform:rotate(-90deg)}
+#wfRList{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:4px}
+#wfRoute.fold #wfRList{display:none}
+#wfRList button{font-family:var(--mono);font-size:10.5px;padding:4px 6px;background:var(--paper);color:var(--ink);border:1.2px solid var(--line);cursor:pointer;white-space:nowrap}
+#wfRList button:hover,#wfRList button:focus-visible{background:var(--ink);color:var(--paper)}
+#wfRList button.done{border-color:#d9a82e;background:#f6ecd2;color:#8a6a1f}
+#wfRList button.done:hover,#wfRList button.done:focus-visible{background:#d9a82e;color:#fff}
 #score{position:fixed;top:calc(var(--top) + 10px);left:50%;transform:translateX(-50%) rotate(-.5deg);z-index:15;display:flex}
 #score .cell{padding:6px 16px;text-align:center;border-right:1px dashed var(--lineSoft)}
 #score .cell:last-child{border-right:0}
@@ -317,6 +328,7 @@ body.cine #hint{opacity:1}
  #wayfinding{left:auto;right:8px;top:calc(var(--top) + 54px);bottom:auto;transform:none;padding:5px 6px;gap:3px;max-width:calc(100vw - 16px)}
  #wayfinding .wfsites{justify-content:flex-end;gap:4px}
  #wayfinding .wfsites button{font-size:11px;padding:4px 6px}
+ #wfRList button{font-size:9.5px;padding:3px 4px}
  #drift{left:50%;right:auto;bottom:calc(var(--dockH) + 100px);transform:translateX(-50%) scale(.88);transform-origin:center bottom}
  #drift.on{transform:translateX(-50%) scale(.88)}
  #tut{width:190px;left:8px;top:calc(var(--top) + 8px);transform:scale(.92);transform-origin:left top}
@@ -345,6 +357,10 @@ body.cine #hint{opacity:1}
 }
 @media (max-width:352px){:root{--top:136px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Schlichte Grundansicht: Das FPS-/Draw-Protokoll ist ein Werkzeug, kein Spielbedienelement,
+   und das Halt-Pad ist für Mausfahrer redundant zur Tastatur (Tastengerät #touch bleibt mobil). */
+#fps{display:none}
+@media (pointer:fine){#pad{display:none}}
 </style>
 </head>
 <body>
@@ -358,7 +374,6 @@ body.cine #hint{opacity:1}
   <button class="tbtn hi" id="bHelp">Anleitung</button>
   <button class="tbtn" id="bAudio"><i class="dot"></i><span id="audioTxt">Ton an</span></button>
   <button class="tbtn" id="bCam"><span id="camLbl">Kamera: </span><span id="camTxt">Verfolgung</span></button>
-  <button class="tbtn" id="bShot">Skizze</button>
   <button class="tbtn" id="bPause">Pause</button>
 </header>
 
@@ -368,6 +383,10 @@ body.cine #hint{opacity:1}
     <button type="button" data-site="drift">Drift Valley</button>
     <button type="button" data-site="campus">Ephem0ra Campus</button>
     <button type="button" data-site="climb">Bergauffahrt</button>
+  </div>
+  <div id="wfRoute" role="group" aria-label="Wissensroute">
+    <button type="button" id="wfRToggle" aria-expanded="false" aria-controls="wfRList"><span class="wflbl">Wissensroute</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="wfroute" id="wfRList"></div>
   </div>
 </nav>
 
@@ -384,7 +403,7 @@ body.cine #hint{opacity:1}
     <div class="task" id="tk0"><i></i><span>Gib Gas — <b>W</b> halten</span></div>
     <div class="task" id="tk1"><i></i><span>Lenke — <b>A</b> / <b>D</b></span></div>
     <div class="task" id="tk2"><i></i><span>Drifte — einlenken, <b>Leertaste</b> kurz, Gas halten</span></div>
-    <div class="task" id="tk3"><i></i><span>Fahre durch einen Tintenkreis</span></div>
+    <div class="task" id="tk3"><i></i><span>Fahre durch einen Tintenkreis — gratis Punkte</span></div>
     <div class="task" id="tk4"><i></i><span>Wechsle die Kamera — <b>C</b></span></div>
     <div class="prog"><i id="tutProg"></i></div>
   </div>
@@ -422,7 +441,7 @@ body.cine #hint{opacity:1}
   <div id="mapwrap" class="panel">
     <div class="mh" id="mapHead"><b>Höhenkarte</b><svg class="chev" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></div>
     <div class="mb"><canvas id="map" width="296" height="296"></canvas>
-      <div id="maplegend"><span class="lbl">Kompass</span><span class="lbl" id="mapPos">0 / 0</span></div></div>
+      <div id="maplegend"><span class="lbl">Kompass</span><span class="lbl stlbl">Stationen</span><span class="lbl" id="stCount">0 / 13</span><span class="lbl" id="mapPos">0 / 0</span></div></div>
   </div>
 </section>
 
@@ -469,8 +488,9 @@ body.cine #hint{opacity:1}
 <div class="ov" id="gate">
   <div class="card panel"><div class="tape"></div>
     <h1>Paper <em>Pass</em></h1>
-    <p>Eine Bergwelt wie aus einem Skizzenbuch: Höhenlinien auf Papier, Nadelwald, Schotterpässe —
-      und ein Offroad-Jeep, den du selbst über die Kuppen und quer durch die Kurven steuerst.</p>
+    <p>Zwischen den Höhenlinien ist heute viel los: Wissens-Stationen mit Funny Facts zu KI und Quanten,
+      eine Seilbahn, ein Ballon und Hirsche, die deine Hupe kennen. Fahr los, drifte quer, sammle Tintenkreise —
+      oder lehn dich zurück und lass die Papierwelt wirken. Keine Sorge: Papier verzeiht alles.</p>
     <div class="loadbar"><i id="loadFill"></i></div>
     <div id="loadtxt">Papier wird ausgebreitet …</div>
     <div class="langpick" id="langGate" role="group" aria-label="Sprache">
@@ -500,12 +520,12 @@ body.cine #hint{opacity:1}
         <path class="th d3" d="M26 132q54 22 148 0"/>
         <text x="100" y="166" font-size="16" text-anchor="middle" fill="#6a6558">Gas · Lenken · Bremse</text>
       </svg>
-      <div><h3>Fahren mit WASD</h3>
-        <p>Tasten <b>halten</b>, nicht tippen — der Jeep reagiert sofort, auch am Hang.</p>
+      <div><h3>Fahren — die Grundschule</h3>
+        <p>Tasten <b>halten</b>, nicht tippen — der Jeep gehorcht sofort, auch am Hang. Der Rest ist Übungssache. Und Papier.</p>
         <ul><li><b>W</b><span>Gas geben</span></li>
           <li><b>S</b><span>Bremsen, dann rückwärts</span></li>
           <li><b>A / D</b><span>Lenken — der Tacho zeigt den Einschlag</span></li>
-          <li><b>Fahrpult</b><span>unten: gleiche Tasten zum Halten mit der Maus</span></li></ul></div>
+          <li><b>Fahrpult</b><span>unten: dieselben Taten für Maus &amp; Touch</span></li></ul></div>
     </div>
     <div class="istep" data-s="1">
       <svg class="isvg" viewBox="0 0 230 190">
@@ -517,11 +537,11 @@ body.cine #hint{opacity:1}
         <path class="dr d3" d="M150 138h64v26h-64z"/><text x="182" y="157" font-size="14" text-anchor="middle">Leer</text>
         <text x="34" y="178" font-size="15" fill="#b0413e">Drift!</text>
       </svg>
-      <div><h3>Quer fahren</h3>
-        <p>Handbremse bricht das Heck aus — Gas hält den Drift am Leben.</p>
-        <ul><li><b>Leertaste</b><span>in der Kurve ziehen: Heck kommt rum</span></li>
-          <li><b>W</b><span>weiter Gas geben — sonst endet der Drift</span></li>
-          <li><b>A / D</b><span>gegenlenken fängt ihn wieder ein</span></li>
+      <div><h3>Quer fahren ist auch vorwärts</h3>
+        <p>Handbremse, Heck raus, Gas halten — das ist der ganze Trick. Fühlt sich sofort nach Können an, kostet nur ein bisschen Schotter.</p>
+        <ul><li><b>Leertaste</b><span>in der Kurve ziehen: das Heck kommt rum</span></li>
+          <li><b>W</b><span>weiter Gas — sonst ist der Drift vorbei</span></li>
+          <li><b>A / D</b><span>gegenlenken und fangen</span></li>
           <li><b>Umschalt</b><span>Schub für lange Kehren</span></li></ul></div>
     </div>
     <div class="istep" data-s="2">
@@ -532,10 +552,10 @@ body.cine #hint{opacity:1}
         <text x="112" y="95" font-size="27" text-anchor="middle" fill="#b0413e">+100</text>
         <text x="112" y="166" font-size="16" text-anchor="middle" fill="#6a6558">Serie ×1 → ×9</text>
       </svg>
-      <div><h3>Tintenkreise sammeln</h3>
-        <p>Die handgezeichneten Ringe liegen auf den Schotterwegen.</p>
-        <ul><li><b>Freie Fahrt</b><span>entspannt erkunden</span></li>
-          <li><b>Passjagd</b><span>Acht Tore, gemessene Bergstrecke, Bestzeit</span></li>
+      <div><h3>Sammeln und Jagen</h3>
+        <p>Die handgezeichneten Ringe liegen mitten auf den Wegen — durchfahren, Punkte kassieren. Oder jagst du lieber die Bestzeit über acht Tore den Pass hinauf?</p>
+        <ul><li><b>Freie Fahrt</b><span>entspannt kreiseln</span></li>
+          <li><b>Passjagd</b><span>acht Tore, gemessene Strecke, Bestzeit</span></li>
           <li><b>Serie</b><span>Tore schnell hintereinander = bis ×9</span></li>
           <li><b>Felsen</b><span>brechen die Serie — Bäume nicht</span></li></ul></div>
     </div>
@@ -546,14 +566,14 @@ body.cine #hint{opacity:1}
         <path class="dr d3" d="M34 84h150" stroke-dasharray="8 7"/><path class="dr d3" d="M96 74h14v20H96z"/>
         <path class="dr d3" d="M34 116h150" stroke-dasharray="8 7"/><path class="dr d3" d="M140 106h14v20h-14z"/>
         <path class="dr d3" d="M34 146h150" stroke-dasharray="8 7"/><path class="dr d3" d="M62 136h14v20H62z"/>
-        <text x="112" y="184" font-size="15" text-anchor="middle" fill="#6a6558">alles sofort live</text>
+        <text x="112" y="184" font-size="15" text-anchor="middle" fill="#6a6558">Die Rundfahrt · 13 Halte</text>
       </svg>
-      <div><h3>Die Werkstatt</h3>
-        <p>Rechts (unten am Handy) — jede Gruppe lässt sich auf- und zuklappen.</p>
-        <ul><li><b>Fahren</b><span>Motor, Haftung, Neigung, Handbremskraft</span></li>
-          <li><b>Jeep</b><span>Lack, Aufbau, Höherlegung, Licht</span></li>
-          <li><b>Bergwelt</b><span>Berghöhe, Wald, Wegbreite, Zeit, Wetter</span></li>
-          <li><b>Szenen</b><span>Stimmungen, Zufall, Bild speichern</span></li></ul></div>
+      <div><h3>Die Besichtigungstour</h3>
+        <p>Drei feste Orte warten: Drift Valley, der Ephem0ra Campus und die Bergauffahrt. Dazu Hütte, Turm, Brücke, Seilbahn, Ballon, Bach — und an 13 Stationen Poster mit Wissens-Facts zu KI und Quanten.</p>
+        <ul><li><b>Stationen</b><span>13 Poster mit Facts zu KI &amp; Quanten — einfach hinfahren</span></li>
+          <li><b>Feste Orte</b><span>Drift Valley, Campus, Bergauffahrt — übers Panel anwählbar</span></li>
+          <li><b>Tiere &amp; Technik</b><span>Hirsche weichen der Hupe, der Ballon schwebt, die Seilbahn fährt</span></li>
+          <li><b>Tipp</b><span>Höhenkarte und „Feste Orte“ zeigen alle Halte</span></li></ul></div>
     </div>
     <div class="istep" data-s="4">
       <svg class="isvg" viewBox="0 0 230 190">
@@ -563,11 +583,11 @@ body.cine #hint{opacity:1}
         <path class="dr d3" d="M186 128h26v42h-26z"/><path class="dr d3" d="M199 128v14"/>
         <text x="115" y="180" font-size="15" text-anchor="middle" fill="#6a6558">Ziehen = drehen · Rad = zoomen</text>
       </svg>
-      <div><h3>Kamera &amp; Kino</h3>
-        <p>Vier Kameras, eine Handvoll Maus.</p>
-        <ul><li><b>C</b><span>Verfolgung → Cockpit → Rundflug → Frei</span></li>
-          <li><b>Ziehen</b><span>frei um den Jeep drehen</span></li>
-          <li><b>Mausrad</b><span>Zoom bzw. Abstand</span></li>
+      <div><h3>Werkstatt, Kamera, Kino</h3>
+        <p>Rechts steht die Werkstatt: Motor, Lack, Wetter, Jahreszeit — alles sofort live. Und wer nur gucken will: Vier Kameras, Taste H, Ruhe.</p>
+        <ul><li><b>Werkstatt</b><span>Motor, Lack, Wetter, Jahreszeit — alles sofort live</span></li>
+          <li><b>C</b><span>Verfolgung → Cockpit → Rundflug → Drohne</span></li>
+          <li><b>Ziehen &amp; Rad</b><span>Drohne kreisen lassen und zoomen</span></li>
           <li><b>H</b><span>Kino: alles weg, nur die Welt</span></li></ul></div>
     </div>
     <div id="introFoot">
@@ -699,11 +719,11 @@ const nf=()=>new Promise(r=>requestAnimationFrame(()=>r()));
 const D={pad:{}};
 function cacheDom(){
   const ids=['gl','grain','gArc','gNeedle','gSpeed','bRpm','bBoost','gear','steerKnob','sScore','sCombo','sRings',
-   'sTime','sTimeLbl','sRingsLbl','aAlt','aSlope','fFps','fDraw','fTri','mapPos','drift','dPts','dMul','dDeg','dAng','tutProg','loadFill',
+   'sTime','sTimeLbl','sRingsLbl','aAlt','aSlope','fFps','fDraw','fTri','mapPos','stCount','drift','dPts','dMul','dDeg','dAng','tutProg','loadFill',
    'loadtxt','bStart','audioTxt','camTxt','bPause','map','mapwrap','tut','intro','introStep','introBack','introNext',
    'dots','noIntro','gate','pauseOv','resultOv','fatal','fatalMsg','fatalTitle','toast','dockbody','bAudio',
-   'rScore','rRings','rDrift','rBest','resTitle','timeCell','mFree','mTime','gTicks','bHelp','bHelp2','bCam','bShot','flash',
-   'bResume','bRestart','bAgain','bToFree','dockfold','dockrail','mapHead','tutHead','tGas','tBrake','tLeft','tRight','tHand','tBoost','tHorn'];
+   'rScore','rRings','rDrift','rBest','resTitle','timeCell','mFree','mTime','gTicks','bHelp','bHelp2','bCam','flash',
+   'bResume','bRestart','bAgain','bToFree','dockfold','dockrail','mapHead','tutHead','tGas','tBrake','tLeft','tRight','tHand','tBoost','tHorn','wfRoute'];
   for(const id of ids)D[id]=document.getElementById(id);
   document.querySelectorAll('#pad .key').forEach(el=>{D.pad[el.dataset.k]=el});
   D.wayfinding=document.getElementById('wayfinding');
@@ -718,7 +738,7 @@ const store={get(k,d){try{const v=localStorage.getItem('ps5.'+k);return v==null?
 /* ═══ Sprache / Language ═══ */
 let lang=store.get('lang',((navigator.language||'de').toLowerCase().startsWith('de'))?'de':'en');
 const L=(de,en)=>lang==='en'?en:de;
-const CAMN={chase:['Verfolgung','Chase'],hood:['Cockpit','Cockpit'],cine:['Rundflug','Flyover'],orbit:['Frei','Free']};
+const CAMN={chase:['Verfolgung','Chase'],hood:['Cockpit','Cockpit'],cine:['Rundflug','Flyover'],drone:['Drohne','Drone']};
 const camLabel=m=>L(CAMN[m][0],CAMN[m][1]);
 function locEl(el,en,html){
   if(!el)return;
@@ -734,27 +754,34 @@ function locAttr(el,attr,en){
 }
 function locQ(sel,en,html){locEl(document.querySelector(sel),en,html)}
 const INTRO_EN=[
- {h:'Drive with WASD',p:'<b>Hold</b> the keys, do not tap — the jeep reacts instantly, even on a slope.',
+ {h:'Driving — the basics',
+  p:'<b>Hold</b> the keys, don’t tap — the jeep obeys instantly, even on a slope. The rest is practice. And paper.',
   li:['<b>W</b><span>Give it gas</span>','<b>S</b><span>Brake, then reverse</span>',
-      '<b>A / D</b><span>Steer — the gauge shows your input</span>','<b>Drive pad</b><span>below: the same keys for mouse and touch</span>'],
-  caps:{'Gas · Lenken · Bremse':'Throttle · Steer · Brake'}},
- {h:'Go sideways',p:'The handbrake breaks the rear loose — throttle keeps the drift alive.',
-  li:['<b>Space</b><span>pull in a bend: the rear steps out</span>','<b>W</b><span>keep the gas on — otherwise the drift ends</span>',
-      '<b>A / D</b><span>countersteer to catch it</span>','<b>Shift</b><span>boost for long hairpins</span>'],
+      '<b>A / D</b><span>Steer — the gauge shows your input</span>','<b>Drive pad</b><span>below: the same keys for mouse &amp; touch</span>'],
+  caps:{'Gas · Lenken · Bremse':'Gas · Steer · Brake'}},
+ {h:'Sideways is also forward',
+  p:'Handbrake, tail out, keep the throttle on — that’s the whole trick. Feels like talent immediately; costs a bit of gravel.',
+  li:['<b>Space</b><span>pull it in a bend: the rear steps out</span>','<b>W</b><span>keep the gas on — or the drift is over</span>',
+      '<b>A / D</b><span>countersteer and catch it</span>','<b>Shift</b><span>boost for long hairpins</span>'],
   caps:{'Leer':'Space'}},
- {h:'Collect ink rings',p:'The hand-drawn rings lie on the gravel tracks.',
-  li:['<b>Free Drive</b><span>explore at your own pace</span>','<b>Pass Chase</b><span>eight gates, measured mountain course, best time</span>',
-      '<b>Combo</b><span>quick gates in a row = up to ×9</span>','<b>Rocks</b><span>break the combo — trees do not</span>'],
+ {h:'Collect and chase',
+  p:'The hand-drawn rings sit right on the tracks — drive through, pocket the points. Or chase the best time up the mountain through eight gates?',
+  li:['<b>Free Drive</b><span>cruise and coil</span>','<b>Pass Chase</b><span>eight gates, timed course, best time</span>',
+      '<b>Combo</b><span>gates in quick succession = up to ×9</span>','<b>Rocks</b><span>break the combo — trees don’t</span>'],
   caps:{'Serie ×1 → ×9':'Combo ×1 → ×9'}},
- {h:'The workshop',p:'On the right (bottom on mobile) — every group folds out.',
-  li:['<b>Driving</b><span>engine, grip, body lean, handbrake force</span>','<b>Jeep</b><span>paint, body, ride height, lights</span>',
-      '<b>Mountain world</b><span>height, forest, track width, time, weather</span>','<b>Scenes</b><span>moods, randomize, save image</span>'],
-  caps:{'alles sofort live':'all changes live'}},
- {h:'Camera &amp; cinema',p:'Four cameras, mouse and keys.',
-  li:['<b>C</b><span>Chase → Cockpit → Flyover → Free</span>','<b>Drag</b><span>orbit freely around the jeep</span>',
-      '<b>Wheel</b><span>zoom / distance</span>','<b>H</b><span>cinema: hide everything, keep the world</span>'],
-  caps:{'Ziehen = drehen · Rad = zoomen':'Drag = orbit · Wheel = zoom'}}
-];
+ {h:'The sightseeing tour',
+  p:'Three fixed places are waiting: Drift Valley, the Ephem0ra Campus and the Mountain Climb. Plus a hut, a tower, a bridge, a cable car, a balloon, a stream — and at 13 stations, posters with facts on AI and quantum.',
+  li:['<b>Stations</b><span>13 posters with facts on AI &amp; quantum — just drive up</span>',
+      '<b>Fixed places</b><span>Drift Valley, Campus, Mountain Climb — pick them in the panel</span>',
+      '<b>Wildlife &amp; machines</b><span>deer step aside for the horn, the balloon floats, the cable car runs</span>',
+      '<b>Tip</b><span>the elevation map and “Places” show every stop</span>'],
+  caps:{'Die Rundfahrt · 13 Halte':'The grand tour · 13 stops'}},
+ {h:'Workshop, camera, cinema',
+  p:'The workshop sits on the right: engine, paint, weather, season — all live. And if you’d rather just watch: four cameras, the H key, peace.',
+  li:['<b>Workshop</b><span>engine, paint, weather, season — all live, instantly</span>',
+      '<b>C</b><span>Chase → Cockpit → Flyover → Drone</span>','<b>Drag &amp; wheel</b><span>send the drone circling and zoom</span>',
+      '<b>H</b><span>cinema: everything gone, only the world</span>'],
+  caps:{'Ziehen = drehen · Rad = zoomen':'Drag = orbit · Wheel = zoom'}}];
 function localizeIntroText(){
   document.querySelectorAll('.istep').forEach((step,i)=>{
     const en=INTRO_EN[i];if(!en)return;
@@ -773,11 +800,13 @@ function localizeStatic(){
   locQ('.brand span','MOUNTAINS · GRAVEL · FOREST');
 
   locQ('#mFree','Free Drive');locQ('#mTime','Pass Chase');
-  locQ('#bHelp','Guide');locQ('#bShot','Sketch');
+  locQ('#bHelp','Guide');
   locQ('#camLbl','Camera: ');
   locQ('#dDeg','0° slip angle');
   locAttr(document.querySelector('#wayfinding'),'aria-label','Fixed places');
   locQ('#wfToggle .wflbl','Places');
+  locQ('#wfRoute .wflbl','Knowledge route');
+  locAttr(document.querySelector('#wfRoute'),'aria-label','Knowledge route');
   locQ('#wayfinding [data-site="drift"]','Drift Valley');
   locQ('#wayfinding [data-site="campus"]','Ephem0ra Campus');
   locQ('#wayfinding [data-site="climb"]','Mountain Climb');
@@ -787,7 +816,7 @@ function localizeStatic(){
   locQ('#tk0 span','Give it gas — hold <b>W</b>',true);
   locQ('#tk1 span','Steer — <b>A</b> / <b>D</b>',true);
   locQ('#tk2 span','Drift — turn in, tap <b>Space</b>, keep the gas on',true);
-  locQ('#tk3 span','Drive through an ink ring');
+  locQ('#tk3 span','Drive through an ink ring — free points');
   locQ('#tk4 span','Switch camera — <b>C</b>',true);
   locQ('#hud .sl span:nth-child(1)','left');
   locQ('#hud .sl span:nth-child(2)','Steering');
@@ -795,6 +824,7 @@ function localizeStatic(){
   locQ('#altLbl','Alt.');locQ('#slopeLbl','Grade');
   locQ('#mapHead b','Elevation map');
   locQ('#maplegend .lbl','Compass');
+  locQ('#maplegend .stlbl','Stations');
   locQ('#pad .cap','Drive pad — hold');
   const padAria={gas:'Gas',brake:'Brake',left:'Steer left',right:'Steer right',hand:'Handbrake',boost:'Boost',horn:'Horn'};
   document.querySelectorAll('#pad .key').forEach(el=>locAttr(el,'aria-label',padAria[el.dataset.k]||el.textContent));
@@ -807,7 +837,7 @@ function localizeStatic(){
   locQ('#tHand','Hand<br>brake',true);locQ('#tBoost','Boost');locQ('#tHorn','Horn');locQ('#tBrake','Brake');locQ('#tGas','Gas');
   locQ('#hint','H — bring back the workshop');
   const lt=document.getElementById('loadtxt');if(lt)lt.textContent=lang==='en'?loadEn(loadRaw):loadRaw;
-  locQ('#gate .card > p','A mountain world straight out of a sketchbook: contour lines on paper, pine forest, gravel passes — and an off-road jeep you steer yourself over the crests and through the bends.');
+  locQ('#gate .card > p','There’s plenty going on between the contour lines today: knowledge stations with funny facts on AI and quantum, a cable car, a hot-air balloon, and deer who know your horn. Drive off, drift sideways, collect ink rings — or lean back and let the paper world work its charm. Don’t worry: paper forgives everything.');
   locQ('#gate .card > .lbl','W/S throttle &amp; brake · A/D steer · Space handbrake · Shift boost · L horn<br>C camera · R reset · P pause · H cinema · M sound · F1 guide');
   locQ('#gate .langlbl','Language');locAttr(document.querySelector('#langGate'),'aria-label','Language');
   locAttr(document.querySelector('#langPause'),'aria-label','Language');
@@ -837,22 +867,24 @@ function localizeDynamic(){
   if(D.bAudio){D.bAudio.setAttribute('aria-pressed',String(!muted));D.bAudio.setAttribute('title',muted?L('Ton einschalten','Turn sound on'):L('Ton ausschalten','Turn sound off'))}
   if(D.camTxt)D.camTxt.textContent=camLabel(camMode);
   if(D.bStart)D.bStart.textContent=L('Losfahren','Start driving');
-  if(D.introNext)D.introNext.textContent=introIdx===4?L('Jetzt fahren','Start driving'):L('Weiter','Next');
+  if(D.introNext)D.introNext.textContent=introIdx===4?L('Auf geht’s!','Let’s go!'):L('Weiter','Next');
   if(D.resTitle&&game&&game.over)D.resTitle.textContent=game.newBest?L('Neue Bestzeit!','New best time!'):L('Ziel!','Finish!');
   document.querySelectorAll('.langbtn').forEach(b=>{b.classList.toggle('on',b.dataset.lang===lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});
 }
 function applyLanguage(){
-  localizeStatic();localizeIntroText();localizeDynamic();
+  localizeStatic();localizeIntroText();localizeDynamic();buildRoutePanel();
   if(D.dockbody&&D.dockbody.children.length)applyWorkshopLang();
   refreshLanguageSigns();
 }
 function refreshLanguageSigns(){
   if(!chunks.length&&!game.ready)return;
-  for(const k in factCache)delete factCache[k];
-  for(const k in prodCache)delete prodCache[k];
-  for(const k in roadFactCache)delete roadFactCache[k];
-  for(const k in roadFactMats)delete roadFactMats[k];
-  rebuildSignTex();updateLandmarkSigns();
+  /* Texturen disposen statt nur die Caches leeren — kein GPU-Leak pro Sprachwechsel. */
+  for(const k in factCache){dropTexts(factCache[k]);factCache[k].dispose();delete factCache[k]}
+  for(const k in prodCache){dropTexts(prodCache[k]);prodCache[k].dispose();delete prodCache[k]}
+  for(const k in roadFactCache){dropTexts(roadFactCache[k]);roadFactCache[k].dispose();delete roadFactCache[k]}
+  for(const k in roadFactMats){roadFactMats[k].dispose();delete roadFactMats[k]}
+  for(const k in stationCache){dropTexts(stationCache[k]);stationCache[k].dispose();delete stationCache[k]}
+  rebuildSignTex();updateLandmarkSigns();updateStationSigns();
   if(chunks[0]&&chunks[0].userData.cx!=null)refresh(true);
 }
 function setLang(l){
@@ -875,7 +907,7 @@ const DEF={power:190,vmax:150,grip:1.0,steerSpeed:1.25,rear:1.0,hb:1.25,lean:1.0
  quality:'balanced',scale:1,wire:false,guides:false};
 const S=Object.assign({},DEF);
 const QUAL={low:{dpr:1,shadow:1024,veg:.5},balanced:{dpr:1.5,shadow:1536,veg:1},ultra:{dpr:2,shadow:2048,veg:1}};
-const car={x:0,z:0,y:0,h:0,vx:0,vz:0,vy:0,steer:0,yaw:0,speed:0,vF:0,vL:0,beta:0,rpm:850,gear:1,boost:100,
+const car={x:296,z:180,y:0,h:0,vx:0,vz:0,vy:0,steer:0,yaw:0,speed:0,vF:0,vL:0,beta:0,rpm:850,gear:1,boost:100,
  boosting:false,brake:0,accel:0,air:false,lastG:0,prevRate:0,pitch:0,roll:0,tPitch:0,tRoll:0,hit:0,slope:0,
  travel:[0,0,0,0],throttle:0,lastThrottle:0,
  delta:0,ax:0,ay:0,wheelspin:0,grace:0,pv:0,rv:0,hornP:0,mud:0,washed:false,inWater:false,splashT:0,
@@ -916,7 +948,9 @@ let buildWorkers=[],workerIdx=0;
 let firM=null,bushM=null,grassM=null,ZERO_M=null;
 /* Feste Welt-Dinge: Dörfer, Wegmarken, Tiere, Wetter */
 let landmarks,hutSign,towerSign,bridgeSign,cable,balloon,stream,fireGroup,flame,fireGlow,fireflyPts,rainbow,regionSignSeed=-1;
-const fixedSites={},fixedSiteSolids=[];
+const fixedSites={},fixedSiteSolids=[],stationPosters=[],stationVisited=Array(13).fill(false);
+let campusMats=[],hqGlass=null,ledMat=null,bollHead=null,boardShadowMat=null;
+let droneInit=false,droneTh=0,dronePh=1,droneRoll=0,droneBob=0,dronePos=null,droneTgt=null;
 let splatTex;const mudDecals=[],animals=[],ffData=[];
 let hornT=0,curReg=null,wRain=0,stormT=70,storming=false,stormDur=0,lightningT=0,flashV=0,rainbowT=0,ringT=1,rainSndT=0;
 const ringCool=new Map(),factCache={},prodCache={},roadFactCache={},roadFactMats={};
@@ -1299,7 +1333,10 @@ function mkText(txt,size,ink,halo){
   draw();const t=tex(c);TEXTS.push({draw,t});return t;
 }
 function redrawTexts(){for(const e of TEXTS){e.draw();e.t.needsUpdate=true}}
+const dropTexts=t=>{const j=TEXTS.findIndex(e=>e.t===t);if(j>=0)TEXTS.splice(j,1)};
 function rebuildSignTex(){
+  /* Alte Schild-Texturen sauber freigeben (kein Leak beim Sprachwechsel). */
+  for(const t of SIGN_TEX){dropTexts(t);t.dispose()}
   SIGN_TEX.length=0;
   SIGNPOOL.forEach((s,i)=>SIGN_TEX.push(mkText(L(s,SIGNPOOL_EN[i]),54,'#22443a','rgba(246,240,224,.96)')));
 }
@@ -1353,6 +1390,120 @@ function roadFactTex(i){const n=((i%FACTS.length)+FACTS.length)%FACTS.length,k=l
   return roadFactCache[k]||(roadFactCache[k]=mkRoadFact(L(FACTS[n],FACTS_EN[n]),n))}
 function roadFactMat(i){const n=((i%FACTS.length)+FACTS.length)%FACTS.length,k=lang+':'+n;
   return roadFactMats[k]||(roadFactMats[k]=new T.MeshStandardMaterial({map:roadFactTex(n),roughness:.93,metalness:0,envMapIntensity:.25}))}
+/* ═══ Campus-Tafeln & Wortmarken (Grammatik 1:1 von mkRoadFact) ═══ */
+function mkCampusBoard(kicker,title,meta){
+  const key='cb:'+(Array.isArray(kicker)?kicker[0]:kicker);
+  if(campusBoards[key])return campusBoards[key];
+  const W=768,H2=384,c=cv(W,H2),x=c.getContext('2d'),r=rng(771+key.length*7);
+  const draw=()=>{
+    x.clearRect(0,0,W,H2);
+    x.fillStyle='#f3ecd9';x.fillRect(0,0,W,H2);
+    for(let k=0;k<420;k++){x.fillStyle='rgba(98,82,58,'+(.02+r()*.04).toFixed(2)+')';x.fillRect(r()*W,r()*H2,1+r()*2,1+r()*2)}
+    x.fillStyle='#22443a';x.fillRect(0,0,W,64);
+    x.textBaseline='middle';x.textAlign='left';x.font='600 22px "IBM Plex Mono", monospace';
+    x.fillStyle='#f2ebdc';x.fillText(pick(kicker),28,34);
+    x.textAlign='right';x.font='600 19px "IBM Plex Mono", monospace';x.fillStyle='#d9a26a';
+    x.fillText(pick(meta),W-28,34);
+    x.strokeStyle='#22443a';x.lineWidth=4;x.strokeRect(8,8,W-16,H2-16);
+    x.strokeStyle='rgba(34,68,58,.32)';x.lineWidth=1.4;x.strokeRect(20,80,W-40,H2-100);
+    x.fillStyle='#b0413e';x.fillRect(24,80,4,H2-100);x.fillRect(W-28,80,4,H2-100);
+    x.textAlign='center';x.fillStyle='#22443a';x.font='700 52px Kalam,cursive';
+    const tstr=pick(title),words=tstr.split(' ');let line='',lines=[];
+    for(const w of words){const t2=line?line+' '+w:w;
+      if(x.measureText(t2).width>W-140&&line){lines.push(line);line=w}else line=t2}
+    if(line)lines.push(line);
+    if(lines.length>3){lines=lines.slice(0,3);lines[2]+=' …'}
+    const y0=208-(lines.length-1)*28;
+    lines.forEach((ln,k2)=>x.fillText(ln,W/2,y0+k2*56));
+    x.strokeStyle='rgba(34,68,58,.35)';x.lineWidth=1.5;x.beginPath();x.moveTo(40,330);x.lineTo(W-40,331);x.stroke();
+    x.textAlign='left';x.font='500 17px "IBM Plex Mono", monospace';x.fillStyle='rgba(34,68,58,.75)';
+    x.fillText(L('EPHEM0RA · FORSCHUNGSNOTIZ','EPHEM0RA · RESEARCH NOTE'),40,355);
+    x.textAlign='right';x.fillText(L('PAPIER-PASS','PAPER PASS'),W-40,355);
+  };
+  draw();const t=tex(c);t.anisotropy=4;TEXTS.push({draw,t});
+  campusBoards[key]=t;return t;
+}
+function mkCampusWordmark(w,h){
+  const key='wm:'+w+'x'+h;
+  if(campusBoards[key])return campusBoards[key];
+  const W=Math.round(w*90),H2=Math.round(h*90),c=cv(W,H2),x=c.getContext('2d'),r=rng(555+key.length);
+  const draw=()=>{
+    x.clearRect(0,0,W,H2);
+    x.fillStyle='#f2ebdc';x.fillRect(0,0,W,H2);
+    for(let k=0;k<W*H2/900;k++){x.fillStyle='rgba(98,82,58,.05)';x.fillRect(r()*W,r()*H2,1+r()*2,1+r()*2)}
+    const fs=H2*.42;
+    x.font='600 '+fs+'px "IBM Plex Mono", monospace';
+    x.fillStyle='#22443a';x.textAlign='center';x.textBaseline='middle';
+    const tw=x.measureText('EPHEM0RA').width;
+    x.fillText('EPHEM0RA',W/2,H2*.44);
+    x.fillStyle='#d9a26a';x.fillRect(W/2-tw*.55,H2*.72,tw*1.1,Math.max(3,H2*.035));
+  };
+  draw();const t=tex(c);t.anisotropy=4;TEXTS.push({draw,t});
+  campusBoards[key]=t;return t;
+}
+/* Tafel auf zwei Holzposten: Rahmen, Vorder-/Rückseite, Dach, Bodenschatten */
+function boardGroup(material,w,h){
+  if(!boardShadowMat)boardShadowMat=new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,opacity:.35});
+  const g=new T.Group(),cy=h/2+1.1;
+  const fr=new T.Mesh(new T.BoxGeometry(w+.3,h+.3,.13),boardWoodMat);fr.position.y=cy;fr.castShadow=true;fr.receiveShadow=true;g.add(fr);
+  const f=new T.Mesh(new T.PlaneGeometry(w,h),material);f.position.set(0,cy,.075);g.add(f);
+  const b=new T.Mesh(new T.PlaneGeometry(w,h),material);b.position.set(0,cy,-.075);b.rotation.y=Math.PI;g.add(b);
+  const pg=new T.BoxGeometry(.15,cy,.15);
+  for(const s of[-1,1]){const p=new T.Mesh(pg,boardWoodMat);p.position.set(s*w*.36,cy/2,0);p.castShadow=true;g.add(p)}
+  const rf=new T.Mesh(new T.BoxGeometry(w+.64,.12,.5),boardWoodMat);rf.position.set(0,cy+h/2+.1,0);rf.castShadow=true;g.add(rf);
+  const sh=new T.Mesh(new T.PlaneGeometry(w+1.6,h*.9).rotateX(-Math.PI/2),boardShadowMat);
+  sh.position.y=.03;sh.renderOrder=1;g.add(sh);
+  return g;
+}
+/* ═══ Wissensroute: Plakate (896×512) mit Stempel-Ecke ═══ */
+function stationTex(i){const k=lang+':'+i;return stationCache[k]||(stationCache[k]=mkStationPoster(i))}
+function mkStationPoster(i){
+  const W=896,H2=512,c=cv(W,H2),x=c.getContext('2d'),r=rng(900+i*31);
+  const draw=()=>{
+    x.clearRect(0,0,W,H2);
+    x.fillStyle='#f3ecd9';x.fillRect(0,0,W,H2);
+    for(let k=0;k<520;k++){x.fillStyle='rgba(98,82,58,'+(.02+r()*.04).toFixed(2)+')';x.fillRect(r()*W,r()*H2,1+r()*2,1+r()*2)}
+    const kind=STATION_KINDS[i]==='ki'?L('KI','AI'):L('QUANTEN','QUANTUM');
+    x.textBaseline='middle';x.textAlign='left';x.font='600 30px "IBM Plex Mono", monospace';
+    let mx=44;
+    x.fillStyle='#22443a';x.fillText(L('STATION','STATION'),mx,66);mx+=x.measureText(L('STATION','STATION')).width+16;
+    x.fillStyle='#b0413e';const num='№'+String(i+1).padStart(2,'0');x.fillText(num,mx,66);mx+=x.measureText(num).width+16;
+    x.fillStyle='#22443a';x.fillText('· '+kind,mx,66);
+    x.strokeStyle='rgba(34,68,58,.4)';x.lineWidth=2;x.beginPath();x.moveTo(40,100);x.lineTo(W-190,100);x.stroke();
+    x.font='700 47px Kalam, "Segoe Print", cursive';x.fillStyle='#22443a';
+    x.fillText(lang==='en'?STATION_TITLES_EN[i]:STATION_TITLES[i],44,150);
+    x.fillStyle='#b0413e';x.fillRect(30,190,5,200);x.fillRect(W-35,190,5,200);
+    x.font='700 31px Kalam, "Segoe Print", cursive';
+    const txt=lang==='en'?STATION_FACTS_EN[i]:STATION_FACTS[i];
+    const words=txt.split(' ');let line='',lines=[];
+    for(const w of words){const t2=line?line+' '+w:w;
+      if(x.measureText(t2).width>W-150&&line){lines.push(line);line=w}else line=t2}
+    if(line)lines.push(line);
+    if(lines.length>4){lines=lines.slice(0,4);lines[3]=lines[3].replace(/[,.;:]?$/,'')+' …'}
+    const y0=268-(lines.length-1)*21;
+    lines.forEach((ln,k2)=>x.fillText(ln,60,y0+k2*42));
+    x.strokeStyle='rgba(34,68,58,.35)';x.lineWidth=1.5;x.beginPath();x.moveTo(40,432);x.lineTo(W-40,433);x.stroke();
+    x.font='500 19px "IBM Plex Mono", monospace';x.fillStyle='rgba(34,68,58,.75)';
+    x.fillText(L('PAPIER-PASS · WISSENSROUTE ','PAPER PASS · KNOWLEDGE ROUTE ')+num,44,470);
+    /* Stempel-Ecke: gestrichelter Kreis bis zum Besuch, dann gold „eingedrückt" */
+    const sx=W-112,sy=112;
+    if(stationVisited[i]){
+      x.fillStyle='rgba(217,168,46,.16)';x.beginPath();x.arc(sx,sy,56,0,TAU);x.fill();
+      x.strokeStyle='#d9a82e';x.lineWidth=5;x.beginPath();x.arc(sx,sy,48,0,TAU);x.stroke();
+      x.strokeStyle='rgba(217,168,46,.8)';x.lineWidth=1.6;x.beginPath();x.arc(sx,sy,40,0,TAU);x.stroke();
+      x.save();x.translate(sx,sy);x.rotate(-.32);
+      x.font='700 17px "IBM Plex Mono", monospace';x.textAlign='center';x.fillStyle='#a8821f';
+      x.fillText(L('BESUCHT','VISITED'),0,0);x.restore();
+    }else{
+      x.strokeStyle='rgba(34,68,58,.35)';x.lineWidth=2;x.setLineDash([7,6]);
+      x.beginPath();x.arc(sx,sy,48,0,TAU);x.stroke();x.setLineDash([]);
+      x.font='600 14px "IBM Plex Mono", monospace';x.textAlign='center';x.fillStyle='rgba(34,68,58,.4)';
+      x.fillText(L('OFFEN','OPEN'),sx,sy);
+    }
+  };
+  draw();const t=tex(c);t.anisotropy=4;t.__redraw=draw;TEXTS.push({draw,t});
+  return t;
+}
 function mkSplat(){
   const c=cv(128,128),x=c.getContext('2d'),r=rng(77);
   for(let i=0;i<26;i++){const px=20+r()*88,py=20+r()*88,rad=3+r()*10;
@@ -1452,9 +1603,9 @@ function initRenderer(){
   orbit.onStart=()=>{dragging=true;idleT=0};
   orbit.onEnd=()=>{dragging=false;idleT=0};
   renderer.domElement.addEventListener('pointerdown',()=>{
-    if(camMode!=='orbit')setCam('orbit');idleT=0;focusGame()},true);
+    if(camMode!=='drone')setCam('drone');idleT=0;focusGame()},true);
   renderer.domElement.addEventListener('wheel',e=>{
-    if(camMode==='orbit')orbit.zoom(e.deltaY);
+    if(camMode==='drone')orbit.zoom(e.deltaY);
     else{S.chase=clamp(S.chase+Math.sign(e.deltaY)*.9,5,24);syncUI('chase')}},{passive:true});
   try{pmrem=new T.PMREMGenerator(renderer)}catch(e){pmrem=null}
 }
@@ -1638,6 +1789,52 @@ const FACTS_EN=[
  'Entanglement transmits no message — it is not a faster connection.',
  'Quantum error correction needs many physical qubits per logical qubit.',
  'A quantum computer does not simply calculate faster — it calculates differently.'];
+/* ═══ Wissens-Route: 13 feste Stationen (KI & Quanten) ═══
+   Anker: 1 Drift Valley (ca. -60/48, beim fixedSign) · 2 Campus-Tor (264/190)
+   3 Bergauffahrt-Tafel (8/-132) · 4 Hütte · 5 Aussichtsturm · 6 Dorfbrunnen
+   7 START-Bogen · 8 FINISH-Bogen · 9 Seilbahn-Talstation (p1) · 10 Ballon-Bodenspur
+   11 Brückenkopf · 12 Bach · 13 Gipfel-Pylon (8/-425).
+   FIXED_POI-Halte in Weltkoordinaten, Landmark-Halte im updateLandmarkSigns-Muster
+   an die jeweilige Region heften. Masthead: 'STATION №NN · KI' bzw. '· QUANTEN'. */
+const STATION_KINDS=['ki','ki','ki','ki','ki','ki','ki','ki','quant','quant','quant','quant','quant'];
+const STATION_TITLES=['Querdenker-Stelle','Die Wiege des Namens','Die steile Lernkurve',
+ 'Die erste Plaudertasche','Turings Weitsicht','Erst lernen, dann gewinnen','Zug 37',
+ 'Die Ziellinie für Weltmeister','Spuk auf Distanz','Noch nicht entschieden',
+ 'Bitte nicht kopieren','Durch die Wand','Kälter als das Weltall'];
+const STATION_TITLES_EN=['The Sideways Thinkers','Where the Name Was Born','The Steep Learning Curve',
+ 'The First Chatterbox','Turing’s Long View','First Learn, Then Win','Move 37',
+ 'The Finish Line for Champions','Spooky at a Distance','Undecided (For Now)',
+ 'Please Do Not Copy','Through the Wall','Colder Than Space'];
+const STATION_FACTS=[
+ 'Manche KI lernt wie du hier: probieren, Belohnung kassieren, noch mal. Forscher nennen das bestärkendes Lernen.',
+ 'Den Begriff „Künstliche Intelligenz“ prägte 1956 eine Sommerwerkstatt in Dartmouth (USA). Älter als dein Handy — und vermutlich als du.',
+ 'Für Computer ist Schach ein Klacks — Fahren, Laufen, Greifen sind echte Knochenarbeit. Das nennt sich Moravec-Paradox.',
+ '1966: ELIZA, der erste Chatbot, spiegelte Fragen zurück wie ein geduldiger Nachbar am Zaun — und alle redeten gern mit ihr.',
+ '1950 schlug Alan Turing vor, Intelligenz am Verhalten zu messen statt ins Innere zu schauen. Sein „Imitation Game“ ist bis heute berühmt.',
+ 'Arthur Samuel baute 1959 ein Dame-Programm, das aus jeder Partie lernte — und irgendwann ihn selbst schlug. Er prägte: „Maschinenlernen“.',
+ '2016 spielte die Go-KI AlphaGo einen Zug, den fast kein Mensch gespielt hätte: Nummer 37. Sie gewann das Match 4:1.',
+ '1997 schlug der Rechner Deep Blue Schachweltmeister Kasparov im Match — der erste Weltmeister-Sieg einer Maschine unter Turnierbedingungen.',
+ 'Die Gondeln hängen am selben Seil — verschränkte Quanten brauchen keins. Sie bleiben verbunden, egal wie weit. Einstein fand das „spukhaft“.',
+ 'Ein Qubit ist 0 und 1 gleichzeitig — bis man nachmisst. Erst die Messung zwingt es zu einer Antwort. Nennt sich Superposition.',
+ 'Diese Brücke ließe sich zweimal bauen. Einen Quantenzustand kopieren? Verboten — das No-Cloning-Theorem kennt keine Duplikate.',
+ 'Der Tunneleffekt: Teilchen schlüpfen durch Wände, die zu hoch sind. Ohne ihn würde die Sonne nicht leuchten — und der Bach nicht fließen.',
+ 'Qubits arbeiten in Kühlschränken, kälter als das Weltall — nahe minus 273 °C. Dieser Gipfel wirkt dagegen wie ein Strandurlaub.'];
+const STATION_FACTS_EN=[
+ 'Some AI learns the way you drive here: try, collect a reward, try again. Researchers call it reinforcement learning.',
+ 'The term “artificial intelligence” was coined at a 1956 summer workshop in Dartmouth, USA. Older than your phone — and probably than you.',
+ 'For computers, chess is easy — driving, walking and grabbing are real hard labour. That’s called Moravec’s paradox.',
+ '1966: ELIZA, the first chatbot, bounced questions back like a patient neighbour over the fence — and everyone loved talking to it.',
+ 'In 1950, Alan Turing proposed judging intelligence by behaviour instead of looking inside. His “Imitation Game” is famous to this day.',
+ 'In 1959, Arthur Samuel’s checkers program learned game by game — and eventually beat its own maker. He coined the term “machine learning”.',
+ 'In 2016, the Go AI AlphaGo played move 37 — a move almost no human would have chosen. It won the match 4–1.',
+ 'In 1997, the computer Deep Blue beat world chess champion Kasparov in a match — a machine’s first such win under tournament conditions.',
+ 'These cabins share one cable — entangled quanta need none. They stay linked however far apart. Einstein found that “spooky”.',
+ 'A qubit is 0 and 1 at once — until you measure. Only measurement forces it to pick an answer. It’s called superposition.',
+ 'This bridge could be built twice. Copy a quantum state? Not allowed — the no-cloning theorem knows no duplicates.',
+ 'The tunnel effect: particles slip through walls that are actually too tall. Without it, the sun wouldn’t shine — nor would this stream flow.',
+ 'Qubits work in fridges colder than outer space — near −273 °C. Compared to that, this summit is basically a beach holiday.'];
+const stationCache={},campusBoards={};
+const pick=v=>Array.isArray(v)?(lang==='en'?v[1]:v[0]):v;
 function seed2(x,z){let n=(x|0)*374761393+(z|0)*668265263;n=(n^(n>>>13))|0;
  n=Math.imul(n,1274126177);return((n^(n>>>16))>>>0)}
 function firGeo(){
@@ -2145,10 +2342,12 @@ function stageSync(){
   });
 }
 function buildStage(){
-  for(const g of stageGates)scene.remove(g.group);
+  for(const g of stageGates){scene.remove(g.group);
+    if(g.label.material.map){g.label.material.map.dispose();dropTexts(t=>t===g.label.material.map)}
+    g.label.material.dispose();g.ring.geometry.dispose();g.ring.material.dispose()}
   stageGates.length=0;
-  if(stageArch){scene.remove(stageArch);stageArch=null}
-  if(finishArch){scene.remove(finishArch);finishArch=null}
+  if(stageArch){scene.remove(stageArch);stageArch.traverse(o=>{if(o.isSprite){if(o.material.map){o.material.map.dispose();dropTexts(t=>t===o.material.map)}o.material.dispose()}if(o.geometry&&o.geometry.type==='BoxGeometry')o.geometry.dispose()});stageArch=null}
+  if(finishArch){scene.remove(finishArch);finishArch.traverse(o=>{if(o.isSprite){if(o.material.map){o.material.map.dispose();dropTexts(t=>t===o.material.map)}o.material.dispose()}if(o.geometry&&o.geometry.type==='BoxGeometry')o.geometry.dispose()});finishArch=null}
   const geo=new T.PlaneGeometry(9.4,9.4);
   STAGE.gates.forEach((g,i)=>{
     const grp=new T.Group();grp.position.set(g.x,H(g.x,g.z),g.z);
@@ -2596,7 +2795,12 @@ function applyHour(){
   scene.fog.color.copy(P.fog);renderer.setClearColor(P.fog,1);
   for(const c of clouds)c.material.opacity=clamp(.34+P.amb*.4,.24,.78);
   for(const r of ridges)r.material.opacity=(r.userData.baseOpacity||.8)*clamp(.62+P.amb*.38,.48,1);
-  applyJeep();envDirty=true;
+  applyJeep();campusNight(P.night);envDirty=true;
+}
+function campusNight(n){
+  if(hqGlass)hqGlass.emissiveIntensity=.12+n*1.1;
+  if(ledMat)ledMat.emissiveIntensity=.6+n*1.6;
+  if(bollHead)bollHead.emissiveIntensity=.15+n*1.4;
 }
 function applyRain(){
   terrainMat.roughness=.96-S.rain*.34;terrainMat.envMapIntensity=.3+S.rain*.8;
@@ -2737,7 +2941,7 @@ function buildUI(){
       gb.innerHTML+='<div class="chips">'+['Alm-Mittag','Gipfel-Abend','Nebelwald','Driftpass']
         .map((n,i)=>'<button class="chip" data-p="'+i+'">'+L(PRESETS[i].n,PRESETS[i].en)+'</button>').join('')+'</div>'+
         '<div class="acts"><button class="act p" id="bRand">'+L('Zufall','Random')+'</button><button class="act" id="bReset">'+L('Zurücksetzen','Reset')+'</button>'+
-        '<button class="act" id="bRespawn">'+L('Auto holen','Fetch jeep')+'</button><button class="act" id="bShot2">'+L('Bild speichern','Save image')+'</button></div>'+
+        '<button class="act" id="bRespawn">'+L('Auto holen','Fetch jeep')+'</button></div>'+
         '<div class="keys"><div><span>'+L('Gas / Bremse','Throttle / brake')+'</span><b>W / S</b></div><div><span>'+L('Lenken','Steer')+'</span><b>A / D</b></div>'+
         '<div><span>'+L('Driften','Drift')+'</span><b>'+L('Leertaste + W','Space + W')+'</b></div><div><span>'+L('Schub','Boost')+'</span><b>'+L('Umschalt','Shift')+'</b></div>'+
         '<div><span>'+L('Hupe (Tiere verscheuchen)','Horn (scare animals)')+'</span><b>L</b></div>'+
@@ -2749,7 +2953,6 @@ function buildUI(){
   $('#bRand').addEventListener('click',randomize);
   $('#bReset').addEventListener('click',()=>{Object.assign(S,DEF);syncAll();terrainDirty=true;toast(L('Alles zurückgesetzt','Everything reset'))});
   $('#bRespawn').addEventListener('click',()=>{respawn();toast(L('Auto zurückgeholt','Jeep recovered'))});
-  $('#bShot2').addEventListener('click',shot);
   for(let i=0;i<=10;i++){
     const a=(135+i*27)*Math.PI/180;
     const l=document.createElementNS('http://www.w3.org/2000/svg','line');
@@ -2758,8 +2961,8 @@ function buildUI(){
     l.setAttribute('y2',(80+Math.sin(a)*(i%5===0?45:50)).toFixed(1));
     if(i>=8)l.setAttribute('stroke','#b0413e');
     D.gTicks.appendChild(l)}
-  /* Auf schmalen Bildschirmen startet die Werkstatt als flache Leiste, damit die Fahrbahn sichtbar bleibt. */
-  if(uiState.dockmin!=null?uiState.dockmin:matchMedia('(max-width:520px)').matches)document.body.classList.add('dockmin');
+  /* Werkstatt startet überall als flache Leiste, damit die Fahrbahn frei bleibt. Wer sie aufklappt, behält sie dauerhaft (uiState). */
+  if(uiState.dockmin!=null?uiState.dockmin:true)document.body.classList.add('dockmin');
   if(uiState.mapfold)D.mapwrap.classList.add('fold');
   if(uiState.tutfold)D.tut.classList.add('fold');
 }
@@ -2781,7 +2984,7 @@ function applyWorkshopLang(){
   document.querySelectorAll('.chip').forEach((c,i)=>{const p=PRESETS[i];if(p)c.textContent=L(p.n,p.en)});
   const bset=(id,de,en)=>{const b=document.getElementById(id);if(b)b.textContent=L(de,en)};
   bset('bRand','Zufall','Random');bset('bReset','Zurücksetzen','Reset');
-  bset('bRespawn','Auto holen','Fetch jeep');bset('bShot2','Bild speichern','Save image');
+  bset('bRespawn','Auto holen','Fetch jeep');
   const keys=document.querySelectorAll('#dockbody .keys span');
   const kt=[['Gas / Bremse','Throttle / brake'],['Lenken','Steer'],['Driften','Drift'],['Schub','Boost'],
     ['Hupe (Tiere verscheuchen)','Horn (scare animals)'],['Kamera','Camera'],['Pause / Kino','Pause / cinema'],
@@ -2860,16 +3063,22 @@ function initAudio(){
       else g.connect(master);
       return{g,f:fl,p}};
     const wind=bed('lowpass',520,.7),rain=bed('highpass',2500,.7),
-          grav=bed('bandpass',2200,1,0),grs=bed('bandpass',900,.8),scr=bed('bandpass',1650,6,0);
+          grav=bed('bandpass',2200,1,0),grs=bed('bandpass',900,.8),scr=bed('bandpass',1650,6,0),
+          ind=bed('bandpass',1100,1.3);
     const eg=ctx.createGain();eg.gain.value=0;
     const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.Q.value=1.2;
     const bod=ctx.createBiquadFilter();bod.type='peaking';bod.frequency.value=118;bod.Q.value=3.2;bod.gain.value=7;
     const sh=ctx.createWaveShaper(),cu=new Float32Array(1024);
     for(let i=0;i<1024;i++){const x=i/512-1;cu[i]=Math.tanh(x*1.9)}
-    sh.curve=cu;eg.connect(sh);sh.connect(bod);bod.connect(lp);lp.connect(master);
+    sh.curve=cu;eg.connect(sh);
+    /* Zündpulse: eine Verstärkungsstufe, die mit der Zündfrequenz pulsiert —
+       aus dem Sinus-Brummen wird ein laufender Motor (Verbrennungstakte). */
+    const amG=ctx.createGain();amG.gain.value=.82;sh.connect(amG);amG.connect(bod);bod.connect(lp);lp.connect(master);
+    const puls=ctx.createOscillator();puls.type='sine';puls.frequency.value=28;
+    const pdep=ctx.createGain();pdep.gain.value=.2;puls.connect(pdep);pdep.connect(amG.gain);puls.start();
     const es=ctx.createGain();es.gain.value=.1;lp.connect(es);es.connect(verb);
     const oscs=[];
-    [[.5,'sine',.42],[1,'sawtooth',.3],[2,'square',.1],[3.02,'sawtooth',.05]].forEach(o=>{
+    [[.5,'sine',.38],[1,'sawtooth',.28],[1.006,'sawtooth',.16],[2,'square',.09],[3.02,'sawtooth',.05]].forEach(o=>{
       const os=ctx.createOscillator();os.type=o[1];os.frequency.value=40;
       const g=ctx.createGain();g.gain.value=o[2];os.connect(g);g.connect(eg);os.start();
       oscs.push({os,m:o[0]})});
@@ -2908,6 +3117,7 @@ function initAudio(){
       s.start(t);s.stop(t+dur+.05)};
     audio={ctx,master,wind:wind.g,rain:rain.g,grav:grav.g,gravF:grav.f,gravP:grav.p,grs:grs.g,
      scr:scr.g,scrF:scr.f,scrP:scr.p,eg,lp,oscs,clat:clat.g,clatF:clat.f,turbo,tg,padG,
+     puls,ind:ind.g,indF:ind.f,
      setVolume(v){master.gain.setTargetAtTime(muted?0:v*.95,ctx.currentTime,.08)},
      setRain(r){rain.g.gain.setTargetAtTime(muted?0:r*.055,ctx.currentTime,.2)},
      blip(f,d,t,v,s){one(f,d,t,v,s,.18)},
@@ -2979,9 +3189,14 @@ function audioTick(dt){
   try{
     const t=audio.ctx.currentTime,rpmN=clamp((car.rpm-800)/6200,0,1),fire=car.rpm/60*2;
     for(const o of audio.oscs)o.os.frequency.setTargetAtTime(fire*o.m,t,.045);
+    /* Der Zündpuls folgt der Zündfrequenz. */
+    audio.puls.frequency.setTargetAtTime(fire,t,.05);
     const thr=car.throttle,load=clamp(Math.abs(car.slope)*1.4+thr*.7,0,1);
+    /* Ansaug-Atem: bandpassig, am Gas und Drehzahl. */
+    audio.indF.frequency.setTargetAtTime(480+fire*3.2,t,.07);
+    audio.ind.gain.setTargetAtTime(thr*(.016+rpmN*.028),t,.08);
     audio.lp.frequency.setTargetAtTime(420+rpmN*2100+thr*900,t,.06);
-    audio.eg.gain.setTargetAtTime(game.paused?.006:(.05+thr*.075+rpmN*.045+load*.03+(car.boosting?.04:0)),t,.07);
+    audio.eg.gain.setTargetAtTime(game.paused?.006:(.055+thr*.085+rpmN*.05+load*.03+(car.boosting?.04:0)),t,.07);
     audio.clatF.frequency.setTargetAtTime(fire*3.2,t,.05);
     audio.clat.gain.setTargetAtTime(game.paused?0:(.012+load*.03)*(1-rpmN*.45),t,.08);
     audio.turbo.frequency.setTargetAtTime(900+rpmN*3400,t,.08);
@@ -3083,7 +3298,6 @@ function bindInput(){
   bindHold(D.tHand,'hand');bindHold(D.tBoost,'boost');bindHold(D.tHorn,'horn');
   D.bAudio.addEventListener('click',()=>{toggleAudio();focusGame()});
   D.bCam.addEventListener('click',()=>{cycleCam();focusGame()});
-  D.bShot.addEventListener('click',()=>{shot();focusGame()});
   D.bPause.addEventListener('click',()=>{game.paused?resume():pause()});
   D.bHelp.addEventListener('click',openIntro);
   D.bHelp2.addEventListener('click',()=>{D.pauseOv.classList.add('hide');openIntro()});
@@ -3121,6 +3335,14 @@ function bindInput(){
     setFold(!!uiState.wffold);
     wfToggle.addEventListener('click',()=>{setFold(!D.wayfinding.classList.contains('fold'));ping();focusGame()});
   }
+  const wfRToggle=document.getElementById('wfRToggle');
+  if(wfRToggle){
+    const setFold=f=>{D.wfRoute.classList.toggle('fold',f);wfRToggle.setAttribute('aria-expanded',String(!f));
+      uiState.wrfold=f;store.set('ui',uiState)};
+    /* Die 13 Stationen der Wissensroute stehen zu; ein Klick öffnet sie. Gespeicherte Nutzerwahl gewinnt. */
+    setFold(uiState.wrfold!=null?!!uiState.wrfold:true);
+    wfRToggle.addEventListener('click',()=>{setFold(!D.wfRoute.classList.contains('fold'));ping();focusGame()});
+  }
 }
 
 /* ═══ Intro & Tutorial ═══ */
@@ -3134,7 +3356,7 @@ function introGo(i){
   [...D.dots.children].forEach((el,k)=>el.classList.toggle('on',k===introIdx));
   D.introStep.textContent=(introIdx+1)+' / 5';
   D.introBack.style.visibility=introIdx===0?'hidden':'visible';
-  D.introNext.textContent=introIdx===4?L('Jetzt fahren','Start driving'):L('Weiter','Next');
+  D.introNext.textContent=introIdx===4?L('Auf geht’s!','Let’s go!'):L('Weiter','Next');
   ping();
 }
 function openIntro(){
@@ -3160,10 +3382,24 @@ function tutTask(w){
 }
 
 /* ═══ Kamera ═══ */
-const CAMS=['chase','hood','cine','orbit'];
+const CAMS=['chase','hood','cine','drone'];
+/* Drohne: Winkel/Distanz aus der aktuellen Kameraposition übernehmen — Übergang weich */
+function droneSync(hard){
+  const ox=camera.position.x-car.x,oy=camera.position.y-(car.y+1.2),oz=camera.position.z-car.z;
+  const ol=Math.max(Math.hypot(ox,oy,oz),.001);
+  droneTh=Math.atan2(ox,oz);dronePh=Math.acos(clamp(oy/ol,-1,1));
+  orbit.r=clamp(ol,5,62);
+  if(hard){dronePos.copy(camera.position);droneTgt.set(car.x,car.y+1.2,car.z)}
+  droneInit=true;
+}
+function droneReset(){
+  const bx=car.x-Math.cos(car.h)*S.chase*1.15,bz=car.z-Math.sin(car.h)*S.chase*1.15;
+  camera.position.set(bx,car.y+3.4,bz);camera.lookAt(car.x,car.y+1.2,car.z);
+  droneSync(true);
+}
 function setCam(m){
-  camMode=m;D.camTxt.textContent=camLabel(m);orbit.enabled=(m==='orbit');
-  if(m==='orbit'){orbit.target.set(car.x,car.y+1.2,car.z);orbit.sync()}
+  camMode=m;D.camTxt.textContent=camLabel(m);orbit.enabled=(m==='drone');
+  if(m==='drone')droneSync(true);
 }
 function cycleCam(){setCam(CAMS[(CAMS.indexOf(camMode)+1)%CAMS.length]);
   toast(L('Kamera: ','Camera: ')+camLabel(camMode));ping();tutTask('cam')}
@@ -3173,17 +3409,38 @@ function updateCamera(dt){
   shake=Math.max(0,shake-dt*2.4);
   driftCam=damp(driftCam,car.drifting?clamp(Math.abs(car.beta)*1.5,0,1):0,car.drifting?6:3,dt);
   const sh=shake*(Math.random()-.5);
-  if(camMode==='orbit'){
-    const d=tmpV.copy(carPos).sub(prevCar);
-    orbit.target.add(d);camera.position.add(d);
-    orbit.auto=S.drift&&!dragging&&idleT>3.5;orbit.update();
-    const gh=H(camera.position.x,camera.position.z)+1.8;
-    if(camera.position.y<gh)camera.position.y=gh;
+  if(camMode==='drone'){
+    /* Drohne: folgt mit Trägheit hinter dem Jeep, schwebt im Stand, kreist per Drag */
+    droneBob+=dt;
+    if(dragging){droneTh+=orbit.vt;dronePh=clamp(dronePh+orbit.vp,.22,1.42);orbit.vt=orbit.vp=0}
+    else{
+      /* Im Fahrbetrieb reiht sie sich sanft wieder hinter das Auto ein, im Stand bleibt sie */
+      const wantTh=Math.atan2(-fx,-fz);
+      droneTh+=Math.atan2(Math.sin(wantTh-droneTh),Math.cos(wantTh-droneTh))*(1-Math.exp(-1.6*dt));
+      dronePh=damp(dronePh,.98+sp*.1,1.2,dt);
+    }
+    const R=clamp(orbit.r,5,62)*(1+sp*.45);
+    droneTgt.lerp(tmpV.set(car.x,car.y+1.2,car.z),1-Math.exp(-5*dt));
+    camWant.set(droneTgt.x+R*Math.sin(dronePh)*Math.sin(droneTh),
+      droneTgt.y+R*Math.cos(dronePh)+Math.sin(droneBob*1.7)*.22*(1-sp),
+      droneTgt.z+R*Math.sin(dronePh)*Math.cos(droneTh));
+    const gh=H(camWant.x,camWant.z)+1.6;if(camWant.y<gh)camWant.y=gh;
+    /* Feder: die Position eilt dem Wunschziel träge hinterher */
+    dronePos.lerp(camWant,1-Math.exp(-3.4*dt));
+    const gh2=H(dronePos.x,dronePos.z)+1.3;if(dronePos.y<gh2)dronePos.y=gh2;
+    camera.position.copy(dronePos);
+    camTgt.lerp(tmpV.set(droneTgt.x,droneTgt.y+.2,droneTgt.z),1-Math.exp(-6*dt));
+    camera.lookAt(camTgt);
+    /* Fahne: in Kurven kippt die Drohne leicht mit */
+    droneRoll=damp(droneRoll,clamp(-car.beta*.5,-.2,.2),4,dt);
+    camera.rotateZ(droneRoll);
+    camera.fov=damp(camera.fov,S.fov-4+sp*6,3,dt);camera.updateProjectionMatrix();
   }else if(camMode==='chase'){
     /* Kamera folgt der Fahrtrichtung statt der Nase: der Driftwinkel wird sichtbar */
     const want=car.h+(car.speed>3&&car.vF>0?car.beta*.82:0);
     camHead+=Math.atan2(Math.sin(want-camHead),Math.cos(want-camHead))*(1-Math.exp(-4.5*dt));
-    const dx=Math.cos(camHead),dz=Math.sin(camHead),dist=S.chase+sp*2.2+driftCam*1.4;
+    const dx=Math.cos(camHead),dz=Math.sin(camHead);
+    const dist=S.chase+sp*2.2+driftCam*1.4+(car.boosting?1.6:0);
     camWant.set(car.x-dx*dist,car.y+3.3+sp,car.z-dz*dist);
     /* Sanftes Anheben über Hügeln & Dörfern statt hartem Klemmen */
     let clear=0;
@@ -3193,21 +3450,23 @@ function updateCamera(dt){
       if(need>clear)clear=need}
     camLift=damp(camLift,Math.max(0,clear),3.5,dt);
     camWant.y+=camLift;
-    camera.position.lerp(camWant,1-Math.exp(-12*dt));
+    camera.position.lerp(camWant,1-Math.exp(-(12-sp*3)*dt));
     camTgt.lerp(tmpV.set(car.x+dx*4.5,car.y+1.3,car.z+dz*4.5),1-Math.exp(-14*dt));
     camera.lookAt(camTgt);
-    camera.fov=damp(camera.fov,S.fov+sp*7+driftCam*5,4,dt);camera.updateProjectionMatrix();
+    camera.fov=damp(camera.fov,S.fov+sp*7+driftCam*5+(car.boosting?4:0),4,dt);camera.updateProjectionMatrix();
   }else if(camMode==='hood'){
-    camera.position.set(car.x+fx*.35,car.y+1.92+S.lift,car.z+fz*.35);
+    camera.position.set(car.x+fx*.35,car.y+1.92+S.lift+(car.boosting?Math.sin(idleT*55)*.012:0),car.z+fz*.35);
     camTgt.lerp(tmpV.set(car.x+fx*26,car.y+1.9,car.z+fz*26),1-Math.exp(-12*dt));
     camera.lookAt(camTgt);
-    camera.fov=damp(camera.fov,S.fov+4+sp*7,4,dt);camera.updateProjectionMatrix();
+    camera.rotateZ(clamp(-car.vL*.0045,-.05,.05));
+    camera.fov=damp(camera.fov,S.fov+4+sp*7+(car.boosting?3:0),4,dt);camera.updateProjectionMatrix();
   }else{
+    /* Rundflug: sanftere Höhe, weicheres Nachziehen */
     camAngle+=dt*(S.drift?.16:.05);
-    const rr=12+Math.sin(camAngle*.6)*2.4;
-    camWant.set(car.x+Math.cos(camAngle)*rr,car.y+4.0+Math.sin(camAngle*.8)*1.8,car.z+Math.sin(camAngle)*rr);
+    const rr=12+Math.sin(camAngle*.6)*2.0;
+    camWant.set(car.x+Math.cos(camAngle)*rr,car.y+3.6+Math.sin(camAngle*.8)*1.2,car.z+Math.sin(camAngle)*rr);
     const gh=H(camWant.x,camWant.z)+2.2;if(camWant.y<gh)camWant.y=gh;
-    camera.position.lerp(camWant,1-Math.exp(-3.2*dt));
+    camera.position.lerp(camWant,1-Math.exp(-2.6*dt));
     camTgt.lerp(tmpV.set(car.x,car.y+1.2,car.z),1-Math.exp(-6*dt));
     camera.lookAt(camTgt);
     camera.fov=damp(camera.fov,S.fov-6,3,dt);camera.updateProjectionMatrix();
@@ -3449,71 +3708,171 @@ function buildLandmarks(){
   bridgeSign.scale.set(11,4.2,1);bridgeSign.position.set(0,7.5,0);br.add(bridgeSign);
   scene.add(br);landmarks.bridge=br;
 }
-function makeFixedRoad(points,width,material,closed=false){
-  const verts=[],indices=[],n=points.length;
+function makeFixedRoad(points,width,material,closed=false,parent){
+  const verts=[],uvs=[],indices=[],n=points.length;
+  let dist=0;
   for(let i=0;i<n;i++){
     const a=points[(i-1+n)%n],b=points[i],c=points[(i+1)%n];
     const dx=c.x-a.x,dz=c.z-a.z,len=Math.hypot(dx,dz)||1,nx=-dz/len,nz=dx/len;
-    for(const side of[-1,1]){const x=b.x+nx*width*.5*side,z=b.z+nz*width*.5*side;verts.push(x,H(x,z)+.09,z)}
+    if(i>0)dist+=Math.hypot(b.x-points[i-1].x,b.z-points[i-1].z);
+    for(const side of[-1,1]){const x=b.x+nx*width*.5*side,z=b.z+nz*width*.5*side;verts.push(x,H(x,z)+.09,z);uvs.push((side+1)*.5,dist/7.5)}
   }
   const end=closed?n:n-1;
   for(let i=0;i<end;i++){const j=(i+1)%n,a=i*2,b=a+1,c=j*2,d=c+1;indices.push(a,b,c,b,d,c)}
-  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.setIndex(indices);geo.computeVertexNormals();
-  const mesh=new T.Mesh(geo,material);mesh.receiveShadow=true;scene.add(mesh);return mesh;
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));
+  geo.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));geo.setIndex(indices);geo.computeVertexNormals();
+  const mesh=new T.Mesh(geo,material);mesh.receiveShadow=true;(parent||scene).add(mesh);return mesh;
 }
-function fixedSign(x,z,text,scale=12){
+function fixedSign(x,z,text,scale=12,parent){
   const y=H(x,z),g=new T.Group(),pole=new T.Mesh(new T.CylinderGeometry(.13,.18,3.8,7),new T.MeshStandardMaterial({color:0x5c4a34,roughness:.9}));pole.position.y=1.9;pole.castShadow=true;g.add(pole);
-  const board=new T.Sprite(new T.SpriteMaterial({map:mkText(text,46,'#22443a','rgba(246,240,224,.96)'),transparent:true,depthWrite:false}));board.scale.set(scale,scale*.42,1);board.position.y=4.15;g.add(board);g.position.set(x,y,z);scene.add(g);return g;
+  const board=new T.Sprite(new T.SpriteMaterial({map:mkText(text,46,'#22443a','rgba(246,240,224,.96)'),transparent:true,depthWrite:false}));board.scale.set(scale,scale*.42,1);board.position.y=4.15;g.add(board);g.position.set(x,y,z);(parent||scene).add(g);return g;
 }
 function buildFixedSites(){
+  /* Re-Entry-Schutz („Berge falten“ kann die Funktion erneut rufen): alte Gruppen
+     aus der Szene nehmen und ihre Geometrien/Materialien freigeben. */
+  for(const g of[fixedSites.drift,fixedSites.campus,fixedSites.climb]){
+    if(!g||!g.parent)continue;
+    scene.remove(g);
+    g.traverse(o=>{if(!o.isSprite&&o.geometry)o.geometry.dispose()});
+  }
+  for(const m of campusMats)m.dispose();
+  campusMats.length=0;fixedSiteSolids.length=0;
   fixedSites.drift=new T.Group();fixedSites.campus=new T.Group();fixedSites.climb=new T.Group();
-  const court=new T.MeshStandardMaterial({color:0x899083,roughness:1});
-  const glass=new T.MeshStandardMaterial({color:0x496b6d,roughness:.32,metalness:.18,emissive:0x172b2b,emissiveIntensity:.13});
-  const concrete=new T.MeshStandardMaterial({color:0xd9d3c4,roughness:.9});
-  const roof=new T.MeshStandardMaterial({color:0x344c49,roughness:.72,metalness:.08});
-  const accent=new T.MeshStandardMaterial({color:0xb0413e,roughness:.62,metalness:.05});
-  const poleMat=new T.MeshStandardMaterial({color:0x5c4a34,roughness:.9});
+  scene.add(fixedSites.drift,fixedSites.campus,fixedSites.climb);
+  const mat=m=>{campusMats.push(m);return m};
+  const court=mat(new T.MeshStandardMaterial({color:0x899083,roughness:1}));
+  const glass=mat(new T.MeshStandardMaterial({color:0x496b6d,roughness:.32,metalness:.18,emissive:0x172b2b,emissiveIntensity:.13}));
+  const concrete=mat(new T.MeshStandardMaterial({color:0xd9d3c4,roughness:.9}));
+  const roof=mat(new T.MeshStandardMaterial({color:0x344c49,roughness:.72,metalness:.08}));
+  const accent=mat(new T.MeshStandardMaterial({color:0xb0413e,roughness:.62,metalness:.05}));
+  const poleMat=mat(new T.MeshStandardMaterial({color:0x5c4a34,roughness:.9}));
+  const inkMat=mat(new T.MeshStandardMaterial({color:0x3c4046,roughness:.85}));
+  const goldMat=mat(new T.MeshStandardMaterial({color:0xd9a26a,roughness:.55,metalness:.25}));
+  const blueMat=mat(new T.MeshStandardMaterial({color:0x4a6f9e,roughness:.6,metalness:.1}));
+  hqGlass=mat(new T.MeshStandardMaterial({color:0x496b6d,roughness:.32,metalness:.18,emissive:0xffd9a0,emissiveIntensity:.12}));
+  ledMat=mat(new T.MeshStandardMaterial({color:0x1c2733,emissive:0x4a7bd8,emissiveIntensity:.6}));
+  bollHead=mat(new T.MeshStandardMaterial({color:0x6a5636,emissive:0xffca7a,emissiveIntensity:.15}));
   const d=FIXED_POI[0],c=FIXED_POI[1];
-  const pad=new T.Mesh(new T.CircleGeometry(31,40),court);pad.rotation.x=-Math.PI/2;pad.position.set(d.x,H(d.x,d.z)+.035,d.z);pad.scale.set(1.38,.95,1);scene.add(pad);
-  const campusGround=new T.Mesh(new T.PlaneGeometry(104,84),new T.MeshStandardMaterial({color:0xaaa98f,roughness:1}));campusGround.rotation.x=-Math.PI/2;campusGround.position.set(c.x,.035,c.z);campusGround.receiveShadow=true;scene.add(campusGround);
-  const addBox=(parent,mat,w,h,dep,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,dep),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
-  const addBuilding=(x,z,w,h,dep,material)=>{
-    const y=H(x,z),g=new T.Group();g.position.set(x,y,z);scene.add(g);
+  const pad=new T.Mesh(new T.CircleGeometry(31,40),court);pad.rotation.x=-Math.PI/2;pad.position.set(d.x,H(d.x,d.z)+.035,d.z);pad.scale.set(1.38,.95,1);fixedSites.drift.add(pad);
+  const campusGround=new T.Mesh(new T.PlaneGeometry(104,84),mat(new T.MeshStandardMaterial({color:0xaaa98f,roughness:1})));campusGround.rotation.x=-Math.PI/2;campusGround.position.set(c.x,.035,c.z);campusGround.receiveShadow=true;fixedSites.campus.add(campusGround);
+  const addBox=(parent,m,w,h,dep,x,y,z)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,dep),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o};
+  const addBuilding=(x,z,w,h,dep,material,winMat,winN)=>{
+    const y=H(x,z),g=new T.Group();g.position.set(x,y,z);fixedSites.campus.add(g);
     addBox(g,material,w,h,dep,0,h/2,0);addBox(g,roof,w+1.6,.65,dep+1.6,0,h+.3,0);
-    for(let i=0;i<Math.floor(w/5);i++){const wx=-w*.42+i*(w*.84/Math.max(1,Math.floor(w/5)-1));addBox(g,glass,2.1,h*.48,.18,wx,h*.61,dep/2+.1)}
+    const n=winN||Math.floor(w/5),wm=winMat||glass;
+    for(let i=0;i<n;i++){const wx=-w*.42+i*(w*.84/Math.max(1,n-1));addBox(g,wm,2.1,h*.48,.18,wx,h*.61,dep/2+.1)}
     addBox(g,accent,Math.min(w*.45,12),.55,.28,0,h*.88,dep/2+.22);return g;
   };
-  addBuilding(299,161,36,11,17,concrete);
+  /* HQ „Institute for Verifiable Systems“: Beton, warme Nacht-Fenster, Wortmarke */
+  const hq=addBuilding(299,161,36,11,17,concrete,hqGlass,5);
   addBuilding(330,183,18,7.5,13,concrete);
   addBuilding(276,183,12,5,11,glass);
-  /* Offener Vorplatz, Stellplätze und ein klar erkennbares Eingangstor. */
-  addBox(scene,roof,.55,2.9,.55,264,1.45,180);addBox(scene,roof,.55,2.9,.55,264,1.45,188);
-  addBox(scene,accent,8,.35,.55,264,2.95,184);
-  const stripeMat=new T.MeshBasicMaterial({color:0xe8e0cb});
-  for(let i=0;i<7;i++){const m=new T.Mesh(new T.BoxGeometry(.22,.035,5.5),stripeMat);m.position.set(269+i*3,.06,203);scene.add(m)}
-  /* Markierte Bäume/Wege bleiben frei von prozeduraler Vegetation. */
-  for(const [x,z,r] of [[292,150,15],[328,184,9],[277,184,7],[264,184,2.4],[8,-132,2.2]])fixedSiteSolids.push({x,z,r,soft:false});
-  fixedSign(d.x,d.z+44,'DRIFT VALLEY',14);
-  fixedSign(c.x,c.z-30,'Ephem0ra CAMPUS',15);
-  fixedSign(8,-132,'BERGAUFFAHRT',14);
-  for(let z=-145;z>=-425;z-=40){
-    for(const side of[-1,1]){const x=side*9,h=H(x,z),p=new T.Mesh(new T.CylinderGeometry(.11,.14,1.15,6),poleMat);p.position.set(x,h+.58,z);scene.add(p);
-      const cap=new T.Mesh(new T.SphereGeometry(.21,7,5),accent);cap.position.set(x,h+1.17,z);scene.add(cap)}
+  const hqWm=new T.Mesh(new T.PlaneGeometry(24,4.5),mat(new T.MeshStandardMaterial({map:mkCampusWordmark(24,4.5),roughness:.93})));
+  hqWm.position.set(0,8.6,8.62);hq.add(hqWm);
+  /* Campus-Tor: zwei Pylonen, Goldbalken, Wortmarken-Schild — ausgerichtet an der Straße */
+  const rp=roadProbe(260,155),gnx=-rp.tz,gnz=rp.tx,goff=S.roadW*.5+2;
+  const gate=new T.Group();gate.position.set(rp.x,H(rp.x,rp.z),rp.z);gate.rotation.y=Math.atan2(-gnz,gnx);fixedSites.campus.add(gate);
+  const gwm=mat(new T.MeshStandardMaterial({map:mkCampusWordmark(9,3.4),roughness:.93,side:T.DoubleSide}));
+  for(const s of[-1,1]){
+    addBox(gate,inkMat,.9,5.5,.9,s*goff,2.75,0);
+    fixedSiteSolids.push({x:rp.x+gnx*goff*s,z:rp.z+gnz*goff*s,r:.8,soft:false});
   }
-  const gs=new T.MeshStandardMaterial({color:0xd1c8b3,roughness:.86});
-  for(let i=0;i<4;i++){const x=d.x-18+i*12,z=d.z+1,y=H(x,z);const marker=new T.Mesh(new T.CylinderGeometry(.14,.2,2.4,6),gs);marker.position.set(x,y+1.2,z);scene.add(marker)}
+  addBox(gate,goldMat,10,.5,.35,0,5.2,0);
+  const gsign=new T.Mesh(new T.PlaneGeometry(9,3.4),gwm);gsign.position.set(0,3.5,.3);gate.add(gsign);
+  /* Start-Plaza: Hof, Papier-Zierring, blauer Start-Ring, Bollards, Willkommen */
+  const plaza=new T.Mesh(new T.CircleGeometry(12,36),court);plaza.rotation.x=-Math.PI/2;plaza.position.set(304,H(304,181)+.045,181);plaza.receiveShadow=true;fixedSites.campus.add(plaza);
+  const zring=new T.Mesh(new T.RingGeometry(10.6,11.4,40),mat(new T.MeshBasicMaterial({color:0xe8e0cb})));zring.rotation.x=-Math.PI/2;zring.position.set(304,H(304,181)+.055,181);fixedSites.campus.add(zring);
+  const sring=new T.Mesh(new T.RingGeometry(2,2.6,32),mat(new T.MeshBasicMaterial({color:0x4a6f9e})));sring.rotation.x=-Math.PI/2;sring.position.set(304,H(304,181)+.065,181);fixedSites.campus.add(sring);
+  for(const bz of[174,188]){
+    const by=H(291,bz),b=new T.Mesh(new T.CylinderGeometry(.15,.15,1.1,8),inkMat);b.position.set(291,by+.55,bz);b.castShadow=true;fixedSites.campus.add(b);
+    const bh=new T.Mesh(new T.CylinderGeometry(.17,.17,.2,8),bollHead);bh.position.set(291,by+1.15,bz);fixedSites.campus.add(bh);
+  }
+  const wb=boardGroup(mat(new T.MeshStandardMaterial({map:mkCampusBoard('CAMPUS · STARTPLATZ','Willkommen im Papier-Pass',['NOTIZ 00 · EPHEM0RA','NOTE 00 · EPHEM0RA']),roughness:.93})),5.12,2.5);
+  wb.position.set(288,H(288,193),193);wb.rotation.y=Math.atan2(304-288,181-193);fixedSites.campus.add(wb);
+  /* Rechenzentrum „Monolith“: Karbonkubus, HVAC, LED-Fenster, rote Sockel-Linien */
+  const mg=new T.Group();mg.position.set(266,H(266,147),147);fixedSites.campus.add(mg);
+  addBox(mg,inkMat,22,13,12,0,6.5,0);
+  for(const [hx,hz] of[[260,146.5],[266,147],[272,147.5]])addBox(mg,roof,3,1.2,3,hx-266,13.6,hz-147);
+  for(const lx of[-4.5,4.5])for(let k=0;k<4;k++)addBox(mg,ledMat,.4,.4,.1,lx,4.5+k*1.5,6.15);
+  addBox(mg,accent,22.2,.45,.3,0,.5,6.15);
+  addBox(mg,accent,.3,.45,12.2,-11.15,.5,0);
+  for(let k=0;k<5;k++)addBox(mg,roof,.25,10,.35,-11.15,5,-4.8+k*2.4);
+  /* Quanten-Lab: Glasvolumen, Betondach, Eckstützen */
+  const lg=new T.Group();lg.position.set(334,H(334,159),159);fixedSites.campus.add(lg);
+  addBox(lg,glass,16,6.5,12,0,3.25,0);
+  addBox(lg,concrete,17,.5,13,0,6.75,0);
+  for(const px of[-7.2,7.2])for(const pz of[-5.2,5.2])addBox(lg,concrete,.8,6.5,.8,px,3.25,pz);
+  /* Kryostat: Plinthe, goldene Scheiben, kalte Torus-Stufe auf drei Beinen */
+  const kg=new T.Group();kg.position.set(331,H(331,171.5),171.5);fixedSites.campus.add(kg);
+  addBox(kg,concrete,4.5,.7,4.5,0,.35,0);
+  const stem=new T.Mesh(new T.CylinderGeometry(.5,.5,4.6,14),goldMat);stem.position.y=3;stem.castShadow=true;kg.add(stem);
+  for(const [r,yy] of[[2.6,1.4],[2.1,2.4],[1.5,3.4]]){const disc=new T.Mesh(new T.CylinderGeometry(r,r,.35,20),goldMat);disc.position.y=yy;disc.castShadow=true;kg.add(disc)}
+  const tor=new T.Mesh(new T.TorusGeometry(1.15,.3,8,20),inkMat);tor.rotation.x=Math.PI/2;tor.position.y=.95;tor.castShadow=true;kg.add(tor);
+  for(let k=0;k<3;k++){const a=k/3*TAU,leg=new T.Mesh(new T.CylinderGeometry(.09,.09,1.2,6),inkMat);leg.position.set(Math.cos(a)*1.15,.6,Math.sin(a)*1.15);kg.add(leg)}
+  /* Sensor-/Antennenarray mit gekipptem Zellen-Panel am Mittelmast */
+  const hsA=[4.5,5.5,6.5,5.5,4.5];
+  [306,315,324,333,342].forEach((ax,i)=>{
+    const ay=H(ax,209),mast=new T.Mesh(new T.CylinderGeometry(.09,.14,hsA[i],7),inkMat);
+    mast.position.set(ax,ay+hsA[i]/2,209);mast.castShadow=true;fixedSites.campus.add(mast);
+    const bar=new T.Mesh(new T.BoxGeometry(1.6,.12,.12),inkMat);bar.position.set(ax,ay+hsA[i]-.1,209);fixedSites.campus.add(bar);
+    const tip=new T.Mesh(new T.SphereGeometry(.28,10,8),goldMat);tip.position.set(ax,ay+hsA[i]+.12,209);fixedSites.campus.add(tip);
+    fixedSiteSolids.push({x:ax,z:209,r:.5,soft:true});
+  });
+  const pgrp=new T.Group();pgrp.position.set(324,H(324,209),209);
+  const panel=new T.Mesh(new T.BoxGeometry(3.4,2.2,.12),inkMat);panel.position.set(0,4.6,.5);panel.rotation.x=-.28;panel.castShadow=true;pgrp.add(panel);
+  for(let r2=0;r2<3;r2++)for(let cx2=0;cx2<3;cx2++){
+    const cell=new T.Mesh(new T.BoxGeometry(.8,.55,.08),blueMat);
+    cell.position.set((cx2-1)*1.02,(r2-1)*.72,.62);cell.rotation.x=-.28;pgrp.add(cell)}
+  fixedSites.campus.add(pgrp);
+  /* Teststrecke „Messring“: geschlossener Gravel-Ellipsenring mit drei Mess-Toren */
+  makeFixedRoad(Array.from({length:12},(_,i)=>{const a=i/12*TAU;return{x:322+17*Math.cos(a),z:200+8*Math.sin(a)}}),3.4,gravelMat,true,fixedSites.campus);
+  for(const deg of[90,210,330]){
+    const a=deg*Math.PI/180,gx=322+17*Math.cos(a),gz=200+8*Math.sin(a);
+    let tx2=-17*Math.sin(a),tz2=8*Math.cos(a);const tl=Math.hypot(tx2,tz2)||1;tx2/=tl;tz2/=tl;
+    const nx2=-tz2,nz2=tx2;
+    for(const s of[-1,1]){
+      const px3=gx+nx2*2.6*s,pz3=gz+nz2*2.6*s;
+      const post=new T.Mesh(new T.CylinderGeometry(.09,.09,2.6,6),blueMat);
+      post.position.set(px3,H(px3,pz3)+1.3,pz3);post.castShadow=true;fixedSites.campus.add(post);
+      fixedSiteSolids.push({x:px3,z:pz3,r:.4,soft:false});
+    }
+    const bar2=new T.Mesh(new T.BoxGeometry(5.4,.14,.14),blueMat);
+    bar2.position.set(gx,H(gx,gz)+2.5,gz);bar2.rotation.y=Math.atan2(-nz2,nx2);bar2.castShadow=true;fixedSites.campus.add(bar2);
+  }
+  /* Stellplätze bleiben; Kollisionskreise für alle neuen Bauwerke. */
+  const stripeMat=mat(new T.MeshBasicMaterial({color:0xe8e0cb}));
+  for(let i=0;i<7;i++){const m=new T.Mesh(new T.BoxGeometry(.22,.035,5.5),stripeMat);m.position.set(269+i*3,.06,203);fixedSites.campus.add(m)}
+  for(const [x,z,r] of [[290,159,11],[312,163,10],[266,147,13.5],[330,159,6],[338,159,5.5],[325,183,6.5],[337,183,6.5],[277,184,7],[331,171.5,3.2],[8,-132,2.2]])fixedSiteSolids.push({x,z,r,soft:false});
+  fixedSign(d.x,d.z+44,'DRIFT VALLEY',14,fixedSites.drift);
+  fixedSign(8,-132,'BERGAUFFAHRT',14,fixedSites.climb);
+  for(let z=-145;z>=-425;z-=40){
+    for(const side of[-1,1]){const x=side*9,h=H(x,z),p=new T.Mesh(new T.CylinderGeometry(.11,.14,1.15,6),poleMat);p.position.set(x,h+.58,z);fixedSites.climb.add(p);
+      const cap=new T.Mesh(new T.SphereGeometry(.21,7,5),accent);cap.position.set(x,h+1.17,z);fixedSites.climb.add(cap)}
+  }
+  const gs=mat(new T.MeshStandardMaterial({color:0xd1c8b3,roughness:.86}));
+  for(let i=0;i<4;i++){const x=d.x-18+i*12,z=d.z+1,y=H(x,z);const marker=new T.Mesh(new T.CylinderGeometry(.14,.2,2.4,6),gs);marker.position.set(x,y+1.2,z);fixedSites.drift.add(marker)}
+  /* Bereichs-Tafeln im mkRoadFact-Format, je Richtung Start-Plaza gedreht */
+  const boards=[
+   [['RECHENZENTRUM','DATA CENTRE'],['Zutritt kontrolliert','Access restricted'],['NOTIZ 01 · EPHEM0RA','NOTE 01 · EPHEM0RA'],272,157.5],
+   [['QUANTENLAB','QUANTUM LAB'],['Versuchsaufbau','Experiment rig'],['NOTIZ 02 · EPHEM0RA','NOTE 02 · EPHEM0RA'],330,166.5],
+   [['SENSORFELD','SENSOR FIELD'],['Messreihe','Measurement run'],['NOTIZ 03 · EPHEM0RA','NOTE 03 · EPHEM0RA'],324,212],
+   [['TESTSTRECKE','TEST TRACK'],['Messring','Measuring ring'],['NOTIZ 04 · EPHEM0RA','NOTE 04 · EPHEM0RA'],322,187.5]];
+  for(const [k,t,m2,bx,bz] of boards){
+    const b=boardGroup(mat(new T.MeshStandardMaterial({map:mkCampusBoard(k,t,m2),roughness:.93})),5.12,2.5);
+    b.position.set(bx,H(bx,bz),bz);b.rotation.y=Math.atan2(304-bx,181-bz);fixedSites.campus.add(b);
+  }
 }
 function goToSite(id){
   const p=FIXED_POI.find(v=>v.id===id);if(!p)return;
   clearKeys();
   game.over=false;
-  const spawn=id==='drift'?{x:-60,z:60,h:0}:id==='campus'?{x:270,z:180,h:0}:{x:0,z:-210,h:-Math.PI/2};
+  const spawn=id==='drift'?{x:-60,z:60,h:0}:id==='campus'?{x:296,z:180,h:0}:{x:0,z:-210,h:-Math.PI/2};
   car.x=spawn.x;car.z=spawn.z;car.h=spawn.h;car.y=H(car.x,car.z);
   car.vx=car.vz=car.vy=car.speed=car.vF=car.vL=car.beta=car.yaw=0;car.air=false;
   car.steer=0;car.throttle=0;car.drifting=false;car.driftPts=0;car.driftMul=1;car.park=true;
   car.lastG=car.y;prevCar.set(car.x,car.y,car.z);camTgt.set(car.x,car.y+1.2,car.z);
   camHead=car.h;camLift=0;camAngle=car.h;
-  if(camMode==='orbit'){orbit.target.set(car.x,car.y+1.2,car.z);orbit.sync()}
+  if(camMode==='drone')droneReset();
   else if(camMode==='chase'){
     camera.position.set(car.x-Math.cos(car.h)*S.chase,car.y+3.4,car.z-Math.sin(car.h)*S.chase);
     camTgt.set(car.x,car.y+1.2,car.z);camera.lookAt(camTgt)}
@@ -3522,6 +3881,126 @@ function goToSite(id){
     camera.lookAt(car.x+Math.cos(car.h)*26,car.y+1.9,car.z+Math.sin(car.h)*26)}
   refresh(true);mapCX=1e9;toast(L('Angefahren: '+p.name,'At '+L(p.name,p.en||p.name)),'good');focusGame();
   renderFrame();
+  if(!raf&&game.ready&&!game.paused){CLK.getDelta();raf=requestAnimationFrame(loop)}
+}
+/* ═══ Wissensroute: 13 feste Stations-Plakate ═══ */
+function buildStations(){
+  const st=STAGE.start,fg2=STAGE.gates[STAGE.gates.length-1];
+  const anchors=[
+   {x:-60,z:48},
+   {x:264,z:190},
+   {x:13,z:-132,ry:-Math.PI/2},
+   {dyn:'hut',off:7},
+   {dyn:'tower',off:6},
+   {dyn:'well'},
+   {x:st.x-Math.sin(st.h)*5,z:st.z+Math.cos(st.h)*5},
+   {x:fg2.x-fg2.tz*5,z:fg2.z+fg2.tx*5},
+   {dyn:'cable',off:6},
+   {dyn:'balloon'},
+   {dyn:'bridge',off:15},
+   {dyn:'stream',off:7.5},
+   {x:8,z:-425,ry:-Math.PI/2}];
+  for(let i=0;i<STATION_TITLES.length;i++){
+    const m=new T.MeshStandardMaterial({map:stationTex(i),roughness:.93,metalness:0,envMapIntensity:.25});
+    const g=boardGroup(m,5.6,3.2);
+    g.userData={i,anchor:anchors[i],mat:m};
+    const a=anchors[i];
+    if(a.x!=null){
+      g.position.set(a.x,H(a.x,a.z),a.z);
+      if(a.ry!=null)g.rotation.y=a.ry;
+      else{const rp=roadProbe(a.x,a.z);g.rotation.y=Math.atan2(rp.x-a.x,rp.z-a.z)}
+    }else g.visible=false;
+    scene.add(g);stationPosters.push(g);
+  }
+}
+function stationDynPos(a){
+  const toward=(px,pz)=>{const rp=roadProbe(px,pz);let dx=rp.x-px,dz=rp.z-pz;const l=Math.hypot(dx,dz)||1;
+    return{x:px+dx/l*a.off,z:pz+dz/l*a.off,fx:rp.x,fz:rp.z}};
+  if(a.dyn==='hut')return toward(landmarks.hut.position.x,landmarks.hut.position.z);
+  if(a.dyn==='tower')return toward(landmarks.tower.position.x,landmarks.tower.position.z);
+  if(a.dyn==='cable')return toward(cable.userData.p1.position.x,cable.userData.p1.position.z);
+  if(a.dyn==='balloon')return toward(balloon.position.x,balloon.position.z);
+  if(a.dyn==='bridge'){
+    const p=landmarks.bridge.position,ry=landmarks.bridge.rotation.y;
+    const ax=Math.cos(ry),az=-Math.sin(ry),lat=S.roadW*.5+2.5;
+    return{x:p.x-ax*a.off-az*lat,z:p.z-az*a.off+ax*lat,fx:p.x,fz:p.z};
+  }
+  if(a.dyn==='stream'){const L2=stream.userData.line;
+    return{x:L2.x-L2.dz*a.off,z:L2.z+L2.dx*a.off,fx:L2.x,fz:L2.z}}
+  if(a.dyn==='well'){
+    /* Dorfbrunnen: deterministisch den nächsten Dorfe-Chunk der Region suchen */
+    const RW=CH*REGION,rx=Math.floor(car.x/RW),rz=Math.floor(car.z/RW);
+    for(let cz=rz*3;cz<rz*3+3;cz++)for(let cx=rx*3;cx<rx*3+3;cx++){
+      if(seed2(cx*5+7,cz*5+13)%9===0){
+        const wx=cx*CH+CH/2,wz=cz*CH+CH/2;
+        return{x:wx+5,z:wz,fx:wx,fz:wz};
+      }
+    }
+    return null;
+  }
+  return null;
+}
+function updateStationSigns(){
+  for(const g of stationPosters){
+    const i=g.userData.i,a=g.userData.anchor;
+    g.userData.mat.map=stationTex(i);g.userData.mat.needsUpdate=true;
+    if(a.x==null){
+      const p=stationDynPos(a);
+      if(!p){g.visible=false;continue}
+      g.visible=true;
+      g.position.set(p.x,H(p.x,p.z),p.z);
+      g.rotation.y=Math.atan2(p.fx-p.x,p.fz-p.z);
+    }
+  }
+}
+function stationCheck(){
+  for(const g of stationPosters){
+    if(!g.visible||stationVisited[g.userData.i])continue;
+    const dx=car.x-g.position.x,dz=car.z-g.position.z;
+    if(dx*dx+dz*dz<64){
+      const i=g.userData.i;stationVisited[i]=true;
+      const t=stationTex(i);t.__redraw();t.needsUpdate=true;
+      snd('bell',2);buildRoutePanel();
+      toast(L('Station №'+(i+1)+' abgestempelt!','Station №'+(i+1)+' stamped!'),'good');
+      if(stationVisited.every(v=>v)){
+        toast(L('Alle 13 Stationen besucht — Stempelheft voll!','All 13 stations visited — stamp book full!'),'good');
+        snd('fanfare');
+      }
+    }
+  }
+}
+function buildRoutePanel(){
+  const box=document.getElementById('wfRList');if(!box)return;
+  box.innerHTML='';
+  stationPosters.forEach((g,i)=>{
+    const b=document.createElement('button');b.type='button';
+    b.textContent='№'+String(i+1).padStart(2,'0')+' '+(lang==='en'?STATION_TITLES_EN[i]:STATION_TITLES[i]);
+    if(stationVisited[i])b.classList.add('done');
+    b.addEventListener('click',()=>{goToStation(i);ping()});
+    box.appendChild(b);
+  });
+}
+function goToStation(i){
+  const g=stationPosters[i];
+  if(!g||!g.visible)return;
+  const rp=roadProbe(g.position.x,g.position.z);
+  clearKeys();game.over=false;
+  car.x=rp.x;car.z=rp.z;car.y=H(car.x,car.z);
+  car.h=Math.atan2(g.position.x-car.x,g.position.z-car.z);
+  car.vx=car.vz=car.vy=car.speed=car.vF=car.vL=car.beta=car.yaw=0;car.air=false;
+  car.steer=0;car.throttle=0;car.drifting=false;car.driftPts=0;car.driftMul=1;car.park=true;
+  car.lastG=car.y;prevCar.set(car.x,car.y,car.z);camTgt.set(car.x,car.y+1.2,car.z);
+  camHead=car.h;camLift=0;camAngle=car.h;
+  if(camMode==='drone')droneReset();
+  else if(camMode==='chase'){
+    camera.position.set(car.x-Math.cos(car.h)*S.chase,car.y+3.4,car.z-Math.sin(car.h)*S.chase);
+    camTgt.set(car.x,car.y+1.2,car.z);camera.lookAt(camTgt)}
+  else if(camMode==='hood'){
+    camera.position.set(car.x+Math.cos(car.h)*.35,car.y+1.92+S.lift,car.z+Math.sin(car.h)*.35);
+    camera.lookAt(car.x+Math.cos(car.h)*26,car.y+1.9,car.z+Math.sin(car.h)*26)}
+  refresh(true);mapCX=1e9;
+  toast(L('Station №'+(i+1)+' — '+STATION_TITLES[i],'Station №'+(i+1)+' — '+STATION_TITLES_EN[i]),'good');
+  focusGame();renderFrame();
   if(!raf&&game.ready&&!game.paused){CLK.getDelta();raf=requestAnimationFrame(loop)}
 }
 function buildCable(){
@@ -3775,13 +4254,6 @@ function endRun(){
   D.resultOv.classList.remove('hide');
   snd('blip',300,.5,'triangle',.12,130);
 }
-function shot(){
-  try{renderFrame();
-    const a=document.createElement('a');a.href=renderer.domElement.toDataURL('image/png');
-    a.download='paper-pass-'+Date.now()+'.png';a.click();
-    toast(L('Skizze gespeichert','Sketch saved'));ping();
-  }catch(e){toast(L('Speichern nicht möglich','Could not save'),'warn')}
-}
 
 /* ═══ Bild ═══ */
 function updateWorld(dt,t){
@@ -3984,7 +4456,8 @@ function updateHUD(dt){
     D.fFps.textContent=String(Math.round(fps));
     D.fDraw.textContent=renderer.info.render.calls+L(' Züge',' draw calls');
     D.fTri.textContent=(renderer.info.render.triangles/1000).toFixed(0)+L('k Dreiecke','k triangles');
-    D.mapPos.textContent=Math.round(car.x)+' / '+Math.round(car.z)}
+    D.mapPos.textContent=Math.round(car.x)+' / '+Math.round(car.z);
+    if(D.stCount)D.stCount.textContent=stationVisited.filter(Boolean).length+' / '+stationVisited.length}
   mapT+=dt;
   if(mapT>.2&&!D.mapwrap.classList.contains('fold')){mapT=0;drawMap()}
 }
@@ -4042,6 +4515,14 @@ function drawMap(){
     if(px<8||px>W-8||py<8||py>W-8)continue;
     x.fillStyle=p.id==='drift'?'#b0413e':p.id==='campus'?'#22443a':'#5b7f96';x.beginPath();x.arc(px,py,5,0,TAU);x.fill();x.strokeStyle='#f1e8d4';x.lineWidth=1.5;x.stroke();
     x.font='700 10px "IBM Plex Mono",monospace';x.textAlign='left';x.textBaseline='middle';x.fillStyle='#22443a';x.fillText(p.id==='drift'?'D':p.id==='campus'?'E':'B',px+6,py)}
+  for(const st of stationPosters){if(!st||!st.visible)continue;
+    const dx=(st.position.x-car.x)*sc,dz=(st.position.z-car.z)*sc,px=S2+dx*ca-dz*sa,py=S2+dx*sa+dz*ca;
+    if(px<8||px>W-8||py<8||py>W-8)continue;
+    const done=stationVisited[st.userData.i];
+    x.fillStyle=done?'#d9a82e':'#f1e8d4';x.beginPath();x.arc(px,py,3.4,0,TAU);x.fill();
+    x.strokeStyle='#22443a';x.lineWidth=1.2;x.stroke();
+    x.font='700 8px "IBM Plex Mono",monospace';x.textAlign='left';x.textBaseline='middle';
+    x.fillStyle=done?'#8a6a1a':'#22443a';x.fillText('№'+String(st.userData.i+1).padStart(2,'0'),px+6,py)}
   x.save();x.translate(S2,S2);x.rotate(car.h-Math.PI/2);
   x.font='700 15px Kalam,cursive';x.fillStyle='#22443a';x.textAlign='center';
   x.fillText('N',0,-(S2-40));x.restore();
@@ -4061,7 +4542,7 @@ function loop(){
     else slowT=0}
   if(terrainDirty&&!dragging){terrainDirty=false;rebuild();if(roadMesh)buildRoadMesh();buildStage();if(game.mode==='time'){stageSetVisible(true);stageSync()}}
   if(!game.paused&&!game.over){
-    readInput();physics(dt);
+    readInput();physics(dt);stationCheck();
     if(game.mode==='time')stageTick(dt);
     birdT+=dt;
     if(birdT>7+Math.random()*9){birdT=0;if(P.night<.4&&car.speed<26)snd('bird')}
@@ -4101,7 +4582,7 @@ async function boot(){
   cacheDom();
   T=await loadCore();
   CLK=new T.Clock();
-  camTgt=new T.Vector3();camWant=new T.Vector3();tmpV=new T.Vector3();
+  camTgt=new T.Vector3();camWant=new T.Vector3();tmpV=new T.Vector3();dronePos=new T.Vector3();droneTgt=new T.Vector3();
   sunDirV=new T.Vector3(0,.5,1);carPos=new T.Vector3();prevCar=new T.Vector3();
   cTmp=new T.Color();M4=new T.Matrix4();Q4=new T.Quaternion();
   V3=new T.Vector3();S3=new T.Vector3();UP=new T.Vector3(0,1,0);ZAX=new T.Vector3(0,0,1);
@@ -4118,12 +4599,12 @@ async function boot(){
      rebuildSignTex()}],
    ['Papier spannen',()=>{initRenderer();initWorker()}],
    ['Himmel aquarellieren',()=>{buildSky();buildLights()}],
-   ['Berge falten',()=>{buildWorld();buildFixedSites();buildRoadMesh();car.y=H(0,0);car.lastG=car.y;refresh(true);processBuilds(1e9)}],
+   ['Berge falten',()=>{buildWorld();buildFixedSites();buildRoadMesh();car.y=H(296,180);car.lastG=car.y;refresh(true);processBuilds(1e9)}],
    ['Tintenkreise stempeln',()=>{buildRings();buildStage()}],
    ['Staub aufwirbeln',()=>buildParticles()],
    ['Jeep schrauben',()=>buildJeep()],
    ['Dörfer & Wegmarken',()=>{buildLandmarks();buildCable();buildBalloon();buildStream();
-     buildAnimals();buildFireflies();buildRainLines();buildRainbow();updRegions();refreshRings()}],
+     buildStations();buildAnimals();buildFireflies();buildRainLines();buildRainbow();updRegions();refreshRings()}],
    ['Werkbank bauen',()=>{buildUI();bindInput();resize();syncAll()}],
    ['Letzte Korrekturen',()=>{
      try{renderer.compile(scene,camera)}catch(e){}
@@ -4144,7 +4625,7 @@ async function boot(){
   setLoad('Fertig gezeichnet.');
   D.bStart.disabled=false;
   window.__PS_DEBUG={scene,camera,car,ridges,clouds,S,H,refresh,renderFrame,game,applyHour,renderer,T,
-    STAGE,ROAD_LINES,ROAD_SEGS,roadProbe,stageGates,stageArch,finishArch,
+    STAGE,ROAD_LINES,ROAD_SEGS,roadProbe,stageGates,stageArch,finishArch,chunks,
     stop(){cancelAnimationFrame(raf);raf=0},
     setHour:h=>{S.hour=h;applyHour()},sunLight,skyMesh,terrainMat,gravelMat,bodyGroup,updateJeep,
     audioInfo:()=>({muted,ctx:audio?audio.ctx.state:null,gain:audio?audio.master.gain.value:null,broken:typeof audioBroken!=='undefined'&&audioBroken}),
