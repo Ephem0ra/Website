@@ -128,7 +128,7 @@ export default function HomePage() {
       <svg id="bg" className={styles.drawStroke} width="0" height="0" viewBox="0 0 600 900" aria-hidden="true">
         <g id="qc" />
       </svg>
-      <div id="mapInk" aria-hidden="true" />
+      <div id="mapInk" className={styles.mapInkLayer} aria-hidden="true" />
       <div id="foldStamps" aria-hidden="true" />
       <p className={styles.srOnly}>
         Background figure: the homepage is drawn as a folded field map. A canvas layer renders the paper, its creases and a copper route line across five product regions — City, Cell, Qubit, Enterprise and Compute — each revealed as its fold opens, with graphite dust at every crease and a verified node where the route ends. The pencil schematic of a dilution cryostat is drawn in five phases: construction, structure, components, annotation and evidence.

@@ -312,13 +312,10 @@ export default function TrustHomeScripts() {
        per wheel notch. Refreshed only where layout can actually change —
        setup, resize, load, fonts. */
     let docMaxScroll = 0;
-    /* #bg's user-space to screen matrix — now carried by the region print the
-       pencil currently rides (each print owns its nested svg CTM). */
+    /* #bg's user-space to screen matrix — rebuilt analytically every frame
+       in the pen block below from the riding print's cached geometry. Kept
+       as a fallback for the first frame before any print is active. */
     let penCtm = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
-    const refreshPenCtm = (svg: SVGSVGElement | null) => {
-      const m = svg?.getScreenCTM();
-      if (m) penCtm = { a: m.a, b: m.b, c: m.c, d: m.d, e: m.e, f: m.f };
-    };
     /* The fold model, rebuilt only where layout can actually change. */
     let stops: ScrollStop[] = [{ y: 0, p: 0 }, { y: 1, p: 1 }];
     let model: FoldModel | null = null;
@@ -352,6 +349,8 @@ export default function TrustHomeScripts() {
         seq: ReturnType<typeof sequence>;
         wrap: HTMLDivElement;
         svg: SVGSVGElement;
+        labelEl: HTMLDivElement;
+        labelH: number;
         pLo: number;
         pHi: number;
         docY: number;
@@ -361,7 +360,18 @@ export default function TrustHomeScripts() {
         lastVis: string;
         lastTf: string;
         lastOp: string;
-        ctmDirty: boolean;
+        /* Analytische Stift-Geometrie (statt getScreenCTM): gezeichnete
+           Kantenlängen, viewBox-Skalen und die exakt gerenderten Transform-
+           Komponenten — der Pen-Block baut daraus pro Frame die CTM, ohne
+           Layout zu lesen und ohne dass sie beim Scrollen stehen bleibt. */
+        wDrawn: number;
+        wrapH: number;
+        kx: number;
+        ky: number;
+        tfx: number;
+        tfy: number;
+        tfs: number;
+        visHidden: boolean;
         culled: boolean;
       }> = [];
       for (const plan of regionPlans) {
@@ -393,7 +403,7 @@ export default function TrustHomeScripts() {
             ? mountStrokes(qc, figStrokes, { singlePass: LOW, skipConstruction: LOW })
             : mountStrokes(svg, figStrokes, { singlePass: LOW });
           const seq = sequence(mounted);
-          prints.push({ lane: plan.lane, figIndex, vb: fig.vb, mounted, seq, wrap, svg, pLo: 0, pHi: 1, docY: 0, x: 0, w: 0, lastD: -1, lastVis: "", lastTf: "", lastOp: "", ctmDirty: true, culled: false });
+          prints.push({ lane: plan.lane, figIndex, vb: fig.vb, mounted, seq, wrap, svg, labelEl: label, labelH: 0, pLo: 0, pHi: 1, docY: 0, x: 0, w: 0, lastD: -1, lastVis: "", lastTf: "", lastOp: "", wDrawn: 0, wrapH: 0, kx: 1, ky: 1, tfx: 0, tfy: 0, tfs: 1, visHidden: false, culled: false });
         });
       }
 
@@ -548,6 +558,23 @@ export default function TrustHomeScripts() {
         }
         return pts;
       };
+      /* Freiband-Resolver: Karten-Drucke sind Randnotizen der Karte. Wo
+         Content (Karten, Überschriften, Absätze) die Druckbreite schneidet,
+         wandert der Druck in das nächstgelegene freie vertikale Band seiner
+         Bahn; steht für das Label auch dort kein Platz, verblasst das Label
+         (die Figur bleibt als heller Geist unter dem 0.9-Papier — gewollter
+         Look). Läuft nur bei Relayout (Resize/Fonts), nie pro Frame. */
+      let blockersCache: Array<{ top: number; bottom: number; x: number; w: number }> | null = null;
+      const measureBlockers = (): Array<{ top: number; bottom: number; x: number; w: number }> => {
+        const out: Array<{ top: number; bottom: number; x: number; w: number }> = [];
+        for (const el of document.querySelectorAll("main article, main h2, main h3, main p, main a, main li")) {
+          if (el.closest("[class*='mapPrint']")) continue;
+          const r = el.getBoundingClientRect();
+          if (r.width < 90 || r.height < 16) continue;
+          out.push({ top: r.top + scrollY, bottom: r.bottom + scrollY, x: r.x, w: r.width });
+        }
+        return out;
+      };
       const placePrints = () => {
         const W = innerWidth;
         const H = innerHeight;
@@ -571,7 +598,55 @@ export default function TrustHomeScripts() {
           pr.svg.setAttribute("width", String(Math.round(w)));
           pr.svg.setAttribute("height", String(Math.round(h)));
           pr.wrap.style.width = `${Math.round(w)}px`;
-          pr.ctmDirty = true;
+          /* Stift-Geometrie cachen: gezeichnete Kante (die gerundeten
+             Attribute sind die real gerenderte Box), Wrap-Höhe für den
+             50%/50%-Transform-Origin, viewBox-Skalen. */
+          pr.wDrawn = Math.round(w);
+          pr.wrapH = pr.wrap.offsetHeight;
+          pr.kx = pr.wDrawn / pr.vb[0];
+          pr.ky = Math.round(h) / pr.vb[1];
+          pr.labelH = pr.labelEl.offsetHeight;
+          /* Kollisionsvermeidung: freies Vertikalband in der Bahn suchen. */
+          if (blockersCache === null) blockersCache = measureBlockers();
+          const lo = (lane ? lane.top : 0) + 8;
+          const hi = (lane ? lane.bottom : 0) - pr.wrapH - 8;
+          if (hi > lo) {
+            const bl = blockersCache
+              .filter((b) => b.x < pr.x + pr.w && b.x + b.w > pr.x)
+              .map((b) => ({ top: M.max(b.top, lo), bottom: M.min(b.bottom, hi) }))
+              .filter((b) => b.bottom > b.top)
+              .sort((a, b) => a.top - b.top);
+            const gaps: Array<{ a: number; b: number }> = [];
+            let cur = lo;
+            for (const b of bl) {
+              if (b.top - cur >= pr.wrapH) gaps.push({ a: cur, b: b.top });
+              cur = M.max(cur, b.bottom);
+            }
+            if (hi - cur >= pr.wrapH) gaps.push({ a: cur, b: hi });
+            /* Label = unterer Teil des Wraps (SVG + 10px Abstand + Label). */
+            const labelTop = pr.wrapH - pr.labelH;
+            const labelFreeAt = (y: number) => {
+              const ly0 = y + labelTop;
+              const ly1 = y + pr.wrapH;
+              for (const b of bl) if (ly0 < b.bottom && ly1 > b.top) return false;
+              return true;
+            };
+            let bestY = -1;
+            let bestScore = Infinity;
+            for (const g of gaps) {
+              for (const y of [M.min(M.max(pr.docY, g.a), g.b - pr.wrapH), g.a + 6]) {
+                if (y < g.a || y > g.b - pr.wrapH) continue;
+                const score = M.abs(y - pr.docY) + (labelFreeAt(y) ? 0 : 400);
+                if (score < bestScore) {
+                  bestScore = score;
+                  bestY = y;
+                }
+              }
+            }
+            if (bestY >= 0) pr.docY = bestY;
+            const labelOk = labelFreeAt(bestY >= 0 ? bestY : pr.docY);
+            if (pr.labelEl) pr.labelEl.style.opacity = labelOk ? "" : "0.28";
+          }
         }
       };
       const placeStamps = () => {
@@ -608,6 +683,7 @@ export default function TrustHomeScripts() {
           pr.pLo = c.pLo;
           pr.pHi = c.pHi;
         }
+        blockersCache = null; /* Content-Boxen haben sich geändert (Fonts/Resize). */
         placePrints();
         placeStamps();
       };
@@ -654,14 +730,12 @@ export default function TrustHomeScripts() {
       shown = tgt.p;
       let lastLabel = "";
       let lastPg = "";
-      /* Pen-hand state: a smoothed tip position so the pencil glides to the
-         start of the next line instead of teleporting between strokes. */
+      /* Pen-hand state: the tip rides the ink end exactly (snap on every
+         stroke/print change — no visible sliding across the sheet); the
+         only life comes from the time-based wobble below. */
       let penX = NaN;
       let penY = NaN;
-      let penT = 0;
-      let glide = false;
       type PrintRec = (typeof prints)[number];
-      let lastActivePrint: PrintRec | null = null;
       /* vorherige f-Werte: Staub nur beim Aufwärts-Kreuzen von 0.5 (Spec 4). */
       let prevF = [0, 0, 0, 0, 0, 0];
       const F_ONES = [1, 1, 1, 1, 1, 1];
@@ -728,7 +802,8 @@ export default function TrustHomeScripts() {
         }
         const fSh = reduce ? 1 : fLanes[pr.lane - 1] ?? 0;
         const reveal = printReveal(fSh);
-        const vis = reveal.opacity < 0.02 ? "hidden" : "visible";
+        pr.visHidden = reveal.opacity < 0.02;
+        const vis = pr.visHidden ? "hidden" : "visible";
         if (vis !== pr.lastVis) {
           pr.lastVis = vis;
           pr.wrap.style.visibility = vis;
@@ -739,6 +814,12 @@ export default function TrustHomeScripts() {
           pr.wrap.style.opacity = op;
         }
         const tf = `translate3d(${pr.x.toFixed(1)}px,${(pr.docY - y).toFixed(1)}px,0) scale(${reveal.scale.toFixed(4)})`;
+        /* Die gerenderten Transform-Komponenten immer mitschreiben (reine
+           Zahlen-Assignments, keine Style-Writes) — der Stift baut daraus
+           pro Frame seine exakte CTM. */
+        pr.tfx = Number(pr.x.toFixed(1));
+        pr.tfy = Number((pr.docY - y).toFixed(1));
+        pr.tfs = Number(reveal.scale.toFixed(4));
         if (tf !== pr.lastTf) {
           pr.lastTf = tf;
           pr.wrap.style.transform = tf;
@@ -802,37 +883,35 @@ export default function TrustHomeScripts() {
            Narrowing bei — applyPrint setzt die Felder zur Laufzeit. */
         const act = activePen.mounted as Mounted | null;
         const prAct = activePen.print as PrintRec | null;
-        if (act && prAct && !reduce) {
+        /* visHidden: ein geculter Print (Visibility hidden außerhalb ±900px)
+           darf den Stift nie sichtbar halten — sonst zeichnet er sichtbar
+           in leeres Papier, während das Papier weitergescrollt ist. */
+        if (act && prAct && !reduce && !prAct.visHidden) {
           const k = M.max(0, M.min(1, (prAct.lastD - act.start) / Math.max(1e-6, act.end - act.start)));
           const q = act.main.getPointAtLength(act.L * k);
-          /* The tip rides the ink exactly while a stroke is under way; when
-             the hand moves to the next line it drifts across the gap on a
-             short exponential ease (~60ms) — a pen lifted and re-placed,
-             never a cursor hopping between paths. Big repositions (region
-             change, first mount) snap instead of flying across the sheet. */
-          const penDt = M.max(1, M.min(64, t - (penT || t - 16.7)));
-          penT = t;
-          if (!Number.isFinite(penX) || M.hypot(q.x - penX, q.y - penY) > 320) {
-            penX = q.x;
-            penY = q.y;
-            glide = false;
-          } else {
-            if (prAct !== lastActivePrint) glide = true;
-            if (glide) {
-              const follow = 1 - M.exp(-penDt / 60);
-              penX += (q.x - penX) * follow;
-              penY += (q.y - penY) * follow;
-              if (M.hypot(q.x - penX, q.y - penY) < 2.2) glide = false;
-            } else {
-              penX = q.x;
-              penY = q.y;
-            }
+          /* Die Spitze reitet exakt auf dem Tintenende. Früher glitt sie bei
+             Strich-/Print-Wechseln mit ~60ms-Ease über das Blatt — sichtbar
+             „zeichnend irgendwo". Jetzt: Snap auf den neuen Punkt bei jedem
+             Wechsel; Leben kommt nur aus dem zeitbasierten Wobble. */
+          penX = q.x;
+          penY = q.y;
+          /* Analytische Screen-CTM — pro Frame neu, null Layout-Lesezugriffe.
+             Der alte getScreenCTM()-Pfad frischte die Matrix nur bei
+             Print-Wechsel oder Layout auf; während des Scrollens blieb sie
+             stehen und der Stift zeichnete neben die Linie. Der Wrap trägt
+             translate3d(tfx,tfy)·scale(tfs) um 50%/50% (CSS-Default-Origin),
+             das SVG mappt viewBox→px mit kx/ky — die Matrix ist eine reine
+             Funktion gecacheter Zahlen und dadurch exakt. */
+          {
+            const s = prAct.tfs;
+            const w2 = prAct.wDrawn / 2;
+            const h2 = prAct.wrapH / 2;
+            penCtm = {
+              a: s * prAct.kx, b: 0, c: 0, d: s * prAct.ky,
+              e: prAct.tfx + (1 - s) * w2,
+              f: prAct.tfy + (1 - s) * h2,
+            };
           }
-          if (prAct.ctmDirty || prAct !== lastActivePrint) {
-            refreshPenCtm(prAct.svg);
-            prAct.ctmDirty = false;
-          }
-          lastActivePrint = prAct;
           /* Slow compound drift: the hand is never perfectly still, but the
              wobble rides on time alone (with a faint progress accent) so a
              fast catch-up no longer shakes the pencil. */

@@ -1596,6 +1596,18 @@ textarea.input {
   pointer-events: none;
 }
 
+/* Karten-Tinte: viewport-feste Ebene wie die Canvas-Bühne. Die Drucke tragen
+   ihre Dokument-Position selbst im Transform (translate = docY − scrollY,
+   A2) und der Culling-/Stift-Code rechnet in Viewport-Koordinaten — ohne
+   diesen fixen Rahmen läge die Tinte um −scrollY daneben und der Stift
+   zeichnete neben die Linie. */
+.mapInkLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
 /* Karten-Druck: Wrapper wird per translate3d dokumentverankert — left/top
    bleiben 0, die Platzierung schreibt ausschließlich transform (A2). */
 .mapPrint {
