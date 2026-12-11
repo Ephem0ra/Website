@@ -195,7 +195,7 @@
   gap: 9px;
   color: var(--accent-ink);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: .05em;
   text-decoration: none;
 }
@@ -820,7 +820,7 @@
   }
   .storyBeat h3 { font-size: clamp(29px, 8vw, 37px); }
   .storyBeat p { max-width: 44ch; font-size: 19px; }
-  .storyCaption { font-size: 10px; }
+  .storyCaption { font-size: 10.5px; }
 }
 
 @media (max-width: 640px) {

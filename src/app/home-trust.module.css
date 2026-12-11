@@ -145,6 +145,11 @@
     mask-image: none;
     opacity: 0.5;
   }
+  /* Marginalie am linken Rand: auf schmalen Viewports kollidiert das
+     vertikale Label mit randnahen Buttons/Karten — dort ausblenden. */
+  .phaseNote {
+    display: none;
+  }
 }
 @media (max-width: 800px) {
   .penFigure {
@@ -1677,7 +1682,7 @@ textarea.input {
 }
 .stampFiled {
   margin-top: 3px;
-  font: 500 8.5px/1 var(--font-plex-mono), monospace;
+  font: 500 9.5px/1 var(--font-plex-mono), monospace;
   letter-spacing: 0.08em;
   color: var(--hp-cu);
   opacity: 0;
