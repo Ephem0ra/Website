@@ -132,7 +132,9 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;
 #mapwrap .mb{padding:9px;max-height:220px;overflow:hidden;transition:max-height .35s ease,opacity .25s,padding .3s}
 #mapwrap.fold .mb{max-height:0;opacity:0;padding-top:0;padding-bottom:0}
 #map{display:block;width:148px;height:148px}
-#maplegend{display:flex;justify-content:space-between;margin-top:5px}
+#maplegend{display:flex;align-items:center;gap:7px;margin-top:5px}
+#maplegend .lbl{white-space:nowrap}
+#maplegend .lbl+.lbl{border-left:1.5px solid var(--line);padding-left:7px}
 .chev{width:15px;height:15px;flex:0 0 15px;transition:transform .3s}
 .chev path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .fold .chev,.closed .chev{transform:rotate(-90deg)}
@@ -315,6 +317,7 @@ body.cine #hint{opacity:1}
  #top{height:var(--top);flex-wrap:wrap;align-content:center;gap:4px;padding:4px 8px;overflow-x:hidden}
  #dock{top:auto;left:0;right:0;bottom:0;width:100%;height:var(--dockH);border-left:0;border-top:1.5px solid var(--line);
   transition:height .34s cubic-bezier(.4,0,.2,1)}
+ #hint{bottom:calc(var(--dockH) + 14px);transition:opacity .4s,bottom .34s cubic-bezier(.4,0,.2,1)}
  #dockbody{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-content:start}
  .grp.wide{grid-column:1/-1}
  body.dockmin{--dockH:48px}
@@ -676,11 +679,13 @@ function loadEn(s){
     .replace('Letzte Korrekturen','Final touches')
     .replace('Zeitüberschreitung','Timeout')
     .replace('Ungültiges Modul','Invalid module')
+    .replace(/Lade 3D-Kern von (.+?) …/,'Loading 3D core from $1 …')
     .replace('Welt wird gezeichnet …','Drawing the world …')
     .replace('Bereit.','Ready.');
 }
 const setLoad=t=>{loadRaw=t;const e=document.getElementById('loadtxt');if(e)e.textContent=lang==='en'?loadEn(t):t};
 const CORES=[
+ ['lokal','./vendor/three.module.js'],
  ['jsdelivr','https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'],
  ['unpkg','https://unpkg.com/three@0.160.0/build/three.module.js'],
  ['esm.sh','https://esm.sh/three@0.160.0'],
@@ -717,6 +722,7 @@ function vn(x,z){
 }
 const nf=()=>new Promise(r=>requestAnimationFrame(()=>r()));
 const D={pad:{}};
+const isTouch=()=>matchMedia('(pointer:coarse)').matches;
 function cacheDom(){
   const ids=['gl','grain','gArc','gNeedle','gSpeed','bRpm','bBoost','gear','steerKnob','sScore','sCombo','sRings',
    'sTime','sTimeLbl','sRingsLbl','aAlt','aSlope','fFps','fDraw','fTri','mapPos','stCount','drift','dPts','dMul','dDeg','dAng','tutProg','loadFill',
@@ -813,11 +819,15 @@ function localizeStatic(){
   locQ('#tutHead b','First steps');
   document.querySelectorAll('#score .lbl').forEach((el,i)=>locEl(el,['Score','Combo','Rings','Time'][i]));
   locAttr(document.querySelector('#gauge svg'),'aria-label','Speedometer');
-  locQ('#tk0 span','Give it gas — hold <b>W</b>',true);
-  locQ('#tk1 span','Steer — <b>A</b> / <b>D</b>',true);
-  locQ('#tk2 span','Drift — turn in, tap <b>Space</b>, keep the gas on',true);
+  locQ('#tk0 span',isTouch()?'Hold the gas pedal':'Give it gas — hold <b>W</b>',true);
+  locQ('#tk1 span',isTouch()?'Use the steering pads':'Steer — <b>A</b> / <b>D</b>',true);
+  locQ('#tk2 span',isTouch()?'Drift — turn in, tap the handbrake, keep the gas on':'Drift — turn in, tap <b>Space</b>, keep the gas on',true);
   locQ('#tk3 span','Drive through an ink ring — free points');
-  locQ('#tk4 span','Switch camera — <b>C</b>',true);
+  locQ('#tk4 span',isTouch()?'Switch camera — camera button':'Switch camera — <b>C</b>',true);
+  if(isTouch()){const tw={tk0:['Gas-Pedal halten','Hold the gas pedal'],tk1:['Lenkpult benutzen','Use the steering pads'],
+    tk2:['Drifte — einlenken, Handbremse kurz, Gas halten','Drift — turn in, tap the handbrake, keep the gas on'],
+    tk4:['Wechsle die Kamera — Kamera-Knopf','Switch camera — camera button']};
+    for(const k in tw){const el=document.querySelector('#'+k+' span');if(el){el.dataset.deHtml=tw[k][0];el.innerHTML=lang==='en'?tw[k][1]:tw[k][0]}}}
   locQ('#hud .sl span:nth-child(1)','left');
   locQ('#hud .sl span:nth-child(2)','Steering');
   locQ('#hud .sl span:nth-child(3)','right');
@@ -3794,6 +3804,7 @@ function buildFixedSites(){
   const court=mat(new T.MeshStandardMaterial({color:0x899083,roughness:1}));
   const glass=mat(new T.MeshStandardMaterial({color:0x496b6d,roughness:.32,metalness:.18,emissive:0x172b2b,emissiveIntensity:.13}));
   const concrete=mat(new T.MeshStandardMaterial({color:0xd9d3c4,roughness:.9}));
+  const concrete2=mat(new T.MeshStandardMaterial({color:0xc0b095,roughness:.92}));
   const roof=mat(new T.MeshStandardMaterial({color:0x344c49,roughness:.72,metalness:.08}));
   const accent=mat(new T.MeshStandardMaterial({color:0xb0413e,roughness:.62,metalness:.05}));
   const poleMat=mat(new T.MeshStandardMaterial({color:0x5c4a34,roughness:.9}));
@@ -3816,8 +3827,13 @@ function buildFixedSites(){
   };
   /* HQ „Institute for Verifiable Systems“: Beton, warme Nacht-Fenster, Wortmarke */
   const hq=addBuilding(299,161,36,11,17,concrete,hqGlass,5);
-  addBuilding(330,183,18,7.5,13,concrete);
+  const eastB=addBuilding(330,183,18,7.5,13,concrete2);
   addBuilding(276,183,12,5,11,glass);
+  /* Westfassade des Ost-Gebäudes: schlichtes Tür-/Fensterraster (Blickachse Spawn→Ost) */
+  {const door=new T.Mesh(new T.BoxGeometry(.16,2.9,1.7),inkMat);door.position.set(-9.08,1.45,0);eastB.add(door);
+   for(const fz of[-3.6,3.6])for(const fy of[2.7,4.9]){
+     const win=new T.Mesh(new T.BoxGeometry(.16,1.15,2.2),inkMat);
+     win.position.set(-9.08,fy,fz);eastB.add(win)}}
   const hqWm=new T.Mesh(new T.PlaneGeometry(24,4.5),mat(new T.MeshStandardMaterial({map:mkCampusWordmark(24,4.5),roughness:.93})));
   hqWm.position.set(0,8.6,8.62);hq.add(hqWm);
   /* Campus-Tor: zwei Pylonen, Goldbalken, Wortmarken-Schild — ausgerichtet an der Straße */
@@ -3858,8 +3874,9 @@ function buildFixedSites(){
   addBox(kg,concrete,4.5,.7,4.5,0,.35,0);
   const stem=new T.Mesh(new T.CylinderGeometry(.5,.5,4.6,14),goldMat);stem.position.y=3;stem.castShadow=true;kg.add(stem);
   for(const [r,yy] of[[2.6,1.4],[2.1,2.4],[1.5,3.4]]){const disc=new T.Mesh(new T.CylinderGeometry(r,r,.35,20),goldMat);disc.position.y=yy;disc.castShadow=true;kg.add(disc)}
-  const tor=new T.Mesh(new T.TorusGeometry(1.15,.3,8,20),inkMat);tor.rotation.x=Math.PI/2;tor.position.y=.95;tor.castShadow=true;kg.add(tor);
-  for(let k=0;k<3;k++){const a=k/3*TAU,leg=new T.Mesh(new T.CylinderGeometry(.09,.09,1.2,6),inkMat);leg.position.set(Math.cos(a)*1.15,.6,Math.sin(a)*1.15);kg.add(leg)}
+  const cryoMat=mat(new T.MeshStandardMaterial({color:0x24282e,roughness:.5,metalness:.35}));
+  const tor=new T.Mesh(new T.TorusGeometry(1.5,.42,8,22),cryoMat);tor.rotation.x=Math.PI/2;tor.position.y=1.05;tor.castShadow=true;kg.add(tor);
+  for(let k=0;k<3;k++){const a=k/3*TAU,leg=new T.Mesh(new T.CylinderGeometry(.09,.09,1.2,6),inkMat);leg.position.set(Math.cos(a)*1.5,.6,Math.sin(a)*1.5);kg.add(leg)}
   /* Sensor-/Antennenarray mit gekipptem Zellen-Panel am Mittelmast */
   const hsA=[4.5,5.5,6.5,5.5,4.5];
   [306,315,324,333,342].forEach((ax,i)=>{
@@ -4055,7 +4072,7 @@ function goToStation(i){
   if(!raf&&game.ready&&!game.paused){CLK.getDelta();raf=requestAnimationFrame(loop)}
 }
 /* ═══ Campus-Belebung: Lieferdrohnen, Papier-Menschen, Datenlinie, Radom, Lade-Pad ═══ */
-let courierLed=null,paperFolk=null,folkGroup=null,dashTex=null;
+let courierLed=null,paperFolk=null,folkGroup=null,dashTex=null,cryoT=0;
 const CN_PTS=[[312,193,9],[299,168,12.5],[266,154,14.5],[300,141.5,13],[334,153,11.5],[331,166.5,8.5]];
 const CN_WAIT=[2,1.5,0,0,1.5,0];
 function mkRotorBlur(){
@@ -4541,6 +4558,8 @@ function updateWorld(dt,t){
     u.mat.opacity=.85+Math.sin(u.ph*1.3)*.13}
   for(const c of clouds){c.userData.a+=dt*c.userData.sp;
     c.position.set(car.x+Math.cos(c.userData.a)*c.userData.R,c.userData.y,car.z+Math.sin(c.userData.a)*c.userData.R)}
+  cryoT-=dt;if(cryoT<=0&&puffs.length){cryoT=1.3;const cy=H(331,171.5);
+    puff(331+(Math.random()-.5)*1.1,cy+4.7,171.5+(Math.random()-.5)*1.1,(Math.random()-.5)*.3,.6+Math.random()*.4,(Math.random()-.5)*.3,.7,2.8,'#d6e2df',2,-.05)}
   updateShreds(dt);updateCouriers(dt,t);updateFolk(dt,t);
   for(const m of ridges)m.position.set(car.x,m.userData.y,car.z);
   for(const b of birds){const u=b.userData;u.a+=dt*u.sp;u.ph+=dt*7;
