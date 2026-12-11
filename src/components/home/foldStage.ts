@@ -593,3 +593,95 @@ export class FoldStage {
     this.ctx = null;
   }
 }
+
+/* ---------- Mini-Konturgausschnitt (Teil II, Schritt 13) ---------- */
+
+export interface ContourExcerptOptions {
+  /** Ausschnitt-Mitte im virtuellen Kartenfeld (1200×900, A3-Feld). */
+  cx: number;
+  cy: number;
+  /** Feld-Einheiten pro Bildschirm-Pixel (Zoom). */
+  zoom?: number;
+  /** Strichfarbe (Bleistift-Pen-Token). */
+  stroke: string;
+  /** Strichalpha wie die Karten-Kacheln (0.34). */
+  alpha?: number;
+}
+
+/** Ein flacher Kartenausschnitt in DEMSELben Höhenfeld wie die Startseiten-
+    Karte (A3: fester Seed, keine Kopplung an Playground-Terrain). Rein
+    deterministisch, einmalig gezeichnet — kein Frame-Loop. */
+export function drawContourExcerpt(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  opts: ContourExcerptOptions,
+): void {
+  const FIELD_W = 1200;
+  const FIELD_H = 900;
+  const zoom = opts.zoom ?? 0.62;
+  const alpha = opts.alpha ?? 0.34;
+  ctx.save();
+  ctx.clearRect(0, 0, width, height);
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = opts.stroke;
+  ctx.globalAlpha = alpha;
+
+  const grid = 12;
+  const cols = Math.ceil(width / grid) + 1;
+  const rows = Math.ceil(height / grid) + 1;
+  const field = new Float32Array(cols * rows);
+  const ox = opts.cx - (width * zoom) / 2;
+  const oy = opts.cy - (height * zoom) / 2;
+  for (let gy = 0; gy < rows; gy += 1) {
+    for (let gx = 0; gx < cols; gx += 1) {
+      field[gy * cols + gx] = heightAt(ox + gx * grid * zoom, oy + gy * grid * zoom, FIELD_W, FIELD_H);
+    }
+  }
+  const path = new Path2D();
+  const lo = 0.26;
+  const step = 0.185;
+  for (let li = 0; li < LEVELS; li += 1) {
+    const level = lo + li * step;
+    for (let gy = 0; gy < rows - 1; gy += 1) {
+      for (let gx = 0; gx < cols - 1; gx += 1) {
+        const tl = field[gy * cols + gx];
+        const tr = field[gy * cols + gx + 1];
+        const br = field[(gy + 1) * cols + gx + 1];
+        const bl = field[(gy + 1) * cols + gx];
+        const min = Math.min(tl, tr, br, bl);
+        const max = Math.max(tl, tr, br, bl);
+        if (level < min || level > max) continue;
+        const caseIdx = (tl > level ? 8 : 0) | (tr > level ? 4 : 0) | (br > level ? 2 : 0) | (bl > level ? 1 : 0);
+        let segs = CASE_SEGMENTS[caseIdx];
+        if (caseIdx === 5 || caseIdx === 10) {
+          const centerAbove = (tl + tr + br + bl) / 4 > level;
+          segs = caseIdx === 5
+            ? (centerAbove ? [[0, 1], [2, 3]] : [[0, 3], [1, 2]])
+            : (centerAbove ? [[3, 0], [1, 2]] : [[0, 1], [2, 3]]);
+        }
+        if (!segs.length) continue;
+        const x0 = gx * grid;
+        const y0 = gy * grid;
+        const x1 = x0 + grid;
+        const y1 = y0 + grid;
+        const edgePoint = (e: number): [number, number] => {
+          switch (e) {
+            case 0: return [x0 + grid * ((level - tl) / (tr - tl || 1e-6)), y0];
+            case 1: return [x1, y0 + grid * ((level - tr) / (br - tr || 1e-6))];
+            case 2: return [x0 + grid * ((level - bl) / (br - bl || 1e-6)), y1];
+            default: return [x0, y0 + grid * ((level - tl) / (bl - tl || 1e-6))];
+          }
+        };
+        for (const [ea, eb] of segs) {
+          const pa = edgePoint(ea);
+          const pb = edgePoint(eb);
+          path.moveTo(pa[0], pa[1]);
+          path.lineTo(pb[0], pb[1]);
+        }
+      }
+    }
+  }
+  ctx.stroke(path);
+  ctx.restore();
+}

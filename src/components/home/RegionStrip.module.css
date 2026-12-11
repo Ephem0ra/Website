@@ -1,0 +1,131 @@
+/* Regions-Streifen (Teil II, Schritt 13). Strenges Protokoll-Palette:
+   Papier #f1ead8, Tinte #25211a, Kupfer #8a4f2e (Pin/Regel — nie Gold);
+   Beschriftung in denselben Familien wie die Startseiten-Karte
+   (Caveat-Handschrift + kursives Newsreader-Marginal, A8). */
+
+.strip {
+  width: min(100% - 48px, 1360px);
+  margin: 18px auto 0;
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  border: 1px solid rgb(37 33 26 / 0.28);
+  background: #f1ead8;
+  color: #25211a;
+  box-shadow: 0 1px 0 rgb(37 33 26 / 0.12), 0 10px 26px rgb(10 12 15 / 0.07);
+}
+
+.mapExcerpt {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: clamp(112px, 15vw, 168px);
+  overflow: hidden;
+}
+
+.contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Kupfer-Pin: Nadel + Kopf, an der analogen Kartenposition. */
+.pin {
+  position: absolute;
+  top: 30%;
+  width: 2px;
+  height: 30px;
+  background: #8a4f2e;
+  transform: translateX(-50%);
+}
+
+.pinDot {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border: 2.5px solid #8a4f2e;
+  border-radius: 50%;
+  background: #f1ead8;
+}
+
+/* Regionslabel — identisch zur Startseiten-Karte (mapLabel/mapLabelName/
+   mapLabelNote in home-trust.module.css), hier als Papieretikett. */
+.mapLabel {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  max-width: min(78%, 560px);
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  padding: 8px 12px 9px;
+  background: rgb(241 234 216 / 0.93);
+  border-left: 2px solid #8a4f2e;
+}
+
+.mapLabelName {
+  font: 500 20px/1.1 var(--font-caveat), cursive;
+  color: #25211a;
+}
+
+.mapLabelNote {
+  font: italic 400 13.5px/1.5 var(--font-newsreader), Newsreader, serif;
+  color: #5a5245;
+}
+
+/* Regionsdruck: dieselbe Figur wie auf der Karte (buildProductFig). */
+.print {
+  flex: 0 0 auto;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  width: clamp(140px, 17vw, 220px);
+  padding: 10px 12px;
+  border-left: 1px dashed rgb(37 33 26 / 0.3);
+}
+
+.printSvg {
+  width: 100%;
+  height: auto;
+  color: #25211a;
+}
+
+.printCaption {
+  font: 500 9.5px/1.4 var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(37 33 26 / 0.5);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .strip {
+    width: calc(100% - 32px);
+    flex-direction: column;
+  }
+  .print {
+    width: 100%;
+    border-left: 0;
+    border-top: 1px dashed rgb(37 33 26 / 0.3);
+    padding: 10px 16px 12px;
+  }
+  .printSvg {
+    max-width: 240px;
+  }
+  .mapLabel {
+    left: 8px;
+    right: 8px;
+    max-width: none;
+  }
+  .mapLabelNote {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import IntroBurn from "@/components/home/IntroBurn";
 import TrustHomeScripts from "@/components/home/TrustHomeScripts";
 import ContactRouter from "@/components/home/ContactRouter";
+import PortalLink from "@/components/home/PortalLink";
 import { productById } from "@/lib/products";
 import { siteUrl } from "@/lib/site";
 import styles from "./home-trust.module.css";
@@ -114,16 +115,8 @@ function Arrow() {
 export default function HomePage() {
   return (
     <div className={styles.site} data-home="">
-      {/* The draft's html.js gate: reveal styles only apply once JS is present. */}
-      <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
-      {/* Intro gate, pre-paint: the overlay only plays for a first session
-          visit that has JS, full motion and no ?intro=0 bypass (QA). */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html:
-            'try{if(location.search.indexOf("intro=0")===-1&&!sessionStorage.getItem("ephemora-intro-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&localStorage.getItem("ephemora-motion")!=="reduce")document.documentElement.classList.add("intro-live")}catch(e){}',
-        }}
-      />
+      {/* Pre-paint bootstrap gates (html.js, intro-live) live in the root
+          layout so they stay out of the client render tree. */}
       <IntroBurn />
       <TrustHomeScripts />
       <a href="#main" className={styles.skipLink}>Skip to content</a>
@@ -195,7 +188,7 @@ export default function HomePage() {
                   <h3 className={styles.subheading}>{product.name}</h3>
                   <p className={styles.cardTag}>{cardCopy[id].tag}</p>
                   <p>{cardCopy[id].text}</p>
-                  <Link href={`/world/${id}`}>Visit product page <Arrow /></Link>
+                  <PortalLink href={`/world/${id}`} world={product.name}>Visit product page <Arrow /></PortalLink>
                 </article>
               ))}
             </div>
@@ -209,11 +202,11 @@ export default function HomePage() {
             <p className={styles.lead}>Together, they help people understand software, make decisions about how work runs, and plan the resources it needs.</p>
             <div className={styles.archGrid}>
               {philosophyItems.map((item) => (
-                <Link key={item.product} href={item.href} className={styles.archItem} data-reveal="">
+                <PortalLink key={item.product} href={item.href} world={item.product} className={styles.archItem} data-reveal="">
                   <h3>{item.heading}</h3>
                   <p>{item.sub}</p>
                   <p className={styles.archProduct}>{item.product}</p>
-                </Link>
+                </PortalLink>
               ))}
             </div>
           </div>

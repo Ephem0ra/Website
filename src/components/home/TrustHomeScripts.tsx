@@ -30,6 +30,7 @@ import {
   type FoldModel,
   type ScrollStop,
 } from "@/lib/foldMap";
+import { FOLD_ANCHOR_LIFT, FOLD_ANCHOR_MAX_AGE_MS, FOLD_ANCHOR_OFFSET } from "@/components/WorldTransition";
 
 interface Mounted {
   g: SVGGElement;
@@ -1085,7 +1086,34 @@ export default function TrustHomeScripts() {
       if (disposeWritten) return;
       measureWritten();
       renderWritten(shownY);
+      settleFoldAnchor();
     });
+
+    /* Rückportal (Teil II, Schritt 14): der Provider setzt den Knick-Anker
+       bereits vor dem First Paint; sobald das Layout final ist (Fonts!),
+       zieht diese Einmal-Korrektur nach und räumt das Flag weg. Der
+       Faltzustand ist eine reine Funktion des Scrolls — das Ankommen am
+       Knick ist damit deterministisch. */
+    const settleFoldAnchor = () => {
+      const w = window as unknown as { __ephemoraFoldAnchor?: { id: string; at: number } };
+      const pending = w.__ephemoraFoldAnchor;
+      if (!pending) return;
+      if (Date.now() - pending.at > FOLD_ANCHOR_MAX_AGE_MS) {
+        delete w.__ephemoraFoldAnchor;
+        return;
+      }
+      const el = document.getElementById(pending.id);
+      if (!el) return;
+      const maxScroll = M.max(0, document.documentElement.scrollHeight - innerHeight);
+      const target = M.max(0, M.min(maxScroll, M.round(
+        el.getBoundingClientRect().top + scrollY
+          - innerHeight * FOLD_ANCHOR_OFFSET
+          - innerHeight * FOLD_ANCHOR_LIFT,
+      )));
+      if (M.abs(scrollY - target) > 1) window.scrollTo({ top: target, behavior: "auto" });
+      delete w.__ephemoraFoldAnchor;
+    };
+    settleFoldAnchor();
 
     document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((item) => {
       Array.from(item.children).forEach((child, index) => {

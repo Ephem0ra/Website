@@ -1,25 +1,18 @@
-/* JSON-LD builders — task-22, seo.md §5 (lead-abgenommen 2026-11-23).
-   Daten ausschließlich aus src/lib/products.ts (Felder kopiert, nicht
-   umformuliert) + src/lib/site.ts. research.md-Verdicts BINDEND:
-   - Token "DSSE" in keiner SEO-Ausgabe (Claim #2) → Guard unten.
-   - ephe: keine GitHub-/Installer-Felder (Claim #4) → ergibt sich daraus,
-     dass ephe/enterprise nur mailto-hrefs tragen (seo.md §5.2).
-   - Enterprise: reiner Teaser über p.plain.
-   - Keine offers/Preise: Währung wäre erfunden (lead-OK §8.3). */
-import { products, coverCopy, type Product } from "@/lib/products";
-import { siteUrl } from "@/lib/site";
+/* JSON-LD is a projection of approved product truth, never a second source of
+   claims. Status and proof boundaries remain explicit for concepts; receipt
+   envelopes and signing internals never enter these blocks. */
+import { productTruth, type ProductTruth } from "@/lib/products";
+import { productUrl, siteUrl } from "@/lib/site";
 
-function spdxUrl(license: string): string | undefined {
-  if (license.includes("BUSL-1.1")) return "https://spdx.org/licenses/BUSL-1.1.html";
-  if (license.includes("Apache-2.0")) return "https://spdx.org/licenses/Apache-2.0.html";
-  return undefined; // proprietär / not released — kein Lizenz-Claim
-}
+const SPDX_URL = {
+  "BUSL-1.1": "https://spdx.org/licenses/BUSL-1.1.html",
+  "Apache-2.0": "https://spdx.org/licenses/Apache-2.0.html",
+} as const;
 
-/** Contact email, belegt über die mailto-hrefs in products.ts. */
 function contactEmail(): string | undefined {
-  for (const p of products) {
-    for (const h of [p.href, p.cta.href]) {
-      if (h.startsWith("mailto:")) return new URL(h).pathname;
+  for (const product of productTruth) {
+    for (const href of [product.primarySource.href, product.cta.href]) {
+      if (href.startsWith("mailto:")) return new URL(href).pathname;
     }
   }
   return undefined;
@@ -32,37 +25,74 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: "EPHEMØRA",
     url: siteUrl(),
-    description: coverCopy.value,
+    description:
+      "Company in formation building tools that help teams understand, shape and run software and computing work.",
     ...(email ? { email } : {}),
   };
 }
 
-export function softwareApplicationJsonLd(p: Product) {
-  const license = spdxUrl(p.license);
-  const github = p.href.startsWith("https://github.com");
-  const pypi = p.href.startsWith("https://pypi.org");
+/** Serialize approved JSON-LD for an HTML script without allowing tag breakout. */
+export function serializeJsonLd(block: object): string {
+  const serialized = JSON.stringify(block);
+  if (/dsse/i.test(serialized)) {
+    throw new Error("forbidden receipt-signing token found in JSON-LD source data");
+  }
+  return serialized.replace(/</g, "\\u003c");
+}
+
+export function productFaqJsonLd(product: ProductTruth, faqs: Array<{ q: string; a: string }>) {
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: p.name,
-    applicationCategory: "DeveloperApplication", // Schema.org-Klassifikation, kein Produkt-Claim
-    description: p.plain,
-    url: siteUrl(`world/${p.id}`),
-    provider: { "@context": "https://schema.org", "@type": "Organization", name: "EPHEMØRA" },
-    ...(license ? { license } : {}),
-    ...(pypi ? { downloadUrl: p.href } : {}),
-    ...(github ? { codeRepository: p.href, sameAs: [p.href] } : {}),
-    // mailto-only Produkte (ephe, enterprise): bewusst keine Repo-/Download-Felder.
+    "@type": "FAQPage",
+    url: productUrl(product.id),
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.a,
+      },
+    })),
   };
 }
 
-/** All ld+json blocks: 1× Organization + 6× SoftwareApplication (seo.md §5). */
-export function jsonLdBlocks(): unknown[] {
-  const blocks = [organizationJsonLd(), ...products.map(softwareApplicationJsonLd)];
-  // seo.md §5.3(1): das Token "DSSE" darf in keiner SEO-Ausgabe erscheinen
-  // (research.md Claim #2 — kein standard-verifiable DSSE).
-  if (JSON.stringify(blocks).includes("DSSE")) {
-    throw new Error("seo.md §5.3: forbidden token 'DSSE' found in JSON-LD source data");
-  }
-  return blocks;
+export function productJsonLd(product: ProductTruth) {
+  const source = product.primarySource.href;
+  const isSoftware = product.schemaType === "SoftwareApplication";
+  const isGithub = source.startsWith("https://github.com/");
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "EPHEMØRA",
+    url: siteUrl(),
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": product.schemaType,
+    name: product.name,
+    description: product.answer,
+    url: productUrl(product.id),
+    creativeWorkStatus: product.status,
+    audience: {
+      "@type": "Audience",
+      audienceType: product.audience,
+    },
+    ...(isSoftware
+      ? {
+          applicationCategory: product.applicationCategory,
+          provider: organization,
+        }
+      : { publisher: organization }),
+    ...(product.licenseId ? { license: SPDX_URL[product.licenseId] } : {}),
+    ...(product.softwareRequirements ? { softwareRequirements: product.softwareRequirements } : {}),
+    ...(product.featureList ? { featureList: product.featureList } : {}),
+    ...(product.downloadUrl ? { downloadUrl: product.downloadUrl } : {}),
+    ...(isGithub
+      ? {
+          ...(isSoftware ? { codeRepository: source } : {}),
+          sameAs: [source],
+        }
+      : {}),
+  };
 }
