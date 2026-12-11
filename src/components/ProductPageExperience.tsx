@@ -155,7 +155,10 @@ export function ProductPageExperience({ id }: { id: PublicProductId }) {
       <header className={styles.header}>
         <Link href="/" className={styles.wordmark} aria-label="EPHEMØRA home">EPHEM<span>Ø</span>RA</Link>
         <nav className={styles.navigation} aria-label="Product navigation">
-          <PortalLink href={`/#${foldSection[id]}`} world="Ephemora">Back to the map</PortalLink>
+          <PortalLink href={`/#${foldSection[id]}`} world="Ephemora" className={styles.navBack} aria-label="Back to the map">
+            <span aria-hidden="true" className={styles.navBackShort}>←</span>
+            <span aria-hidden="true" className={styles.navBackFull}>Back to the map</span>
+          </PortalLink>
           <PortalLink href="/#philosophy" world="Ephemora">What connects them</PortalLink>
           <Link className={styles.navCta} href={`/?product=${id}&intent=${story.intent}#contact`}>Build with EPHEMØRA <span aria-hidden="true">↗</span></Link>
         </nav>

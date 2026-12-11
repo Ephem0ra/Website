@@ -71,6 +71,10 @@
 .navigation a:hover,
 .footer nav a:hover { color: var(--accent-ink); }
 
+/* Rück-Portal: volles Label am Desktop, kompaktes „← Map" erst mobil. */
+.navBackFull { display: inline; }
+.navBackShort { display: none; }
+
 .navCta {
   display: inline-flex;
   align-items: center;
@@ -271,9 +275,17 @@
   .overview,
   .statusSection { width: min(100% - 32px, 1360px); }
   .header { min-height: 67px; }
-  .navigation { gap: 15px; font-size: 10px; }
-  .navigation > a:not(.navCta) { display: none; }
-  .navCta { gap: 5px; padding: 9px 10px; }
+  /* Kompakter Mobil-Header: Wortmarke schmaler, CTA einzeilig, Rück-Portal
+     bleibt erreichbar („← Map") — ohne Überlappung bei 390 px.
+     (`.header .wordmark` schlägt die `font:`-Kurzform der Basisregel.) */
+  .header .wordmark { font-size: 26px; }
+  .navigation { gap: 11px; font-size: 10px; }
+  /* Rück-Portal bleibt auch mobil erreichbar — kompaktes Label „← Map". */
+  .navigation > a:not(.navCta):not(.navBack) { display: none; }
+  .navBack { padding: 4px 6px; white-space: nowrap; }
+  .navBackFull { display: none; }
+  .navBackShort { display: inline; }
+  .navCta { gap: 5px; padding: 9px 8px; white-space: nowrap; font-size: 10px; }
   .hero { padding-top: 25px; }
   .heroGrid { padding: 48px 0 38px; }
   .hero h1 { font-size: clamp(3rem, 15vw, 5.2rem); }
