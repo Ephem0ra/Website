@@ -1352,10 +1352,18 @@ export default function TrustHomeScripts() {
       const onInkDown = (e: PointerEvent) => {
         if (!canInk() || inkDrawing) return;
         if (e.pointerType === "mouse" && e.button !== 0) return;
+        /* Jede Berührung außerhalb der Einladung verdrängt sie — sie steht
+           nie zwischen Hand und UI (Menü, Links, Buttons). Nur ihr eigener
+           Tipp reicht durch (click → Pen-Modus). */
+        const t = e.target instanceof Element ? e.target : null;
+        if (t && !invite.contains(t)) hideInvite();
+        if (t && !inkTargetOk(t)) {
+          armIdle();
+          return;
+        }
         /* Touch zeichnet nur im Pen-Modus; sonst bleibt die Berührung
            vollständig beim nativen Scrollen (keine Fragment-Striche mehr). */
         if (e.pointerType !== "mouse" && !penMode) return;
-        if (!inkTargetOk(e.target)) return;
         inkDrawing = true;
         hideInvite();
         if (idleTimer) {
