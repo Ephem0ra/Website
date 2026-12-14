@@ -1799,7 +1799,10 @@ textarea.input {
    dunklem Papier. */
 .inkInvite {
   position: fixed;
-  z-index: 40;
+  /* Unter dem Sticky-Header (5): das offene Menü-Blatt und die Header-Leiste
+     gewinnen immer — die Einladung darf nie zwischen Finger und Navigation
+     stehen. Über dem Seiteninhalt (Stamps/Figuren z 0–3) bleibt sie. */
+  z-index: 4;
   font-family: var(--font-caveat), cursive;
   font-size: 26px;
   line-height: 1.12;
