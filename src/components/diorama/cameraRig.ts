@@ -14,6 +14,7 @@ import {
   Mesh,
   PerspectiveCamera,
   Raycaster,
+  Spherical,
   Vector2,
   Vector3,
   type Camera,
@@ -144,6 +145,25 @@ export class CameraRig {
       this.controls.maxDistance,
     );
     this.camera.position.copy(this.controls.target).add(dir.normalize().multiplyScalar(len));
+  }
+
+  /* Keyboard orbit (arrow keys on the focused stage): same convention as a
+     drag — ArrowRight rotates the view right (theta decreases), ArrowUp
+     raises the camera (phi decreases). Clamped to the drag's polar bounds;
+     distance and target stay put, exactly like OrbitControls' rotate. */
+  orbitBy(dAzimuth: number, dPolar: number): void {
+    this.tween = null;
+    const offset = this.camera.position.clone().sub(this.controls.target);
+    const sph = new Spherical().setFromVector3(offset);
+    sph.theta -= dAzimuth;
+    sph.phi = Math.min(
+      Math.max(sph.phi - dPolar, this.controls.minPolarAngle),
+      this.controls.maxPolarAngle,
+    );
+    sph.makeSafe();
+    offset.setFromSpherical(sph);
+    this.camera.position.copy(this.controls.target).add(offset);
+    this.camera.lookAt(this.controls.target);
   }
 
   /* One-shot boot framing: the engine calls this from its first resize, when

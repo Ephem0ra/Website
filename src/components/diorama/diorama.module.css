@@ -18,6 +18,13 @@
   inset: 0;
 }
 
+/* Sichtbarer Fokus für Tastatur-Nutzende: die Bühne ist fokussierbar
+   (Pfeiltasten orbitieren, +/− zoomt). */
+.stage3d:focus-visible {
+  outline: 2px solid rgba(126, 200, 227, 0.85);
+  outline-offset: -2px;
+}
+
 .stage3d canvas {
   display: block;
 }

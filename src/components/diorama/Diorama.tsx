@@ -113,9 +113,34 @@ export default function Diorama() {
   const ready = state.ready;
   const phase = PHASES.find((p) => p.id === state.phaseId) ?? PHASES[0];
 
+  /* Tastatur-Orbit: die Bühne ist fokussierbar (tabIndex={0}); die Pfeil-
+     tasten umkreisen die Kamera wie ein Drag, +/− zoomt. preventDefault,
+     damit Pfeile nicht die Seite scrollen. Andere Tasten (Tab, Enter, …)
+     bleiben unangetastet. */
+  const onStageKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!engine.current) return;
+    const step = 0.16; /* rad pro Tastendruck — ein ruhiger Orbit-Schritt */
+    switch (e.key) {
+      case "ArrowLeft": engine.current.orbitBy(-step, 0); break;
+      case "ArrowRight": engine.current.orbitBy(step, 0); break;
+      case "ArrowUp": engine.current.orbitBy(0, step); break;
+      case "ArrowDown": engine.current.orbitBy(0, -step); break;
+      case "+": case "=": engine.current.zoomBy(0.78); break;
+      case "-": case "_": engine.current.zoomBy(1.28); break;
+      default: return;
+    }
+    e.preventDefault();
+  };
+
   return (
     <div className={styles.root}>
-      <div ref={holder} className={styles.stage3d} aria-label="Interactive 3D diorama: the evolution of an artificial intelligence on the main platform, with the Q-LAB quantum computing miniature floating beside it" />
+      <div
+        ref={holder}
+        className={styles.stage3d}
+        tabIndex={0}
+        onKeyDown={onStageKeyDown}
+        aria-label="Interactive 3D diorama: the evolution of an artificial intelligence on the main platform, with the Q-LAB quantum computing miniature floating beside it. When focused, the arrow keys orbit the camera and plus and minus zoom."
+      />
       {fatal ? (
         <div className={styles.fatal}>
           This experience needs WebGL. {fatal}
@@ -290,7 +315,7 @@ export default function Diorama() {
           </div>
         </div>
         <p className={styles.hint}>
-          Drag to orbit · scroll to zoom · right-drag or two fingers to pan · double-click an object to focus · the time-lapse only moves when you play or scrub
+          Drag to orbit · scroll to zoom · right-drag or two fingers to pan · double-click an object to focus · arrow keys orbit and + / − zoom when the scene is focused · the time-lapse only moves when you play or scrub
         </p>
         <p className={styles.hintTouch}>
           1 finger: orbit · 2 fingers: pan &amp; zoom · tap an object for info · double-tap to focus · buttons work without gestures
