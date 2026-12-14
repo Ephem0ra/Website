@@ -16,12 +16,12 @@ import styles from "./home-trust.module.css";
 export const metadata: Metadata = {
   title: "EPHEMØRA · Trust infrastructure for software that acts",
   description:
-    "Defined boundaries for every run. Checkable records for every outcome. EPHEMØRA builds infrastructure for trusted software execution.",
+    "EPHEMØRA builds tools that run software inside defined limits and keep a checkable record of what it did. Cell (PyPI) and Skyline (open source) are available today.",
   alternates: { canonical: siteUrl() },
   openGraph: {
     title: "EPHEMØRA · Trust infrastructure for software that acts",
     description:
-      "EPHEMØRA builds infrastructure for trusted software execution: defined boundaries for every run, checkable records for every outcome.",
+      "EPHEMØRA builds tools that run software inside defined limits and keep a checkable record of what it did. Cell (PyPI) and Skyline (open source) are available today.",
     siteName: "EPHEMØRA",
     type: "website",
     locale: "en_US",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "EPHEMØRA · Trust infrastructure for software that acts",
     description:
-      "EPHEMØRA builds infrastructure for trusted software execution: defined boundaries for every run, checkable records for every outcome.",
+      "EPHEMØRA builds tools that run software inside defined limits and keep a checkable record of what it did. Cell (PyPI) and Skyline (open source) are available today.",
     images: [{ url: siteUrl("og/opengraph-image"), width: 1200, height: 630, alt: "EPHEMØRA · Trust Begins at Execution" }],
   },
 };
@@ -168,8 +168,31 @@ export default function HomePage() {
               <p className={styles.kicker}>Trust infrastructure for software that acts</p>
               <h1 className={styles.title}>Trust begins at execution.</h1>
               <p className={styles.lead}>
-                EPHEMØRA builds infrastructure that sets defined boundaries around how software runs and keeps checkable records of what it does. It is for teams running code and agents they need to trust.
+                EPHEMØRA makes tools that run software inside defined limits and keep a checkable record of what it did — for teams running third-party and generated code they need to trust.
               </p>
+              {/* Konkret vor abstrakt: die erste Bildschirmsekunde nennt, was
+                  heute nutzbar ist. Jede Zeile ist eine Kompression der
+                  freigegebenen productTruth-Texte (keine neuen Claims). */}
+              <ul className={styles.heroStatus}>
+                <li>
+                  <span className={styles.heroState}>Available today</span>
+                  <span>
+                    <PortalLink href="/world/cell" world={productById.cell.name}>Cell</PortalLink> — run WebAssembly with clear limits and an optional run report. On PyPI (v1.1.0).
+                  </span>
+                </li>
+                <li>
+                  <span className={styles.heroState}>Available today</span>
+                  <span>
+                    <PortalLink href="/world/skyline" world={productById.skyline.name}>Skyline</PortalLink> — your software project as an explorable 3D city. Open source, Apache-2.0.
+                  </span>
+                </li>
+                <li>
+                  <span className={styles.heroState} data-early="">Early &amp; private</span>
+                  <span>
+                    Quantum job records, scoped enterprise runs, compute requests — built with partners.
+                  </span>
+                </li>
+              </ul>
               <p className={styles.heroPlain}>Five products share one architecture, built to understand the code, control the execution and verify the outcome.</p>
               <p>
                 <a className={`${styles.btn} ${styles.btnPrimary}`} href="#products">Explore the products</a>
@@ -196,6 +219,7 @@ export default function HomePage() {
                   <svg className={styles.fig} data-fig={cardCopy[id].fig} viewBox="0 0 200 140" aria-hidden="true" />
                   <p className={styles.kicker}>{String(index + 1).padStart(2, "0")}</p>
                   <h3 className={styles.subheading}>{product.name}</h3>
+                  <p className={styles.cardStatus}>{product.status}</p>
                   <p className={styles.cardTag}>{cardCopy[id].tag}</p>
                   <p>{cardCopy[id].text}</p>
                   <PortalLink href={`/world/${id}`} world={product.name}>Visit product page <Arrow /></PortalLink>
