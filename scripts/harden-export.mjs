@@ -92,10 +92,11 @@ function encodePolicyForAttribute(value) {
 function inlineScriptHashes(html) {
   const hashes = [];
   /* 'i'-Flag: <SCRIPT>-Varianten dürfen nicht unsichtbar an der Hash-Erfassung
-     vorbeirutschen (CodeQL bad-tag-filter). \s* im End-Tag: HTML erlaubt
-     Leerraum vor der schließenden Klammer (</script >) — ohne ihn würde der
-     Hash über falsche Grenzen laufen. */
-  const scriptRegex = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
+     vorbeirutschen (CodeQL bad-tag-filter). [^>]* im End-Tag: HTML-Parser
+     schlucken attribute-artigen Junk im End-Tag (</script x>) und beenden
+     das Element dort trotzdem — der Regex muss dieselbe Grenze ziehen,
+     sonst läuft der Hash über falsche Grenzen. */
+  const scriptRegex = /<script\b([^>]*)>([\s\S]*?)<\/script[^>]*>/gi;
   let match;
   while ((match = scriptRegex.exec(html)) !== null) {
     const attrs = match[1];
