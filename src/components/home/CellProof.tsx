@@ -4,45 +4,65 @@ import styles from "@/components/home/cell-proof.module.css";
    Grenzen) als reine statische Markierung. Kein Client-JS, keine externen
    Requests, keine Skripte. Farb- und Schriftvariablen kaskadieren aus
    `.page` in product-pages.module.css — dieses Modul definiert nur Klassen.
-   Jedes Beispiel ist als „Illustrative example“ gelabelt: die Feld- und
-   Flag-Namen sind nicht aus einem verifizierten README übernommen (siehe
-   Bericht), dürfen also nicht als echte Ausgabe erscheinen. */
+   Befehl, JSON und Flags unten sind ECHTE Ausgaben von ephemora-cell 1.1.0,
+   erfasst am 2026-12-14 (venv, macOS): pip install, ein Run eines minimalen
+   WASI-Beispielmoduls (hello.wasm, für diese Seite geschrieben) mit --json.
+   Der Report ist wortgetreu, inklusive der preopens-Pfade der Erfassung.
+   Das hello-Modul ist als Beispielmodul in der Caption ausgewiesen; alles
+   andere ist unveränderte Tool-Ausgabe. */
+
+const capturedOn = "2026-12-14";
 
 const terminalExample = `$ python -m pip install ephemora-cell
 Successfully installed ephemora-cell-1.1.0
 
-$ ephemera-cell run summarize.wasm \\
-    --allow-read ./data \\
-    --memory 64 \\
-    --timeout 5 \\
-    --report report.json
-
-run completed · exit 0 · report: report.json`;
+$ ephemora-cell run hello.wasm --memory-mb 64 --timeout 5 --allow-dirs ./data
+hello from an untrusted guest`;
 
 const reportExample = `{
-  "run_id": "6f2a1c94-7b3e-4d08-a1c3-9e5f2b8d4a71",
-  "limits": {
-    "memory_mib": 64,
-    "timeout_s": 5,
-    "filesystem_read": "./data",
-    "network": "none"
+  "status": "success",
+  "exit_code": 0,
+  "elapsed_ms": 3.34,
+  "fuel_consumed": 16397,
+  "fuel_budget": 1000000,
+  "fuel_utilization": 0.0164,
+  "memory_mb": 0.0,
+  "stdout_bytes": 30,
+  "stderr_bytes": 0,
+  "warnings": [],
+  "security_baseline": {
+    "wasmtime_version": "47.0.1",
+    "memory_limit_bytes": 67108864,
+    "fuel": 1000000,
+    "threads_enabled": false,
+    "memory64": false,
+    "multi_memory": false,
+    "function_references_enabled": false,
+    "exceptions_enabled": false,
+    "gc_enabled": false,
+    "tail_calls_enabled": false,
+    "stack_switching_enabled": false,
+    "max_wasm_bytes": 33554432,
+    "allow_fsync": false,
+    "preopens": [
+      "/private/tmp/cellrun/data",
+      "/sandbox"
+    ],
+    "gc_heap_mb": null,
+    "disk_quota_bytes": 268435456,
+    "io_budget_bytes": 67108864,
+    "io_cpu_seconds": 2.0,
+    "max_wasm_bytes_unlimited": false
   },
-  "result": {
-    "status": "completed",
-    "exit": 0
-  },
-  "signature": {
-    "algorithm": "ed25519",
-    "value": "5b1f2c8a0e9d74f1…"
-  }
+  "stdin_capped": false
 }`;
 
 const limitChoices: Array<[string, string]> = [
-  ["Filesystem read", "./data"],
-  ["Filesystem write", "none"],
-  ["Network", "none"],
-  ["Memory", "64 MiB"],
-  ["Timeout", "5 s"],
+  ["Memory", "--memory-mb 64 → 64 MiB"],
+  ["Timeout", "--timeout 5 → 5 s"],
+  ["Fuel", "1,000,000 (profile default)"],
+  ["Filesystem", "--allow-dirs ./data → one preopen"],
+  ["Network", "not granted in this run"],
 ];
 
 export default function CellProof() {
@@ -52,9 +72,9 @@ export default function CellProof() {
         <p className={styles.kicker}>Product evidence</p>
         <h2 id="cell-proof-heading">What one run looks like.</h2>
         <p className={styles.lead}>
-          Three illustrative records of a single run: the command that starts it, the report it can
-          leave behind, and the limits a caller chooses before it starts. Each one is an example —
-          nothing below is a captured output from the released package.
+          Three records of a single run, captured with the released package: the command that
+          starts it, the report it leaves behind, and the limits it ran under. The guest is a
+          minimal example module written for this page; everything else is unedited output.
         </p>
       </div>
 
@@ -62,11 +82,12 @@ export default function CellProof() {
       <figure className={styles.plate}>
         <div className={styles.plateHead}>
           <span className={styles.plateTag}>01 · The command</span>
-          <span className={styles.badge}>Illustrative example</span>
+          <span className={styles.badge}>Real output</span>
         </div>
         <pre className={styles.pre}><code className={styles.code}>{terminalExample}</code></pre>
         <figcaption className={styles.caption}>
-          Illustrative example — the released package may use different commands, flags and field names.
+          Captured {capturedOn} with Cell 1.1.0. hello.wasm is a minimal WASI example module written
+          for this page; the commands and their output are unedited.
         </figcaption>
       </figure>
 
@@ -76,19 +97,19 @@ export default function CellProof() {
         <figure className={styles.plate}>
           <div className={styles.plateHead}>
             <span className={styles.plateTag}>02 · The report</span>
-            <span className={styles.badge}>Illustrative example</span>
+            <span className={styles.badge}>Real output</span>
           </div>
           <pre className={styles.pre}><code className={styles.code}>{reportExample}</code></pre>
           <figcaption className={styles.caption}>
-            Illustrative example — the released package may use different field names. The signed
-            report is optional; a run also completes without one.
+            The `--json` document as Cell 1.1.0 printed it, captured {capturedOn}. The signed report
+            is optional; this default document records the run without one.
           </figcaption>
         </figure>
 
         <figure className={styles.plate}>
           <div className={styles.plateHead}>
             <span className={styles.plateTag}>03 · The limits</span>
-            <span className={styles.badge}>Illustrative example</span>
+            <span className={styles.badge}>Real flags</span>
           </div>
           <dl className={styles.limits}>
             {limitChoices.map(([key, value]) => (
@@ -99,16 +120,15 @@ export default function CellProof() {
             ))}
           </dl>
           <figcaption className={styles.caption}>
-            Illustrative example — what a caller chooses before the run: one example set of access
-            and resource limits.
+            The exact limits set for the run above; the report attests what the run actually got.
           </figcaption>
         </figure>
       </div>
 
       <p className={styles.boundary}>
-        These examples show the shape of a run, not its guarantees. The signature on a released
-        report verifies under the supplied key; it does not establish containment, performance or
-        independent review.
+        These records show one real run, not its guarantees. The signature on an optionally signed
+        report verifies under the supplied key; the default document above carries none. Neither
+        establishes containment, performance or independent review.
       </p>
     </section>
   );
