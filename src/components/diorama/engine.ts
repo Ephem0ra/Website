@@ -75,6 +75,8 @@ export interface Engine {
   setPreset(id: Preset["id"]): void;
   /* Button zoom (no wheel needed — touch/trackpad fallback). */
   zoomBy(factor: number): void;
+  /* Keyboard orbit on the focused stage (arrow keys). */
+  orbitBy(dAzimuth: number, dPolar: number): void;
   onState(cb: (s: EngineState) => void): void;
   onPick(cb: (info: PickInfo | null) => void): void;
   stats(): { calls: number; dpr: number; fps: number; t: number };
@@ -307,6 +309,7 @@ export function createEngine(container: HTMLElement, opts: EngineOpts): Engine {
       if (p) rig.goTo(p);
     },
     zoomBy(factor: number) { rig.zoomBy(factor); },
+    orbitBy(dAzimuth: number, dPolar: number) { rig.orbitBy(dAzimuth, dPolar); },
     onState(cb) { stateCb = cb; },
     onPick(cb) { pickCb = cb; },
     stats() {
