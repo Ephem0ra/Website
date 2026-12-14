@@ -119,7 +119,7 @@ export default function LicensesPage() {
         <dl className={styles.definitionList}>
           <div>
             <dt>Open source</dt>
-            <dd>A license approved by the Open Source Initiative. No product listed here uses one today.</dd>
+            <dd>A license approved by the Open Source Initiative. Skyline uses Apache-2.0, an OSI-approved open-source license. Cell is source-available under BUSL-1.1.</dd>
           </div>
           <div>
             <dt>Source-available</dt>
