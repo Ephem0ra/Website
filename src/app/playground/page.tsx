@@ -3,6 +3,7 @@ import Link from "next/link";
 import { products } from "@/lib/products";
 import { productUrl, siteUrl } from "@/lib/site";
 import Diorama from "@/components/diorama/Diorama";
+import { breadcrumbJsonLd, serializeJsonLd } from "@/lib/jsonld";
 import styles from "./playground.module.css";
 
 const TITLE = "EPHEMØRA Playground · The Evolution of Artificial Intelligence.";
@@ -48,6 +49,17 @@ export const metadata: Metadata = {
 export default function PlaygroundPage() {
   return (
     <div className={styles.frame}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            breadcrumbJsonLd([
+              { name: "EPHEMØRA", url: siteUrl() },
+              { name: "Playground", url: siteUrl("playground/") },
+            ]),
+          ),
+        }}
+      />
       <div className={styles.bar}>
         <Link href="/" className={styles.brand} aria-label="EPHEMØRA home">
           EPHEM<span>Ø</span>RA

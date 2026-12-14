@@ -2,8 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ProductPageExperience, isPublicProductId } from "@/components/ProductPageExperience";
 import { products } from "@/lib/products";
-import { productJsonLd, serializeJsonLd } from "@/lib/jsonld";
-import { productOpenGraphImageUrl, productUrl } from "@/lib/site";
+import { breadcrumbJsonLd, productJsonLd, serializeJsonLd } from "@/lib/jsonld";
+import { productOpenGraphImageUrl, productUrl, siteUrl } from "@/lib/site";
 
 const MAX_DESCRIPTION_LENGTH = 200;
 
@@ -35,8 +35,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const p = products.find((x) => x.id === id);
   if (!p || !isPublicProductId(p.id)) notFound();
-  const title = `${p.name} · EPHEMØRA`;
-  const description = productDescription(p.tagline, p.status);
+  const title = `${p.seoTitle ?? p.name} · EPHEMØRA`;
+  const description = productDescription(p.answer, p.status);
   const canonical = productUrl(p.id);
   const image = productOpenGraphImageUrl(p.id);
   const imageAlt = `${p.name} product page. ${p.answer} Status: ${p.status}.`;
@@ -72,6 +72,18 @@ export default async function WorldPage({ params }: { params: Promise<{ id: stri
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(productJsonLd(p)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            breadcrumbJsonLd([
+              { name: "EPHEMØRA", url: siteUrl() },
+              { name: "Records", url: siteUrl() },
+              { name: p.name, url: productUrl(p.id) },
+            ]),
+          ),
+        }}
       />
       <ProductPageExperience id={p.id} />
     </>

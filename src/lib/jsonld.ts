@@ -31,6 +31,32 @@ export function organizationJsonLd() {
   };
 }
 
+/** Home-page WebSite node; a projection of the canonical site identity. */
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "EPHEMØRA",
+    url: siteUrl(),
+    inLanguage: "en",
+    publisher: { "@type": "Organization", name: "EPHEMØRA", url: siteUrl() },
+  };
+}
+
+/** Breadcrumb trail; names and URLs are the page's own navigation labels. */
+export function breadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
 /** Serialize approved JSON-LD for an HTML script without allowing tag breakout. */
 export function serializeJsonLd(block: object): string {
   const serialized = JSON.stringify(block);

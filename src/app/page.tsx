@@ -5,6 +5,7 @@ import TrustHomeScripts from "@/components/home/TrustHomeScripts";
 import ContactRouter from "@/components/home/ContactRouter";
 import PortalLink from "@/components/home/PortalLink";
 import { productById } from "@/lib/products";
+import { serializeJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { siteUrl } from "@/lib/site";
 import styles from "./home-trust.module.css";
 
@@ -120,6 +121,10 @@ export default function HomePage() {
       <IntroBurn />
       <TrustHomeScripts />
       <a href="#main" className={styles.skipLink}>Skip to content</a>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd()) }}
+      />
 
       {/* Das gefaltete Protokoll: Canvas-Bühne (Papier, Konturen, Faltung,
           Route, Staub) hinter dem Inhalt; SVG-Tinte und Stempel darüber. */}
