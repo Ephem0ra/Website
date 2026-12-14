@@ -46,3 +46,12 @@ next-env.d.ts
 /.qoder-serve*/
 /out-prev/
 /.qoder-scratch/
+
+# session scratch: QA artifacts, handoffs, local python venvs, agent workdirs
+# (kept out of git so local snapshots/screenshots/venvs can never be committed)
+/.qa-browser/
+/.qa-editorial/
+/.pg-handoff/
+/.venv-brand/
+/.video_agent/
+/.zcode/
