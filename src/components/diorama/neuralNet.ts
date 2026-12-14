@@ -732,7 +732,9 @@ export function buildNeuralNet(): World {
   const info: InfoEntry = {
     id: "neural-net",
     title: "The Neural Network",
-    body: "A five-layer feed-forward network of ~740 nodes and ~1,600 connections above the data center — hub nodes burn brighter, signal waves sweep the wiring, training lights the layers forward pass by pass, and at deployment the net condenses while comet trails carry the model east to the ops tower and terminals.",
+    body: "A five-layer feed-forward network of ~740 nodes and ~1,600 connections above the data center. Hub nodes burn brighter, signal waves sweep the wiring, training lights the layers forward pass by pass.",
+    task: "It IS the AI being built: the network connects, ingests data, trains, gets evaluated and finally deploys — every phase visible in the wiring.",
+    relates: "Runs on the GPU racks below, drinks from the data hub; at deployment it condenses while comet trails carry the model east to the terminals.",
   };
   group.userData.info = info;
   pickables.push(group);

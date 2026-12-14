@@ -3,11 +3,15 @@
 /* THE FUTURE OF TECHNOLOGY — AI & QUANTUM COMPUTING
    React shell: mounts the three.js engine into a full-bleed container and
    renders the premium minimal interface (spec section 8):
-   - project title (top left), camera presets (top right)
-   - legend for the three areas
-   - timeline: play/pause, restart, scrubber with phase milestones,
-     day counter, current phase
-   - info panel for picked objects
+   - project title (top left), camera presets (top right) + preset caption
+     (what this view shows — especially: Q-LAB is its own exhibit)
+   - phase card (bottom center): the current phase name + a plain-language
+     sentence about what the visitor is looking at right now
+   - timeline: play/pause, restart, zoom buttons, scrubber with clickable
+     phase milestones (jump without gestures), day counter, current phase
+   - info panel for picked objects: what it is / what it does / how it
+     connects (readable for non-experts)
+   - on touch devices: a short touch-hint line and a bottom-sheet info panel
 
    The engine is created in an effect (client-only), torn down cleanly on
    unmount (StrictMode-safe). UI panels use solid translucent darks — no
@@ -19,32 +23,62 @@ import {
   createEngine,
   type Engine,
   type EngineState,
+  type PickInfo,
 } from "./engine";
-import { PHASES } from "./timeline";
+import { BUILD_SECONDS, PHASES } from "./timeline";
 import styles from "./diorama.module.css";
 
-interface PickInfo {
-  title: string;
-  body: string;
-}
-
-const PRESET_BUTTONS: Array<{ id: "overview" | "datacenter" | "neural" | "qlab"; label: string }> = [
-  { id: "overview", label: "Overview" },
-  { id: "datacenter", label: "Data Center" },
-  { id: "neural", label: "Neural Network" },
-  { id: "qlab", label: "Q-Lab" },
+const PRESET_BUTTONS: Array<{ id: "overview" | "datacenter" | "neural" | "qlab"; label: string; caption: string }> = [
+  {
+    id: "overview",
+    label: "Overview",
+    caption: "Two independent exhibits: the AI campus grows over 180 days on the main platform — Q-LAB, the quantum lab, is a separate exhibit beside it, not a stage of the AI.",
+  },
+  {
+    id: "datacenter",
+    label: "Data Center",
+    caption: "The AI campus up close: server halls, cooling plant and substation — the machines that make an AI possible.",
+  },
+  {
+    id: "neural",
+    label: "Neural Network",
+    caption: "The AI's brain: a floating network above the halls that connects, trains and finally deploys.",
+  },
+  {
+    id: "qlab",
+    label: "Q-Lab",
+    caption: "Q-LAB is its own technological area: a quantum laboratory built in its own eleven phases — chip fabrication, cooling to millikelvin, control, first readouts. It grows in parallel, never as a stage of the AI.",
+  },
 ];
 
 export default function Diorama() {
   const holder = useRef<HTMLDivElement>(null);
   const engine = useRef<Engine | null>(null);
   const slider = useRef<HTMLInputElement>(null);
+  const captionTimer = useRef<number | null>(null);
   const [state, setState] = useState<EngineState>({
     t: 0, day: 0, phaseId: 1, mode: "build", playing: true, ready: false,
   });
   const [fatal, setFatal] = useState<string | null>(null);
   const [info, setInfo] = useState<PickInfo | null>(null);
   const [preset, setPreset] = useState<string>("overview");
+  /* Opening caption carries the two-exhibit framing; auto-hides (below). */
+  const [caption, setCaption] = useState<string | null>(PRESET_BUTTONS[0].caption);
+
+  const showCaption = (text: string | null) => {
+    setCaption(text);
+    if (captionTimer.current) window.clearTimeout(captionTimer.current);
+    /* Captions explain the view, then get out of the way. */
+    if (text) captionTimer.current = window.setTimeout(() => setCaption(null), 11000);
+  };
+
+  useEffect(() => {
+    /* Auto-hide for the opening caption (setState inside the callback). */
+    captionTimer.current = window.setTimeout(() => setCaption(null), 11000);
+    return () => {
+      if (captionTimer.current) window.clearTimeout(captionTimer.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!holder.current) return;
@@ -92,8 +126,17 @@ export default function Diorama() {
       <header className={styles.titleBox}>
         <p className={styles.kicker}>EPHEMØRA · Interactive Diorama</p>
         <h1 className={styles.title}>The Evolution of Artificial Intelligence</h1>
-        <p className={styles.subtitle}>From an empty site to a working AI — with Q-LAB, the birth of a quantum computer, floating beside it</p>
+        <p className={styles.subtitle}>From an empty site to a working AI in 180 days — while Q-LAB, a separate exhibit, builds a quantum computer in parallel</p>
       </header>
+
+      {/* Phase card: what the visitor is looking at RIGHT NOW */}
+      {ready ? (
+        <div className={styles.phaseCard} aria-live="polite">
+          <p className={styles.phaseKicker}>PHASE {phase.id}/10</p>
+          <p className={styles.phaseTitle}>{phase.name}</p>
+          <p className={styles.phaseDesc}>{phase.desc}</p>
+        </div>
+      ) : null}
 
       {/* Camera presets */}
       <nav className={styles.presets} aria-label="Camera positions">
@@ -105,6 +148,7 @@ export default function Diorama() {
             disabled={!ready}
             onClick={() => {
               setPreset(p.id);
+              showCaption(p.caption);
               engine.current?.setPreset(p.id);
             }}
           >
@@ -113,22 +157,28 @@ export default function Diorama() {
         ))}
       </nav>
 
-      {/* Center play cue: only at the start — pausing mid-way is inspecting,
-           not an invitation; the footer button keeps working everywhere. */}
-      {!state.playing && ready && state.t < 0.5 ? (
+      {/* Preset caption: what this view shows (auto-hides) */}
+      {caption ? (
+        <p className={styles.caption} role="note">{caption}</p>
+      ) : null}
+
+      {/* Center play cue: at the start, and after the build finished (the
+           world stays built — the cue invites a replay). Pausing mid-way is
+           inspecting, not an invitation; the footer button keeps working. */}
+      {!state.playing && ready && (state.t < 0.5 || state.t >= BUILD_SECONDS - 0.5) ? (
         <button
           type="button"
           className={styles.playCue}
           onClick={() => engine.current?.setPlaying(true)}
         >
           <b aria-hidden="true">▶</b>
-          <span>Play the time-lapse</span>
+          <span>{state.t >= BUILD_SECONDS - 0.5 ? "Replay the time-lapse" : "Play the time-lapse"}</span>
         </button>
       ) : null}
 
-      {/* Info panel */}
+      {/* Info panel: what it is / what it does / how it connects */}
       {info ? (
-        <aside className={styles.infoPanel}>
+        <aside className={`${styles.infoPanel} ${caption ? styles.infoPanelLow : ""}`}>
           <button
             type="button"
             className={styles.infoClose}
@@ -137,8 +187,21 @@ export default function Diorama() {
           >
             ×
           </button>
+          <p className={styles.infoKicker}>What you&apos;re seeing</p>
           <h2>{info.title}</h2>
-          <p>{info.body}</p>
+          <p className={styles.infoBody}>{info.body}</p>
+          {info.task ? (
+            <>
+              <p className={styles.infoLabel}>What it does</p>
+              <p className={styles.infoBody}>{info.task}</p>
+            </>
+          ) : null}
+          {info.relates ? (
+            <>
+              <p className={styles.infoLabel}>How it connects</p>
+              <p className={styles.infoBody}>{info.relates}</p>
+            </>
+          ) : null}
         </aside>
       ) : null}
 
@@ -166,6 +229,25 @@ export default function Diorama() {
           >
             ⟲
           </button>
+          {/* Zoom buttons: full control without wheel or pinch gestures. */}
+          <button
+            type="button"
+            className={`${styles.ctl} ${styles.ctlZoom}`}
+            disabled={!ready}
+            aria-label="Zoom in"
+            onClick={() => engine.current?.zoomBy(0.78)}
+          >
+            +
+          </button>
+          <button
+            type="button"
+            className={`${styles.ctl} ${styles.ctlZoom}`}
+            disabled={!ready}
+            aria-label="Zoom out"
+            onClick={() => engine.current?.zoomBy(1.28)}
+          >
+            −
+          </button>
           <div className={styles.track}>
             <input
               ref={slider}
@@ -183,9 +265,18 @@ export default function Diorama() {
                 engine.current?.seek(v);
               }}
             />
-            <div className={styles.ticks} aria-hidden="true">
+            <div className={styles.ticks}>
               {PHASES.map((p) => (
-                <i key={p.id} className={styles.tick} style={{ left: `${(p.start / 60) * 100}%` }} title={p.name} />
+                <button
+                  key={p.id}
+                  type="button"
+                  className={styles.tick}
+                  style={{ left: `${(p.start / 60) * 100}%` }}
+                  title={`Phase ${p.id}: ${p.name}`}
+                  aria-label={`Jump to phase ${p.id}: ${p.name}`}
+                  disabled={!ready}
+                  onClick={() => engine.current?.seek(p.start + 0.02)}
+                />
               ))}
             </div>
           </div>
@@ -198,6 +289,9 @@ export default function Diorama() {
         </div>
         <p className={styles.hint}>
           Drag to orbit · scroll to zoom · right-drag or two fingers to pan · double-click an object to focus · the time-lapse only moves when you play or scrub
+        </p>
+        <p className={styles.hintTouch}>
+          1 finger: orbit · 2 fingers: pan &amp; zoom · tap an object for info · double-tap to focus · buttons work without gestures
         </p>
       </footer>
     </div>
