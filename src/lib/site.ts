@@ -3,7 +3,7 @@
    Next.js basePath), so public asset links never need a second hard-coded
    /Website literal. In `next dev` the app is served at the root, matching the
    NODE_ENV switch on basePath in next.config.ts. */
-export const SITE_BASE = "https://ephem0ra.github.io/Website/";
+export const SITE_BASE = "https://ephem0ra.github.io/";
 
 /** Absolute URL against SITE_BASE; "" yields the canonical home URL. */
 export function siteUrl(path = ""): string {

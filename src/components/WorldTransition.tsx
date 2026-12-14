@@ -207,7 +207,7 @@ export function resolvePopLanding(
   const hit = (p: string | undefined) => p === clean;
   if (hit(navTrail[navTrailIdx])) return null;
   if (!hit(navTrail[navTrailIdx - 1]) && !hit(navTrail[navTrailIdx + 1])) {
-    /* Prod-Pfade tragen den basePath ("/Website"); die Spur führt App-Pfade. */
+    /* Prod-Pfade tragen den basePath (SITE_BASE-Pfadname); die Spur führt App-Pfade. */
     const stripped = tidyNavPath(clean.replace(/^\/[^/]+/, ""));
     if (hit(navTrail[navTrailIdx - 1]) || hit(navTrail[navTrailIdx + 1])) clean = stripped;
   }

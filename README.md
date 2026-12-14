@@ -23,8 +23,9 @@ Open [http://localhost:3000](http://localhost:3000). The playground runs at
 
 ## Production
 
-`npm run build` performs a fully static export into `out/` (served under the
-`/Website` base path). Deployment to GitHub Pages happens automatically via
+`npm run build` performs a fully static export into `out/`, built for the
+canonical base URL in `src/lib/site.ts` (the GitHub Pages domain root).
+Deployment to GitHub Pages happens automatically via
 the included GitHub Actions workflow on every push to `main`.
 
 ## Structure
