@@ -1,0 +1,899 @@
+.page {
+  --accent: #c43c2d;
+  --accent-soft: rgb(196 60 45 / .1);
+  --accent-ink: #76251e;
+  --paper: #e9e7e2;
+  --paper-raised: #f3f1ec;
+  --carbon: #0a0c0f;
+  --ink: #252a2d;
+  --muted: #596164;
+  --rule: rgb(10 12 15 / .2);
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--carbon);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.skyline { --accent: #315f7b; --accent-soft: rgb(49 95 123 / .11); --accent-ink: #20475f; }
+.cell { --accent: #c43c2d; --accent-soft: rgb(196 60 45 / .09); --accent-ink: #76251e; }
+.quburn { --accent: #52714c; --accent-soft: rgb(82 113 76 / .12); --accent-ink: #354d31; }
+.enterprise { --accent: #315f7b; --accent-soft: rgb(49 95 123 / .1); --accent-ink: #20475f; }
+.compute { --accent: #9a6617; --accent-soft: rgb(217 168 46 / .17); --accent-ink: #62420d; }
+
+.skipLink {
+  position: fixed;
+  z-index: 20;
+  inset: 12px auto auto 12px;
+  transform: translateY(-160%);
+  padding: 12px 16px;
+  background: var(--carbon);
+  color: var(--paper);
+}
+
+.skipLink:focus { transform: translateY(0); }
+
+.header,
+.footer {
+  width: min(100% - 48px, 1360px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header {
+  min-height: 82px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wordmark {
+  color: var(--carbon);
+  font-family: var(--font-display), sans-serif;
+  font-size: 19px;
+  font-weight: 720;
+  letter-spacing: -.08em;
+  text-decoration: none;
+}
+
+.wordmark span { color: var(--accent); }
+
+.navigation,
+.footer nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 42px);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.navigation a,
+.footer nav a { color: inherit; text-decoration: none; }
+.navigation a:hover,
+.footer nav a:hover { color: var(--accent-ink); }
+
+/* Rück-Portal: volles Label am Desktop, kompaktes „← Map" erst mobil. */
+.navBackFull { display: inline; }
+.navBackShort { display: none; }
+
+.navCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--rule);
+  color: var(--carbon) !important;
+}
+
+.hero,
+.showcaseSection,
+.overview,
+.statusSection,
+.buildSection {
+  width: min(100% - 48px, 1360px);
+  margin-inline: auto;
+}
+
+.hero { padding: clamp(34px, 5vw, 64px) 0 42px; }
+
+.heroMeta,
+.showcaseTopline,
+.showcaseFigure figcaption,
+.sectionIndex,
+.statusCardCopy > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.heroMeta { padding-bottom: 14px; border-bottom: 1px solid var(--rule); color: var(--muted); }
+.heroMeta span:first-child { color: var(--accent-ink); }
+
+.heroGrid {
+  display: block;
+  max-width: 1030px;
+  margin-inline: auto;
+  padding: clamp(50px, 9vw, 120px) clamp(0px, 4vw, 56px) clamp(44px, 7vw, 90px);
+}
+
+.heroCopy { max-width: 880px; }
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  margin: 0 0 24px;
+  padding: 8px 11px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.status i {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.hero h1 {
+  max-width: 12ch;
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(3.35rem, 7.5vw, 7.1rem);
+  font-weight: 560;
+  line-height: .96;
+  letter-spacing: -.075em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 55ch;
+  margin: 24px 0 0;
+  color: #3c4447;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(1.35rem, 2.25vw, 1.85rem);
+  line-height: 1.36;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+
+.heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 30px; }
+
+.primaryButton,
+.secondaryButton {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 13px 17px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 620;
+}
+
+.primaryButton { background: var(--carbon); color: var(--paper-raised); }
+.primaryButton span { color: #f08b78; font-size: 17px; }
+.primaryButton:hover { background: var(--accent-ink); }
+.secondaryButton { border: 1px solid var(--rule); color: var(--carbon); }
+.secondaryButton:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+.scrollCue {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent-ink);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: .05em;
+  text-decoration: none;
+}
+
+.scrollCue::after { content: "↓"; font-size: 15px; transition: translate .18s ease; }
+.scrollCue:hover::after { translate: 0 3px; }
+
+.showcaseSection,
+.overview { padding: clamp(64px, 10vw, 126px) 0; border-top: 1px solid var(--rule); }
+.sectionIntro { max-width: 760px; margin-bottom: 34px; }
+.sectionIndex { justify-content: flex-start; margin: 0 0 16px; color: var(--accent-ink); font-size: 10px; }
+.sectionIntro h2,
+.statusLabel h2,
+.buildIntro h2 { margin: 0; font-family: var(--font-display), sans-serif; font-size: clamp(2.4rem, 5vw, 5rem); font-weight: 540; line-height: .98; letter-spacing: -.07em; text-wrap: balance; }
+.sectionIntro > p:last-child,
+.statusLabel > p:last-child,
+.buildIntro > p:last-child { max-width: 54ch; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+.skylineShowcase { padding: clamp(15px, 3vw, 28px); border: 1px solid var(--rule); background: var(--paper-raised); box-shadow: 10px 10px 0 var(--accent-soft); }
+.showcaseTopline { padding-bottom: 13px; border-bottom: 1px solid var(--rule); color: var(--muted); }
+.showcaseTopline p { margin: 0; color: var(--accent-ink); }
+.showcaseTabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.showcaseTab { min-height: 44px; display: flex; align-items: center; gap: 9px; padding: 9px 13px; border: 1px solid var(--rule); background: transparent; color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; }
+.showcaseTab[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.showcaseTab span { font-size: 9px; color: var(--accent); }
+.showcaseFigure { margin: 0; border: 1px solid var(--rule); background: #d7ddda; }
+.showcaseFigure img { width: 100%; height: auto; display: block; }
+.showcaseFigure figcaption { gap: 10px; padding: 10px 13px; background: var(--paper-raised); color: var(--muted); font-size: 9px; }
+.showcaseFigure figcaption span:first-child { color: var(--carbon); }
+.textLink { display: inline-flex; gap: 12px; min-height: 44px; align-items: center; margin-top: 16px; color: var(--accent-ink); font-size: 12px; font-weight: 630; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+.benefitGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.benefit { min-height: 228px; padding: 23px clamp(17px, 3vw, 34px) 25px 0; }
+.benefit + .benefit { padding-left: clamp(17px, 3vw, 34px); border-left: 1px solid var(--rule); }
+.benefit > span { color: var(--accent); font-family: var(--font-mono), monospace; font-size: 10px; }
+.benefit h3 { margin: 28px 0 10px; font-family: var(--font-display), sans-serif; font-size: clamp(20px, 2vw, 28px); font-weight: 570; letter-spacing: -.045em; }
+.benefit p { max-width: 36ch; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+.statusSection { display: grid; grid-template-columns: minmax(0, .9fr) minmax(360px, 1.1fr); gap: clamp(35px, 8vw, 110px); align-items: center; padding: clamp(58px, 8vw, 104px) 0; border-top: 1px solid var(--rule); }
+.statusLabel h2 { max-width: 12ch; font-size: clamp(2.5rem, 4.5vw, 4.35rem); }
+.statusLabel > p:last-child { margin-top: 16px; }
+.statusCard { display: grid; grid-template-columns: minmax(130px, .72fr) 1fr; align-items: stretch; min-height: 180px; border: 1px solid var(--rule); background: var(--paper-raised); }
+.statusCard > img { width: 100%; height: 100%; min-height: 180px; object-fit: cover; }
+.statusCardCopy { align-self: center; padding: 20px; }
+/* (font-size-8px-Regel entfernt: die 12px-Regel weiter unten im File schlägt
+   sie kaskadenmäßig immer — sie war tot; color/justify kommen ebenfalls
+   aus den späteren Regeln.) */
+.statusCardCopy strong { display: block; margin-top: 13px; font-family: var(--font-display), sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -.05em; }
+.statusCardCopy p { margin: 6px 0 0; color: var(--muted); font-family: var(--font-newsreader), Georgia, serif; font-size: 17px; line-height: 1.35; }
+
+.buildSection { width: 100%; padding: clamp(58px, 8vw, 100px) max(24px, calc((100% - 1360px) / 2)); background: var(--carbon); color: var(--paper-raised); }
+.buildIntro { max-width: 760px; margin: 0 0 34px; }
+.buildIntro .sectionIndex { color: #f08b78; }
+.buildIntro h2 { font-size: clamp(2.8rem, 5.6vw, 5.4rem); }
+.buildIntro > p:last-child { color: #c1c5c6; }
+
+.footer { min-height: 88px; gap: 24px; color: var(--muted); font-size: 10px; }
+.footer nav { gap: 18px; font-size: 10px; }
+
+@media (max-width: 900px) {
+  .heroGrid { padding-inline: 0; }
+  .statusSection { grid-template-columns: 1fr; gap: 28px; }
+  .statusCard { width: min(100%, 760px); }
+}
+
+@media (max-width: 640px) {
+  .header,
+  .footer,
+  .hero,
+  .showcaseSection,
+  .overview,
+  .statusSection { width: min(100% - 32px, 1360px); }
+  .header { min-height: 67px; }
+  /* Kompakter Mobil-Header: Wortmarke schmaler, CTA einzeilig, Rück-Portal
+     bleibt erreichbar („← Map") — ohne Überlappung bei 390 px.
+     (`.header .wordmark` schlägt die `font:`-Kurzform der Basisregel.) */
+  .header .wordmark { font-size: 26px; }
+  .navigation { gap: 11px; font-size: 10px; }
+  /* Rück-Portal bleibt auch mobil erreichbar — kompaktes Label „← Map". */
+  .navigation > a:not(.navCta):not(.navBack) { display: none; }
+  .navBack { padding: 4px 6px; white-space: nowrap; }
+  .navBackFull { display: none; }
+  .navBackShort { display: inline; }
+  .navCta { gap: 5px; padding: 9px 8px; white-space: nowrap; font-size: 10px; }
+  /* Hero-Rhythmus mobil: der Streifen über dem Hero frisst schon ~230 px —
+     die primäre Aktion muss trotzdem in die erste Sekunde kommen (Vorbild
+     Startseite: CTA im ersten Viewport). */
+  .hero { padding-top: 16px; }
+  .heroGrid { padding: 34px 0 26px; }
+  .status { margin-bottom: 12px; }
+  .hero h1 { font-size: clamp(3rem, 15vw, 5.2rem); }
+  .lead { margin-top: 12px; font-size: 1.33rem; }
+  .heroActions { margin-top: 16px; }
+  .primaryButton,
+  .secondaryButton { min-height: 46px; padding: 12px 13px; font-size: 11px; }
+  .showcaseSection,
+  .overview { padding: 60px 0; }
+  .sectionIntro h2,
+  .buildIntro h2 { font-size: clamp(2.4rem, 11vw, 3.8rem); }
+  .benefitGrid { grid-template-columns: 1fr; }
+  .benefit { min-height: auto; padding: 18px 0 22px; }
+  .benefit + .benefit { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .benefit h3 { margin-top: 17px; }
+  .statusSection { padding: 54px 0; }
+  .statusLabel h2 { font-size: clamp(2.45rem, 10.5vw, 3.6rem); }
+  .statusCard { grid-template-columns: 105px 1fr; min-height: 155px; }
+  .statusCard > img { min-height: 155px; }
+  .statusCardCopy { padding: 13px; }
+  /* (7px-Regel entfernt: die 12px-Regel außerhalb des Media-Blocks steht
+     später im File und schlägt sie — sie war tot.) */
+  .statusCardCopy strong { margin-top: 10px; font-size: 21px; }
+  .statusCardCopy p { font-size: 15px; }
+  .buildSection { padding: 54px 16px; }
+  .footer { min-height: 76px; flex-wrap: wrap; justify-content: flex-start; padding: 18px 0; }
+  .footer > span { width: calc(100% - 85px); text-align: right; }
+  .footer nav { width: 100%; justify-content: space-between; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollCue::after { transition: none; }
+}
+
+/* Product pages share the homepage's graphite-on-paper visual language while
+   keeping their own diagrams, order, and product accent. */
+.page {
+  --paper: #f1ead8;
+  --paper-raised: #f1ead8;
+  --carbon: #25211a;
+  --ink: #25211a;
+  --muted: #5a5245;
+  --rule: #cdc2a6;
+  --paper-alpha: #f1ead8e6;
+  --page-contact: #e6dece;
+  --page-pen: #4a453b;
+  /* Rote Mark-Tinte: #c33b36 erreichte auf dem Welt-Papier nur 4,38:1 —
+     unter AA (4,5) für den 17-px-Pfeil im Hero-Button. Ein Hauch tiefer
+     ins Zinnober trägt die Marke und trägt überall auf Papier. */
+  --page-mark: #b93a31;
+  min-height: 100vh;
+  color: var(--carbon);
+  font: 400 19px/1.55 var(--font-newsreader), Georgia, serif;
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.skyline { --accent: #60797b; --accent-soft: rgb(96 121 123 / .12); --accent-ink: #3c595b; }
+.cell { --accent: #a03426; --accent-soft: rgb(160 52 38 / .1); --accent-ink: #76251e; }
+.quburn { --accent: #65704f; --accent-soft: rgb(101 112 79 / .12); --accent-ink: #46513a; }
+.enterprise { --accent: #776e5d; --accent-soft: rgb(119 110 93 / .12); --accent-ink: #574e40; }
+.compute { --accent: #a16a31; --accent-soft: rgb(161 106 49 / .13); --accent-ink: #714820; }
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    --paper: #1a1915;
+    --paper-raised: #201e19;
+    --carbon: #ede5d2;
+    --ink: #ede5d2;
+    --muted: #b5ab92;
+    --rule: #3e392e;
+    --paper-alpha: #1a1915e6;
+    --page-contact: #24221d;
+    --page-pen: #cfc6ae;
+    --page-mark: #ff796f;
+  }
+  .skyline { --accent: #9ab5b4; --accent-soft: rgb(154 181 180 / .15); --accent-ink: #c1d3d0; }
+  .cell { --accent: #ff796f; --accent-soft: rgb(255 121 111 / .12); --accent-ink: #ffaaa1; }
+  .quburn { --accent: #bdc69b; --accent-soft: rgb(189 198 155 / .13); --accent-ink: #d3dbb7; }
+  .enterprise { --accent: #c8bda7; --accent-soft: rgb(200 189 167 / .12); --accent-ink: #ddd2bc; }
+  .compute { --accent: #d39a67; --accent-soft: rgb(211 154 103 / .14); --accent-ink: #e4b98f; }
+}
+
+/* Three roles, one job each: Caveat is the hand that drew the page, Newsreader
+   is what it says, Plex Mono is what it measured. */
+.page a { color: inherit; }
+.page a:hover { color: var(--accent-ink); }
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper-alpha);
+  backdrop-filter: blur(6px);
+  border-color: var(--rule);
+}
+.wordmark,
+.footer .wordmark {
+  color: var(--carbon);
+  font: 600 38px/1 var(--font-caveat), cursive;
+  letter-spacing: .025em;
+}
+.wordmark span { color: var(--page-mark); }
+.navigation,
+.footer nav { font: 500 13px/1.2 var(--font-mono), monospace; letter-spacing: .04em; color: var(--muted); }
+.navCta {
+  padding: 9px 14px;
+  border-color: var(--page-pen);
+  box-shadow: var(--hp-shadow-btn);
+  color: var(--carbon) !important;
+  font: 600 12px/1.2 var(--font-mono), monospace;
+  letter-spacing: .05em;
+}
+.navCta:hover { background: rgb(74 69 59 / .08); }
+
+.heroMeta,
+.showcaseTopline,
+.showcaseFigure figcaption,
+.sectionIndex,
+.statusCardCopy > span {
+  justify-content: flex-start;
+  gap: 12px;
+  color: var(--muted);
+  font: 500 12px/1.35 var(--font-mono), monospace;
+  letter-spacing: .07em;
+  text-transform: none;
+}
+
+/* Der Zähler bleibt einspaltig („05 / 05“): auf schmalen Viewports brach die
+   Flex-Zeile ihn vorher auseinander („05 /“ / „05“), während die Eyebrow sich
+   daneben quetschte. Jetzt darf nur die Eyebrow umbrechen — unter dem Zähler. */
+.heroMeta { flex-wrap: wrap; row-gap: 3px; }
+.heroMeta span:first-child { white-space: nowrap; }
+.showcaseTab,
+.textLink,
+.plateCaption,
+.recordField dt {
+  font-family: var(--font-mono), monospace;
+  letter-spacing: .06em;
+}
+.showcaseTab { font-size: 12px; font-weight: 500; }
+.textLink { font-size: 12px; font-weight: 500; letter-spacing: .04em; }
+.plateCaption { font-size: 11px; font-weight: 400; letter-spacing: .05em; }
+.recordField dt { font-size: 11px; font-weight: 500; color: var(--accent-ink); }
+.heroMeta { border-color: var(--rule); }
+.heroMeta span:first-child,
+.sectionIndex { color: var(--accent-ink); }
+.status {
+  margin-bottom: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-ink);
+  font: 500 12px/1.4 var(--font-mono), monospace;
+  letter-spacing: .06em;
+}
+.status i { width: 8px; height: 8px; }
+/* The product name is a technical label, not display type: Plex Mono, the
+   same measuring hand as the section indexes and card numbers. */
+.productName {
+  margin: 0 0 10px;
+  color: var(--accent-ink);
+  font: 500 15px/1.3 var(--font-mono), monospace;
+  letter-spacing: .12em;
+}
+.hero h1 {
+  max-width: 13ch;
+  color: var(--carbon);
+  font: 600 clamp(56px, 7.5vw, 104px)/.93 var(--font-caveat), cursive;
+  letter-spacing: -.015em;
+  text-shadow: .35px .45px rgb(74 69 59 / .22), -.25px -.2px rgb(74 69 59 / .1);
+}
+.lead {
+  color: var(--muted);
+  font: 400 clamp(19px, 1.45vw, 22px)/1.62 var(--font-newsreader), Georgia, serif;
+}
+.primaryButton,
+.secondaryButton {
+  min-height: 46px;
+  padding: 11px 18px;
+  border: 1px solid var(--page-pen);
+  box-shadow: 1px 1px 0 rgb(74 69 59 / .22), -.5px -.4px 0 rgb(74 69 59 / .12);
+  color: var(--carbon);
+  font: 500 13px/1.2 var(--font-mono), monospace;
+  letter-spacing: .05em;
+}
+.primaryButton { background: transparent; }
+.primaryButton span { color: var(--page-mark); }
+.primaryButton:hover,
+.secondaryButton:hover { border-color: var(--accent-ink); background: var(--accent-soft); color: var(--carbon); }
+/* Pfeil im Kontakt-Band: die rote Mark-Tinte erreicht auf dem dunkleren
+   Kontakt-Papier nur 3,9:1 (AA braucht 4,5 bei 17 px) — die dunkle Akzent-
+   Tinte der jeweiligen Region trägt dort die Kontrast-Untergrenze. */
+.buildSection .primaryButton span { color: var(--accent-ink); }
+.skylineShowcase,
+.statusCard {
+  border-color: var(--page-pen);
+  background-color: var(--paper-alpha);
+  box-shadow: 1.5px 1px 0 rgb(74 69 59 / .2), -.6px -.4px 0 rgb(74 69 59 / .11);
+}
+.showcaseFigure figcaption { color: var(--muted); }
+
+/* The screenshot plate gets the same etching double frame as the hero plate:
+   a hairline inset from the figure's own border. */
+.showcaseFigure { position: relative; }
+.showcaseFigure::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--rule);
+  pointer-events: none;
+}
+.sectionIntro h2,
+.statusLabel h2,
+.buildIntro h2 {
+  color: var(--carbon);
+  font: 600 clamp(42px, 5.2vw, 68px)/.96 var(--font-caveat), cursive;
+  letter-spacing: -.01em;
+  text-shadow: .3px .35px rgb(74 69 59 / .2), -.2px -.2px rgb(74 69 59 / .1);
+}
+.sectionIntro > p:last-child,
+.statusLabel > p:last-child,
+.buildIntro > p:last-child,
+.benefit p,
+.statusCardCopy p { color: var(--muted); font: 400 18px/1.62 var(--font-newsreader), Georgia, serif; }
+.benefit { border-color: var(--rule); }
+.benefit + .benefit { border-left-color: var(--rule); }
+.benefit > span { color: var(--accent-ink); font: 500 12px/1 var(--font-mono), monospace; letter-spacing: .07em; }
+.benefit h3 { color: var(--carbon); font: 600 32px/1.05 var(--font-caveat), cursive; letter-spacing: 0; }
+.statusSection,
+.showcaseSection,
+.overview { border-color: var(--rule); }
+.statusRecord {
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid var(--page-pen);
+  background-color: var(--paper-alpha);
+  box-shadow: 1.5px 1px 0 rgb(74 69 59 / .2), -.6px -.4px 0 rgb(74 69 59 / .11);
+}
+.statusRecord > strong { display: block; color: var(--carbon); font: 600 30px/1.1 var(--font-caveat), cursive; letter-spacing: 0; }
+.statusRecord > p { margin: 6px 0 0; color: var(--muted); font: 400 18px/1.6 var(--font-newsreader), Georgia, serif; }
+.recordField {
+  display: grid;
+  grid-template-columns: minmax(70px, auto) minmax(0, 1fr);
+  gap: 7px 18px;
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+/* The record card: keys and values both measured in Plex Mono — the values
+   are data, set 12–13px like the technical labels elsewhere on the page. */
+.recordField dd {
+  margin: 0;
+  color: var(--muted);
+  font: 400 12.5px/1.55 var(--font-mono), monospace;
+  letter-spacing: .04em;
+}
+.statusCardCopy strong { color: var(--carbon); font: 600 30px/1.1 var(--font-caveat), cursive; letter-spacing: 0; }
+.statusCardCopy > span { color: var(--accent-ink); }
+.evidenceNote {
+  margin: 14px 0 0;
+  padding-left: 13px;
+  border-left: 1px solid var(--accent);
+  color: var(--muted);
+  font: 400 italic 17px/1.55 var(--font-newsreader), Georgia, serif;
+}
+.buildSection {
+  background: var(--page-contact);
+  color: var(--carbon);
+  border-block: 1px solid var(--rule);
+}
+.buildIntro .sectionIndex { color: var(--accent-ink); }
+.buildIntro > p:last-child { color: var(--muted); }
+.closingRow {
+  max-width: 1360px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 26px;
+}
+.closingRow .primaryButton { align-self: flex-start; }
+
+/* The onward path: the next product as a quiet ruled card, in the same voice
+   the old option cards had (mono kicker, Caveat name, Newsreader line). */
+.nextProduct {
+  position: relative;
+  min-width: min(320px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 22px 20px;
+  border: 1px solid var(--rule);
+  color: var(--carbon);
+  text-decoration: none;
+  transition: background-color .18s ease;
+}
+.nextProduct:hover { background: var(--accent-soft); }
+.nextProduct > span { color: var(--accent-ink); font: 500 12px/1 var(--font-mono), monospace; letter-spacing: .07em; }
+.nextProduct strong { margin-top: 10px; font: 600 25px/1.12 var(--font-caveat), cursive; }
+.nextProduct p { max-width: 38ch; margin: 6px 26px 0 0; color: var(--muted); font: 400 16px/1.55 var(--font-newsreader), Georgia, serif; }
+.nextProduct i { position: absolute; right: 18px; bottom: 18px; color: var(--accent-ink); font-style: normal; }
+@media (max-width: 640px) {
+  .closingRow { flex-direction: column; }
+  .closingRow .primaryButton { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nextProduct { transition: none; }
+}
+
+/* Why-now note: the page's own hand, not a citation card. Caveat carries the
+   handwritten voice used for figure labels; the left rule borrows the margin
+   annotation language so the paragraph reads as written onto the page. */
+.whyNow {
+  margin: 20px 0 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--page-pen);
+  color: var(--carbon);
+  font: 500 23px/1.32 var(--font-caveat), cursive;
+}
+/* Links sitzen im Wort (Quelle am benannten Namen) und passen sich der Hand
+   an: akzentuierte Tinte, gestrichelte Unterstreichung wie eine Bleistift-
+   Notiz, kein Karten-Look. */
+.whyNow a {
+  color: var(--accent-ink);
+  text-decoration: underline dashed;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--accent-ink) 55%, transparent);
+}
+.whyNow a:hover,
+.whyNow a:focus-visible {
+  text-decoration-style: solid;
+  text-decoration-color: var(--accent-ink);
+}
+.footer { color: var(--muted); font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: .04em; }
+.footer nav { color: var(--muted); }
+
+/* Each section closes on a drafting-margin mark: a short hairline with a
+   registration tick at its left end — the same margin language as the
+   homepage's plate labels (.phaseNote::before/::after). Pure punctuation,
+   no text. The tick is accent ink, the rule the shared paper rule colour. */
+.storySection::after,
+.showcaseSection::after,
+.statusSection::after,
+.buildSection::after {
+  content: "";
+  grid-column: 1 / -1; /* honoured in the statusSection grid, ignored elsewhere */
+  display: block;
+  width: 76px;
+  height: 9px;
+  margin-top: clamp(28px, 4vw, 46px);
+  background:
+    linear-gradient(var(--accent-ink), var(--accent-ink)) left center / 1px 9px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) left center / 100% 1px no-repeat;
+}
+
+/* Hero, current stage and the build invitation share one twelve-column plate.
+   The finished drawing is the plate the page is named after. */
+.heroPlate { margin: 0; min-width: 0; }
+.plateFrame {
+  position: relative;
+  padding: clamp(11px, 1.5vw, 19px);
+  border: 1px solid var(--page-pen);
+  background: var(--paper-raised);
+  box-shadow: 1.5px 1px 0 rgb(74 69 59 / .2), -.6px -.4px 0 rgb(74 69 59 / .11);
+}
+
+/* Passepartout: a thin inner paper line inset from the frame edge — the
+   double-line frame of an etching plate, in the existing rule colour. */
+.plateFrame::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--rule);
+  pointer-events: none;
+}
+.plateSketch { display: block; width: 100%; height: auto; overflow: visible; }
+.plateStroke {
+  fill: none;
+  stroke: var(--page-pen);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+[data-kind="correction"] .plateStroke { stroke: color-mix(in srgb, var(--page-pen) 68%, var(--accent-ink)); }
+.plateCaption { margin: 9px 0 0; text-align: center; color: var(--muted); }
+
+@media (min-width: 901px) {
+  .heroGrid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(26px, 3.2vw, 50px);
+    align-items: center;
+    max-width: none;
+    padding: clamp(42px, 6vw, 82px) 0 clamp(38px, 5vw, 68px);
+  }
+  .heroCopy { grid-column: 1 / span 6; max-width: none; }
+  .heroPlate { grid-column: 7 / span 6; }
+  .statusSection {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(30px, 4vw, 62px);
+  }
+  .statusLabel { grid-column: 1 / span 5; }
+  .statusCard,
+  .statusRecord { grid-column: 6 / span 7; }
+}
+
+@media (max-width: 900px) {
+  .heroPlate { margin-top: clamp(30px, 6vw, 46px); }
+}
+
+@media (prefers-color-scheme: dark) {
+  .showcaseFigure { background: #d7ddda; }
+  .showcaseFigure img { display: block; }
+  .showcaseFigure figcaption { background: var(--paper-raised); }
+}
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: clamp(48px, 13vw, 72px); }
+  .productName { font-size: 14px; }
+  .lead,
+  .sectionIntro > p:last-child,
+  .statusLabel > p:last-child,
+  .buildIntro > p:last-child,
+  .benefit p,
+  .statusCardCopy p { font-size: 19px; }
+  .sectionIntro h2,
+  .statusLabel h2,
+  .buildIntro h2 { font-size: clamp(40px, 10.5vw, 58px); }
+  .benefit h3 { font-size: 29px; }
+}
+
+/* Product explanations use the same open graphite language as the homepage. */
+.storySection {
+  width: min(100% - 48px, 1360px);
+  margin-inline: auto;
+  padding: clamp(66px, 9vw, 118px) 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.storyIntro {
+  max-width: 760px;
+  margin-bottom: clamp(30px, 5vw, 58px);
+}
+
+.storyIndex {
+  margin: 0 0 11px;
+  color: var(--accent-ink);
+  font: 500 12px/1.35 var(--font-mono), monospace;
+  letter-spacing: .07em;
+}
+
+.storyIntro h2 {
+  max-width: 17ch;
+  margin: 0;
+  color: var(--carbon);
+  font: 600 clamp(42px, 5.2vw, 68px)/.96 var(--font-caveat), cursive;
+  letter-spacing: -.01em;
+  text-shadow: .3px .35px rgb(74 69 59 / .2), -.2px -.2px rgb(74 69 59 / .1);
+}
+
+.storyIntro > p:last-child {
+  max-width: 62ch;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font: 400 clamp(18px, 1.4vw, 21px)/1.62 var(--font-newsreader), Georgia, serif;
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr);
+  align-items: start;
+  gap: clamp(34px, 6vw, 80px);
+}
+
+.storyBeats {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.storyBeat {
+  min-height: clamp(285px, 40vh, 390px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 42px 12px 48px 18px;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 100px;
+}
+
+.storyBeat:last-child { border-bottom: 1px solid var(--rule); }
+.storyBeat > span {
+  color: var(--accent-ink);
+  font: 500 13px/1 var(--font-mono), monospace;
+  letter-spacing: .06em;
+}
+
+.storyBeat h3 {
+  max-width: 18ch;
+  margin: 17px 0 10px;
+  color: var(--carbon);
+  font: 600 clamp(29px, 3vw, 40px)/1.02 var(--font-caveat), cursive;
+  letter-spacing: 0;
+  transition: color .22s ease;
+}
+
+.storyBeat[data-active="true"] h3 { color: var(--accent-ink); }
+
+.storyBeat p {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--muted);
+  font: 400 clamp(18px, 1.5vw, 20px)/1.58 var(--font-newsreader), Georgia, serif;
+}
+
+.storyFigure {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 98px;
+  z-index: 2;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  aspect-ratio: 900 / 620;
+  pointer-events: none;
+}
+
+.storySketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.storyStroke {
+  fill: none;
+  stroke: var(--page-pen);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(.18px .18px rgb(74 69 59 / .16));
+}
+
+[data-kind="correction"] .storyStroke { stroke: color-mix(in srgb, var(--page-pen) 68%, var(--accent-ink)); }
+
+.storyPen {
+  opacity: 0;
+  filter: drop-shadow(.6px 1px 1px rgb(37 33 26 / .25));
+}
+
+.storyPen path {
+  fill: #c99a63;
+  stroke: var(--carbon);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+.storyPen path:nth-child(2) { fill: none; stroke-width: .8; }
+.storyPen path:last-child { fill: var(--carbon); stroke: var(--carbon); }
+
+.storyCaption {
+  margin: 0;
+  padding-top: 5px;
+  color: var(--muted);
+  font: 400 11px/1.3 var(--font-mono), monospace;
+  letter-spacing: .05em;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .storySection { width: min(100% - 32px, 1360px); }
+  .storyGrid { display: flex; flex-direction: column; gap: 0; }
+  .storyFigure {
+    order: -1;
+    /* Pinned below the sticky header (82px up to 640px, 67px below): the
+       measured header heights plus a small paper gap, so the plate never
+       slides underneath the bar at any scroll position. */
+    top: 92px;
+    align-self: stretch;
+    aspect-ratio: 900 / 620;
+    margin-bottom: 18px;
+    padding: 8px 0 4px;
+    background: var(--paper);
+  }
+  .storyBeat {
+    min-height: 48svh;
+    justify-content: flex-start;
+    padding: 28px 4px 34px 14px;
+    scroll-margin-top: 96px;
+  }
+  .storyBeat h3 { font-size: clamp(29px, 8vw, 37px); }
+  .storyBeat p { max-width: 44ch; font-size: 19px; }
+  .storyCaption { font-size: 11px; }
+}
+
+@media (max-width: 640px) {
+  .storyFigure { top: 78px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storyBeat h3 { transition: none; }
+}
+
+/* Unter 360 px trägt die Wortmarke den Rückweg allein (sie verlinkt wie das
+   Rück-Portal auf die Karte) — sonst wird der Header-CTA abgeschnitten
+   (Befund 320 px: Button-Kante lag 46 px über der Viewport-Kante). */
+@media (max-width: 360px) {
+  .navigation { gap: 8px; }
+  .navigation > a:not(.navCta) { display: none; }
+  .header .wordmark { font-size: 22px; }
+  .navCta { padding: 9px 6px; }
+}

@@ -1,0 +1,777 @@
+@import "tailwindcss";
+
+/* EPHEMØRA · The Paper World — subject-derived kraft palette (carried from the
+   Living Paper Atlas tokens). Cool paper field, near-black graphite, one functional red signal.
+   Micro-interaction utilities live at the foot of this file. */
+:root {
+  --c-paper: #E9E7E2;
+  --c-paper-warm: #D9D8D3;
+  --c-paper-shade: #AEB4BB;
+  --c-paper-deep: #7E858D;
+  --c-carbon: #0A0C0F;
+  --c-carbon-raised: #1A1E24;
+  --c-ink-soft: #2A2E33;
+  --c-ash: #9AA0A6;
+  --c-rule: #5A6068;
+  --c-red-ink: #B32F22;   /* the thread · sealing wax — AA on cool paper (5.08:1) */
+  --c-ember: #e8543f;     /* the Ø · pull highlight */
+  --c-cobalt: #2f6fed;    /* electric cobalt · the technical accent */
+  --c-amber: #f0b45e;     /* light at a folded edge */
+  --c-sage: #5c7a52;
+  --c-slate: #4a6d8c;
+  --c-clay: #b5651d;
+  --background: var(--c-paper-warm);
+  --foreground: var(--c-carbon);
+  /* Pencil offset shadows — the shared plate vocabulary for every page
+     (homepage .site tokens alias these; product/record sheets use them directly).
+     Buttons press hardest, sheets/cards carry the plate shadow, small panels stay quiet. */
+  /* Lichtregie: Quelle links oben — dunkle Kante unten rechts, Lichtkante
+     (Papier wirft eine helle Böschungskante zurück) oben links. */
+  --hp-shadow-btn: 1.2px 1.1px 0 -0.35px rgb(74 69 59 / 0.36), -0.6px -0.35px 0 -0.2px rgb(255 253 246 / 0.5);
+  --hp-shadow-plate: 1.1px 1px 0 -0.4px rgb(74 69 59 / 0.24), -0.55px -0.4px 0 -0.2px rgb(255 253 246 / 0.45);
+  --hp-shadow-quiet: 1px 1px 0 -0.35px rgb(74 69 59 / 0.2);
+  /* C3 · Shared paper-grain registry — the one place the site's grain lives.
+     --paper-grain is the CANONICAL sheet texture: src/app/paper-grain.svg, a
+     320×320 stitchTiles fractalNoise tile (cotton tooth + laid grain). It is a
+     small repeating tile, so SVG filters rasterize once per tile and the
+     decoded bitmap is cached — deliberately NOT a full-viewport filter, which
+     would re-rasterize on every repaint. External file over data-URI so every
+     page shares one cached request. Consumers (add yours here):
+       · globals.css [data-route-sheet] — the route transition sheet
+       · record-page.module.css .page — licenses/privacy record sheets
+     The homepage is a documented EXCEPTION: its paper field uses a finer,
+     warmer bespoke 220px tile, and its fixed figure is masked by a bespoke
+     260px alpha grain. Both data-URIs are registered below verbatim and
+     consumed via tokens from home-trust.module.css (C3 PASS block), so the
+     rendered output is byte-for-byte the same as the previous inline rules.
+     product-pages currently keeps its own copy (owned elsewhere); it can
+     adopt --paper-grain whenever it is next touched. */
+  --paper-grain: url("./paper-grain.svg");
+  --grain-home-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-home-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='m' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+}
+
+@theme inline {
+  --color-paper: var(--c-paper);
+  --color-paper-warm: var(--c-paper-warm);
+  --color-paper-shade: var(--c-paper-shade);
+  --color-paper-deep: var(--c-paper-deep);
+  --color-carbon: var(--c-carbon);
+  --color-carbon-raised: var(--c-carbon-raised);
+  --color-ink-soft: var(--c-ink-soft);
+  --color-ash: var(--c-ash);
+  --color-rule: var(--c-rule);
+  --color-red-ink: var(--c-red-ink);
+  --color-ember: var(--c-ember);
+  --color-cobalt: var(--c-cobalt);
+  --color-amber: var(--c-amber);
+  --color-sage: var(--c-sage);
+  --color-slate: var(--c-slate);
+  --color-clay: var(--c-clay);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), sans-serif;
+  --font-serif: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* Font baselines in @layer base (lower priority than next/font's unlayered variable
+   class on <html>): when the hashed class is present it wins; if a Turbopack dev chunk
+   drops it, these still resolve to the real loaded families instead of an empty var. */
+@layer base {
+  :root {
+    --font-inter: "Inter", system-ui, sans-serif;
+    --font-inter-tight: "Inter Tight", "Inter", sans-serif;
+    --font-plex-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --font-fraunces: "Fraunces", "Iowan Old Style", Georgia, serif;
+  }
+}
+
+/* C4 · Native controls follow the paper. "light dark" lets the UA pick the
+   scheme from prefers-color-scheme, so text inputs, selects, textareas,
+   scrollbars and (iOS) native pickers no longer glare white on the dark
+   homepage theme — every page whose paper flips (home, product pages) gets
+   coherent controls automatically. Pages whose palette does NOT flip pin
+   their scheme locally (record-page.module.css .page stays light). */
+html {
+  color-scheme: light dark;
+  /* Quer-Overflow wird an der Wurzel beschnitten, nicht versteckt: hidden
+     lässt den scrollbaren Überlauf weiter in scrollWidth einfließen, und
+     genau der löst auf Handys das shrink-to-fit aus (Seite rendert 0.63×
+     zu klein, innerWidth lügt). clip kappt die Overflow-Fläche selbst —
+     kein Zoom-out, keine Klebe-Effekte auf sticky/fixed. */
+  overflow-x: clip;
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+::selection { background: var(--c-red-ink); color: var(--c-paper); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* custom paper cursor */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+.cursor-ring { transition: border-color 0.25s ease, background-color 0.25s ease; will-change: transform; }
+.cursor-ring.cursor-active { border-color: rgba(139, 30, 20, 0.85); background: rgba(139, 30, 20, 0.07); }
+/* nav underline draws in like a thread */
+/* task-17 G2 (ux.md): ≥44×44 hit areas for header/contact/footer tap targets.
+   Gated to coarse pointers AND to phone widths (width gate lets emulated-mobile
+   QA measure the same boxes); desktop (fine pointer, ≥768px) stays untouched. */
+@media (pointer: coarse), (max-width: 767px) {
+  .tap-ok { display: inline-flex; align-items: center; min-inline-size: 44px; min-block-size: 44px; }
+  /* task-18: the keyboard-twin button inside zone cards (SheetControl) predates
+     .tap-ok and sits in a file outside this task's write scope — enforce the
+     same 44px floor where it is hosted instead. */
+  [data-kind="card"] button { min-inline-size: 44px; min-block-size: 44px; }
+}
+.nav-link { position: relative; }
+.nav-link::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 100%; background: var(--c-red-ink); transform: scaleX(0); transform-origin: left; transition: transform .34s cubic-bezier(.22,.61,.36,1); }
+@media (hover:hover) and (pointer:fine) { .nav-link:hover::after { transform: scaleX(1); } }
+/* hero words fold up like paper */
+.word-fold { display: inline-block; transform-origin: 50% 100%; will-change: transform; }
+/* branded focus ring — the red thread on kraft, not the UA default blue.
+   Only keyboard-focusable controls (tabindex=0); programmatic focus anchors
+   (tabindex=-1, e.g. the hero h1 focus-move target) must never show a ring. */
+a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
+  outline: 2px solid var(--c-red-ink);
+  outline-offset: 3px;
+}
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
+/* R3F's wrapper clips outside overflow; keep the real canvas ring inside it. */
+canvas[data-canvas-look]:focus-visible { outline-offset: -4px; }
+/* site-micro W2/P1-3: the Home hero copy/CTA boxes are full-width flex boxes
+   whose transparent areas sit over the Cell receipt link and swallow clicks
+   even where no control is painted. Let the boxes pass pointer events through
+   while their actual links/buttons stay clickable. No transform or z-index
+   change: the GSAP choreography on both elements must stay untouched. */
+[class*="heroCopy"], [class*="heroActions"] { pointer-events: none; }
+[class*="heroCopy"] a,
+[class*="heroCopy"] button,
+[class*="heroActions"] a,
+[class*="heroActions"] button { pointer-events: auto; }
+
+.page-cover {
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+.page-cover__ground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 70% at 50% 42%, rgb(28 34 41 / 0.72), transparent 72%),
+    linear-gradient(135deg, #0d1014, #07090c 72%);
+  transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.page-cover__light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 49.92%, rgb(232 84 63 / 0.16) 50%, transparent 50.08%),
+    radial-gradient(42% 34% at 50% 48%, rgb(232 84 63 / 0.08), transparent 74%);
+}
+.page-cover__crease {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgb(233 231 226 / 0.12) 24%, rgb(233 231 226 / 0.12) 76%, transparent);
+  box-shadow: 0 0 24px rgb(232 84 63 / 0.08);
+}
+.page-cover__content {
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+/* ——— paper-tactile micro-interactions ——— */
+/* paper lift — rises off the page, settles back */
+.lift-hover { transition: translate .3s cubic-bezier(.22,.61,.36,1), box-shadow .3s ease; }
+@media (hover:hover) and (pointer:fine) {
+  .lift-hover:hover { translate: 0 -2px; box-shadow: 0 14px 30px -16px rgba(21,18,15,.45); }
+}
+/* lift + press on one control: a single shared settle easing */
+.lift-hover.btn-press { transition: translate .24s cubic-bezier(.22,.61,.36,1), scale .24s cubic-bezier(.22,.61,.36,1), box-shadow .24s ease, background-color .2s ease, color .2s ease; }
+/* pressed paper — a thumbprint dip, declared after .lift-hover so :active wins */
+.btn-press { transition: translate .18s cubic-bezier(.34,1.56,.64,1), scale .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, background-color .2s ease, border-color .2s ease, color .2s ease; }
+.btn-press:active { translate: 0 1px; scale: .985; box-shadow: inset 0 2px 6px rgba(21,18,15,.38); }
+/* ink-bleed link — the red thread seeps in from the left */
+.link-ink { position: relative; transition: color .25s ease; }
+.link-ink::after { content: ""; position: absolute; left: 0; bottom: -3px; height: 1px; width: 100%; background: var(--c-red-ink); transform: scaleX(0); transform-origin: left; transition: transform .32s cubic-bezier(.22,.61,.36,1); }
+@media (hover:hover) and (pointer:fine) {
+  .link-ink:hover { color: var(--c-red-ink); }
+  .link-ink:hover::after { transform: scaleX(1); }
+}
+/* family index — the current page carries a red-ink thread marker */
+.link-index { position: relative; padding-left: 16px; }
+.link-index::before { content: ""; position: absolute; left: 0; top: 50%; width: 10px; height: 2px; margin-top: -1px; background: var(--c-red-ink); opacity: 0; transform: scaleX(0); transform-origin: left; transition: opacity .25s ease, transform .25s cubic-bezier(.22,.61,.36,1); }
+.link-index[aria-current="page"]::before { opacity: 1; transform: scaleX(1); }
+/* paper unfold — a slight fold-back layered on the GSAP translate. Uses the
+   independent `rotate` property so it composes with GSAP's transform instead
+   of fighting it (a competing opacity/transform animation would double-fire). */
+.paper-unfold { transform-origin: 50% 100%; animation: paper-unfold .7s cubic-bezier(.22,.61,.36,1) both; }
+@keyframes paper-unfold { from { rotate: x -10deg; } to { rotate: x 0deg; } }
+
+/* keyboard focus draws the same thread underline as hover (outside the
+   hover-only @media queries, so it applies whenever :focus-visible matches) */
+.nav-link:focus-visible::after, .link-ink:focus-visible::after { transform: scaleX(1); }
+
+/* ——— envelope: pure-CSS origami on the contact cards ——— */
+/* Flaps are triangles clipped to the fold edges; open = rotated back out of
+   sight, closed = flat over the body. Transform/opacity only, so folding never
+   moves layout. `.group` is the contact card, so hover and keyboard focus
+   (focus-within) both drive it. */
+.env { position: relative; width: 100%; max-width: 120px; aspect-ratio: 5 / 4; perspective: 640px; }
+@media (max-width: 639px) { .env { max-width: 92px; } }
+.env__body {
+  position: absolute; inset: 0; border-radius: 3px;
+  border: 1px solid var(--c-rule); background: var(--c-paper-warm);
+  box-shadow: 0 10px 24px -16px rgba(21,18,15,.5);
+}
+.env__flap {
+  position: absolute; background: var(--c-paper);
+  transition: transform .5s cubic-bezier(.22,.61,.36,1);
+  will-change: transform;
+}
+.env__flap--top {
+  inset: 0 0 50% 0; clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0; transform: rotateX(166deg); transition-delay: 0ms;
+}
+.env__flap--right {
+  inset: 0 0 0 50%; clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  transform-origin: 100% 50%; transform: rotateY(-166deg); transition-delay: 90ms;
+}
+.env__flap--left {
+  inset: 0 50% 0 0; clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform-origin: 0 50%; transform: rotateY(166deg); transition-delay: 180ms;
+}
+.env__flap--bottom {
+  inset: 50% 0 0 0; clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 100%; transform: rotateX(-166deg); transition-delay: 270ms;
+  background: var(--c-paper-shade);
+}
+.env__seal {
+  position: absolute; left: 50%; top: 50%; width: 14px; height: 14px;
+  margin: -7px 0 0 -7px; border-radius: 9999px; background: var(--c-red-ink);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.35);
+}
+/* fold in, one flap after another */
+.group:hover .env__flap, .group:focus-within .env__flap { transform: rotateX(0deg) rotateY(0deg); }
+/* reduced motion: already folded, static, no transition — same readable card */
+@media (prefers-reduced-motion: reduce) {
+  .btn-press:active, .lift-hover:hover { transform: none !important; translate: none !important; scale: none !important; }
+  .paper-unfold { animation: none !important; }
+  /* underline still reads as ink, just without the draw */
+  .link-ink:hover::after, .nav-link:hover::after { transform: scaleX(1); }
+  .env__flap { transition: none; transform: rotateX(0deg) rotateY(0deg); }
+}
+/* task-18 rebuild nudge 1795409436 */
+
+/* ── ThreadRail (task-21, motion.md §1) ────────────────────────────────────
+   Unlayered on purpose: these rules must beat Tailwind utilities (house
+   cascade pattern, cf. .tap-ok above). Replaces the old bottom progress bar
+   and zone chip; the rail itself is static CSS — tab/fills are GSAP-driven
+   from page.tsx and respect journey.reduced there. */
+.thread-rail__ground {
+  position: absolute; left: 50%; top: 96px; bottom: 56px; width: 12px;
+  margin-left: -6px; background: rgb(233 231 226 / 0.08);
+}
+.thread-rail__track {
+  position: absolute; left: 50%; top: 96px; bottom: 56px; width: 2px;
+  margin-left: -1px; background: var(--c-red-ink);
+}
+.thread-rail__node {
+  position: absolute; right: 0; width: 44px; height: 44px; /* WCAG 2.5.5 */
+  margin-top: -22px; display: flex; align-items: center; justify-content: center;
+  background: transparent; border: 0; padding: 0; cursor: pointer;
+}
+.thread-rail__dot {
+  position: relative; width: 8px; height: 8px; border-radius: 9999px; /* Ø8 visual */
+  background: var(--c-paper); border: 1px solid rgb(179 47 34 / 0.6);
+  display: block; will-change: transform;
+}
+.thread-rail__fill {
+  position: absolute; inset: 0; border-radius: 9999px; background: var(--c-red-ink);
+  transform: scaleX(0.2); transform-origin: left center; will-change: transform;
+}
+.thread-rail__tab {
+  position: absolute; top: 0; left: 50%; width: 44px; height: 44px; /* WCAG 2.5.5 target */
+  margin-left: -22px; margin-top: -22px; border: 0; padding: 0;
+  background: transparent; cursor: grab; touch-action: none;
+}
+/* The interaction box is 44px, while the painted paper roll stays 12×24. */
+.thread-rail__tab::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 24px;
+  transform: translate(-50%, -50%); border-radius: 2px; background: var(--c-paper);
+  box-shadow: 0 2px 6px rgb(10 12 15 / 0.35);
+}
+.thread-rail__tab:active { cursor: grabbing; }
+.thread-rail__cap {
+  position: absolute; left: 50%; top: calc(50% - 12px); width: 12px; height: 4px;
+  margin-left: -6px; /* drawn top cap on the painted roll */
+  border-top: 1px solid rgb(90 96 104 / 0.55); border-radius: 2px 2px 0 0;
+  background: linear-gradient(to bottom, rgb(90 96 104 / 0.28), rgb(90 96 104 / 0));
+}
+.thread-rail__readout {
+  position: absolute; top: 0; right: 52px; display: flex; flex-direction: column;
+  gap: 2px; width: 220px; max-width: 220px; white-space: normal; padding: 5px 8px;
+  border: 1px solid var(--c-rule); border-radius: 2px; background: rgb(233 231 226 / 0.92);
+  font-family: var(--font-mono), ui-monospace, monospace; text-transform: uppercase;
+  letter-spacing: 0.18em; color: var(--c-ink-soft);
+}
+.thread-rail__name { font-size: 10px; line-height: 1.2; }
+.thread-rail__status { font-size: 9px; line-height: 1.25; color: var(--c-rule); }
+/* coarse pointers / small screens: the 44px targets above are the gate itself,
+   but keep them locked even if a utility shrinks them (cf. .tap-ok) */
+@media (pointer: coarse), (max-width: 767px) {
+  .thread-rail__node { min-width: 44px; min-height: 44px; }
+}
+/* task-21 PL follow-up (<md): the floating readout card would cover body copy
+   beside the fixed rail, and the 44px rail gutter would eat the text column.
+   Readout hides below md (tab keeps aria-valuetext, nodes keep zone names in
+   aria-label). Sections already reserve 24px side padding, so main/footer only
+   add the remaining 20px to keep copy clear of the 44px rail. */
+@media (max-width: 767px) {
+  .thread-rail__readout { display: none; }
+  main#top,
+  footer { padding-right: 20px; }
+}
+
+@media (max-height: 540px) {
+  .thread-rail { width: 44px; overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; padding-block: 12px; }
+  .thread-rail__ground,
+  .thread-rail__track,
+  .thread-rail__tab,
+  .thread-rail__readout { display: none; }
+  .thread-rail__node { position: relative; top: auto !important; inset: auto; margin: 0; }
+}
+
+@media (max-height: 760px) and (min-width: 768px) {
+  .product-hero { min-height: 100svh; align-items: flex-start; padding-top: 6rem; padding-bottom: 3rem; }
+  .product-hero h1 { font-size: clamp(3rem, 7vw, 4.5rem); }
+  .product-hero__answer { font-size: 14px; line-height: 1.55; }
+  .product-hero__fit { margin-top: 1rem; padding-block: .75rem; }
+  .product-hero__actions { margin-top: 1.25rem; }
+  .product-hero p:last-child { margin-bottom: 0; }
+}
+
+.world-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--c-carbon);
+}
+
+.world-transition[data-phase="cover"],
+.world-transition[data-phase="reveal"] {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Arbitrierung: solange die World-Transition-Bühne läuft, bleibt das
+   Route-Sheet abseits (Geschwister-Selektor — das Sheet hängt neben dem
+   data-world-phase-Wrapper, nicht in ihm). */
+[data-world-phase="cover"] ~ [data-route-sheet],
+[data-world-phase="reveal"] ~ [data-route-sheet] {
+  display: none !important;
+}
+
+.world-transition__panel--left {
+  left: -1%;
+  transform: translate3d(-112%, 0, 0) skewX(-7deg);
+  transform-origin: left center;
+  box-shadow: 18px 0 40px rgb(10 12 15 / 0.22);
+}
+
+.world-transition__panel--right {
+  right: -1%;
+  transform: translate3d(112%, 0, 0) skewX(7deg);
+  transform-origin: right center;
+  box-shadow: -18px 0 40px rgb(10 12 15 / 0.22);
+}
+
+.world-transition[data-phase="cover"] .world-transition__panel {
+  transform: translate3d(0, 0, 0) skewX(0deg);
+}
+
+.world-transition[data-phase="reveal"] .world-transition__panel--left {
+  transform: translate3d(-112%, 0, 0) skewX(7deg);
+}
+
+.world-transition[data-phase="reveal"] .world-transition__panel--right {
+  transform: translate3d(112%, 0, 0) skewX(-7deg);
+}
+
+.world-transition__seam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  width: 1px;
+  height: 100%;
+  background: var(--c-red-ink);
+  transform: scaleY(0);
+  transition: transform 320ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.world-transition[data-phase="cover"] .world-transition__seam {
+  transform: scaleY(1);
+  transition-delay: 180ms;
+}
+
+.world-transition__label {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--c-carbon);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.world-transition__label span {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.world-transition__label strong {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.world-transition[data-phase="cover"] .world-transition__label {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 280ms;
+}
+
+.world-transition[data-phase="reveal"] .world-transition__label {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-transition:not([data-portal="on"]) { display: none; }
+}
+
+/* ── Unified EPHEMØRA transition surface (appended overrides) ─────────────
+   Paper folds → ink hairline → destination label → one wax-red Ø stamp.
+   Motion itself is owned by GSAP; CSS only supplies resting states. */
+.world-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--c-carbon);
+}
+.world-transition[data-phase="cover"],
+.world-transition[data-phase="reveal"] {
+  visibility: visible;
+  pointer-events: auto;
+}
+.world-transition__panel {
+  position: absolute;
+  top: -8%;
+  width: 51%;
+  height: 116%;
+  background: var(--c-paper);
+  backface-visibility: hidden;
+}
+.world-transition__panel--left {
+  left: -1%;
+  transform: translate3d(-112%, 0, 0) skewX(-5deg);
+  transform-origin: left center;
+  box-shadow: 18px 0 40px rgb(10 12 15 / 0.22);
+}
+.world-transition__panel--right {
+  right: -1%;
+  transform: translate3d(112%, 0, 0) skewX(5deg);
+  transform-origin: right center;
+  box-shadow: -18px 0 40px rgb(10 12 15 / 0.22);
+}
+.world-transition__fold {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgb(10 12 15 / 0.07);
+}
+.world-transition__panel--left .world-transition__fold { right: 0; }
+.world-transition__panel--right .world-transition__fold { left: 0; }
+.world-transition__seam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  width: 1px;
+  height: 100%;
+  background: var(--c-red-ink);
+  transform: scaleY(0);
+  transform-origin: center center;
+  transition: none;
+}
+.world-transition__label {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--c-carbon);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: none;
+}
+.world-transition__label span {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.world-transition__label strong {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.25rem, 6vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+.world-transition__rule {
+  display: block;
+  width: clamp(72px, 9vw, 128px);
+  height: 1px;
+  background: var(--c-red-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+}
+.world-transition__seal {
+  position: absolute;
+  top: calc(50% + 64px);
+  left: 50%;
+  margin-left: 26px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgb(179 47 34 / 0.45);
+  border-radius: 50%;
+  color: var(--c-red-ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0;
+}
+.world-transition[data-phase="cover"] .world-transition__seam,
+.world-transition[data-phase="reveal"] .world-transition__seam,
+.world-transition[data-phase="cover"] .world-transition__label,
+.world-transition[data-phase="reveal"] .world-transition__label {
+  transition: none;
+}
+
+/* Universal route sheet — home → world / playground → home and back. */
+[data-route-sheet] {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-color: var(--c-paper);
+  background-image: url("./paper-grain.svg");
+  background-repeat: repeat;
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 88% 100%, 72% 95%, 54% 100%, 36% 95%, 18% 100%, 0 96%);
+  transform-origin: top center;
+  backface-visibility: hidden;
+}
+.world-transition__route-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  transform: translate(-50%, -50%);
+  color: var(--c-carbon);
+  white-space: nowrap;
+}
+.world-transition__route-rule {
+  display: block;
+  width: clamp(56px, 7vw, 96px);
+  height: 1px;
+  background: var(--c-red-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.world-transition__route-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Portal-Crossfade bleibt erlaubt (P1: 150 ms, ohne Fold/Ring — keine
+     Bewegung, nur Opazität); alles andere Transition-UI bleibt aus. */
+  .world-transition:not([data-portal="on"]) { display: none !important; }
+  .world-transition *,
+  [data-route-sheet] * { transition: none !important; animation: none !important; }
+}
+
+/* ── Portal-Übergang „Durch die Faltung" (Teil II, P1/P3-12) ───────────────
+   Kupfer-Ring vom Klickpunkt (clip-path circle), Papier-Ecken-Fold als
+   transformierte Pseudo-Layer, Titelkarte als Archivzettel. Strenges
+   Protokoll-Palette: Papier #f1ead8, Tinte #25211a, Kupfer #8a4f2e
+   (Siegel/Stempel/Portal — nie Gold). Nur Clip-Path/Transform/Opacity. */
+.world-transition__portal {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.world-transition[data-portal="on"] .world-transition__portal {
+  display: block;
+}
+/* Der Split-Fold besitzt die Bühne nur ohne Portal; solange das Portal aktiv
+   ist, bleiben seine Panel-Ruhezustände abseits (P4). */
+.world-transition[data-portal="on"] { background: transparent; }
+.world-transition[data-portal="on"][data-phase="cover"] .world-transition__panel,
+.world-transition[data-portal="on"][data-phase="reveal"] .world-transition__panel { visibility: hidden; }
+.world-transition[data-portal="on"] .world-transition__seam,
+.world-transition[data-portal="on"] .world-transition__label { opacity: 0; transition: none; }
+
+.world-transition__wash {
+  position: absolute;
+  inset: 0;
+  background: rgb(37 33 26 / 0.22);
+  opacity: 0;
+}
+.world-transition__ring {
+  position: absolute;
+  inset: 0;
+  background: #8a4f2e;
+  clip-path: circle(0px at 50% 50%);
+}
+.world-transition__disc {
+  position: absolute;
+  inset: 0;
+  background: #f1ead8;
+  clip-path: circle(0px at 50% 50%);
+}
+/* Papier-Ecken-Fold: gegenüberliegende Dog-ears, transform-only (P1). */
+.world-transition__foldC {
+  position: absolute;
+  width: clamp(96px, 13vw, 168px);
+  height: clamp(96px, 13vw, 168px);
+  background: linear-gradient(135deg, #f6f0e1 0%, #e7decb 78%, #d9cdb2 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  box-shadow: -6px 6px 14px rgb(37 33 26 / 0.16);
+  opacity: 0;
+}
+.world-transition__foldC--tr {
+  top: 0;
+  right: 0;
+  transform-origin: top right;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.world-transition__foldC--bl {
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(315deg, #f6f0e1 0%, #e7decb 78%, #d9cdb2 100%);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+  box-shadow: 6px -6px 14px rgb(37 33 26 / 0.16);
+  transform-origin: bottom left;
+}
+/* Titelkarte: Archivzettel des Records (A8 — „Record: X · Filed 2026",
+   ohne Spaced-Em-Dash-Konstruktion). */
+.world-transition__slip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0;
+  max-width: min(80vw, 560px);
+}
+.world-transition__slipName {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.1rem, 6vw, 4.4rem);
+  font-weight: 640;
+  letter-spacing: -.045em;
+  line-height: 1;
+  color: #25211a;
+}
+.world-transition__slipRule {
+  width: clamp(42px, 6vw, 76px);
+  height: 2px;
+  background: #8a4f2e;
+}
+.world-transition__slipMeta {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: rgb(37 33 26 / 0.62);
+}
+/* Reduced Motion: flache Papierfläche für den 150-ms-Crossfade (P1). */
+.world-transition__flat {
+  position: absolute;
+  inset: 0;
+  background: #f1ead8;
+  opacity: 0;
+}
+
+/* will-change nur während der aktiven Phase — Haus-Standard (vgl.
+   home-trust.module.css: Deklaration nach der Animation ab­bauen), keine
+   Permanent-Layer im Ruhestand. data-phase fällt nach der Transition auf
+   "idle" und gibt die Layer frei; Cover/Reveal — auch rückwärts — setzt
+   sie beim Start frisch. */
+.world-transition[data-phase="cover"] .world-transition__panel,
+.world-transition[data-phase="reveal"] .world-transition__panel {
+  will-change: transform;
+}
+.world-transition[data-phase="cover"] .world-transition__wash,
+.world-transition[data-phase="reveal"] .world-transition__wash,
+.world-transition[data-phase="cover"] .world-transition__flat,
+.world-transition[data-phase="reveal"] .world-transition__flat {
+  will-change: opacity;
+}
+.world-transition[data-phase="cover"] .world-transition__ring,
+.world-transition[data-phase="reveal"] .world-transition__ring,
+.world-transition[data-phase="cover"] .world-transition__disc,
+.world-transition[data-phase="reveal"] .world-transition__disc {
+  will-change: clip-path;
+}
+.world-transition[data-phase="cover"] .world-transition__foldC,
+.world-transition[data-phase="reveal"] .world-transition__foldC,
+.world-transition[data-phase="cover"] .world-transition__slip,
+.world-transition[data-phase="reveal"] .world-transition__slip {
+  will-change: transform, opacity;
+}

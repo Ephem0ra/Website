@@ -1,0 +1,45 @@
+import { products } from "@/lib/products";
+import { productUrl, siteUrl } from "@/lib/site";
+
+export const dynamic = "force-static";
+
+export function GET() {
+  const productIndex = products
+    .map((product) => `## ${product.name}
+- Canonical: ${productUrl(product.id)}
+- What it does: ${product.answer}
+- Status: ${product.status}
+- License: ${product.license}
+- Audience: ${product.audience}
+ - Product link: ${product.primarySource.label} · ${product.primarySource.href}`)
+    .join("\n\n");
+
+  const body = `# EPHEMØRA
+
+## Site purpose
+
+EPHEMØRA is a company in formation. It builds trust infrastructure for software that acts, with defined boundaries around how software runs and checkable records for what it does. The work follows three jobs. Understand the code, control the execution, verify the outcome.
+
+- Home: ${siteUrl()}
+- Optional 3D playground: ${siteUrl("playground/")}
+- License record: ${siteUrl("licenses/")}
+- Privacy: ${siteUrl("privacy/")}
+- Machine-readable index: ${siteUrl("llms.txt")}
+
+## Shared focus
+
+Each product works toward one of three jobs. Skyline and the learning side serve understanding the code. Cell, Ephemora Enterprise and Compute serve controlling execution. QuBurn serves recording outcomes, from approval records for quantum jobs to scoped controlled engagements.
+
+## Products
+
+${productIndex}
+
+## Partnerships
+
+The website can open a prefilled email draft for design partnerships, technology partnerships, technical evaluations, pilot projects, and strategic opportunities. The site does not send or store inquiries.
+`;
+
+  return new Response(body, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

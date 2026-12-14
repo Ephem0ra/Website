@@ -1,0 +1,1877 @@
+/* Home — "Trust Begins at Execution".
+   Ported from the approved design draft: paper field with grain, ink lines,
+   Newsreader display serif, Caveat handwriting, and a scroll-drawn quantum
+   cryostat as the fixed background figure. Scope: this home page only — the
+   module owns its own tokens, so the site tokens in globals.css stay intact. */
+
+.site {
+  /* Light tokens (paper / ink / copper / moss button). */
+  --hp-paper: #f1ead8;
+  --hp-paper-alpha: #f1ead8e6;
+  --hp-ink: #25211a;
+  --hp-mut: #5a5245;
+  --hp-line: #cdc2a6;
+  --hp-cu: #8a4f2e;
+  --hp-pen: #4a453b;
+  --hp-btn: #1e3a2b;
+  --hp-btf: #f6f0e1;
+  --hp-err: #a03426;
+  /* Pencil offset shadows live at :root in globals.css (shared vocabulary).
+     Order of strength: buttons press hardest, sheets/cards carry the plate
+     shadow, small panels stay quiet. */
+
+  position: relative;
+  min-height: 100vh;
+  color: var(--hp-ink);
+  font: 16px/1.6 var(--font-inter), system-ui, sans-serif;
+  background:
+    var(--hp-paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: paperBreath 36s ease-in-out infinite;
+}
+
+@keyframes paperBreath {
+  0%,
+  100% {
+    background-color: var(--hp-paper);
+  }
+  50% {
+    background-color: color-mix(in srgb, var(--hp-paper) 98.5%, var(--hp-ink) 1.5%);
+  }
+}
+
+:global(html[data-motion="reduce"]) .site {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site {
+    animation: none !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .site {
+    --hp-paper: #1a1915;
+    --hp-paper-alpha: #1a1915e6;
+    --hp-ink: #ede5d2;
+    --hp-mut: #b5ab92;
+    --hp-line: #3e392e;
+    --hp-cu: #d0936a;
+    --hp-pen: #cfc6ae;
+    --hp-btn: #ede5d2;
+    --hp-btf: #1a1915;
+    --hp-err: #d98a75;
+  }
+}
+
+.site a {
+  color: inherit;
+  text-decoration: none;
+}
+.site a:hover {
+  color: var(--hp-cu);
+}
+.site a:focus-visible,
+.site button:focus-visible,
+.site input:focus-visible,
+.site textarea:focus-visible,
+.site select:focus-visible {
+  outline: 2px solid var(--hp-mark);
+  outline-offset: 3px;
+}
+
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 20;
+  background: var(--hp-paper);
+  padding: 10px 16px;
+  border: 1px solid var(--hp-ink);
+  font-size: 14px;
+}
+.skipLink:focus-visible {
+  left: 8px;
+  top: 8px;
+}
+
+.drawStroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Fixed right-hand figure: the cryostat, drawn in by scroll. */
+.bgFigure {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--hp-pen);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='m' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='m' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  -webkit-mask-size: 260px;
+  mask-size: 260px;
+}
+
+/* The pencil sits in its own layer: a transform attribute on a <g> inside
+   #bg costs one layout event per frame, the same write as a CSS transform on
+   a standalone outer <svg> costs one for the whole run. The mask stays on the
+   wrapper so the grain is in viewport space and does not travel with the
+   pencil; the fallbacks below mirror .bgFigure's. */
+.penFigure {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: var(--grain-home-mask);
+  mask-image: var(--grain-home-mask);
+  -webkit-mask-size: 260px;
+  mask-size: 260px;
+}
+.penSvg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  transform-origin: 0 0;
+}
+@media (max-width: 820px) {
+  .penFigure {
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 0.5;
+  }
+  /* Marginalie am linken Rand: auf schmalen Viewports kollidiert das
+     vertikale Label mit randnahen Buttons/Karten — dort ausblenden. */
+  .phaseNote {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .penFigure {
+    opacity: 0.55;
+  }
+}
+
+.main,
+.siteFooter {
+  position: relative;
+  z-index: 1;
+}
+
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px);
+  position: relative;
+}
+
+/* ---------- header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--hp-paper-alpha);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--hp-line);
+}
+
+/* WebKit (Safari): der Blur liegt über dem fixen Falz-Canvas, das sich pro
+   Scroll-Frame neu zeichnet — WebKit re-blurt dann jede Frame neu und ist
+   dort drastisch teurer als Chromium (gemessen: p50 der Scroll-Frame-Gaps
+   46 → 27 ms ohne Header). Opakes Papier ersetzt die Tiefenwirkung. */
+:global(html[data-webkit="1"]) .header {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--hp-paper);
+}
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  padding-block: 14px;
+}
+.wordmark {
+  font: 500 26px var(--font-newsreader), Newsreader, serif;
+  letter-spacing: 0.05em;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  font-size: 14px;
+}
+.headerTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.site .btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 1px solid var(--hp-ink);
+  font: 500 14px var(--font-inter), sans-serif;
+  margin: 0 8px 8px 0;
+  color: var(--hp-ink);
+}
+.site .btn:hover {
+  background: var(--hp-ink);
+  color: var(--hp-paper);
+}
+.site .btnPrimary {
+  background: var(--hp-btn);
+  color: var(--hp-btf);
+  border-color: var(--hp-btn);
+}
+.site .btnPrimary:hover {
+  background: var(--hp-cu);
+  border-color: var(--hp-cu);
+  color: #fff;
+}
+.site button.btn {
+  background: none;
+  color: var(--hp-ink);
+  cursor: pointer;
+}
+/* ---------- sections ---------- */
+/* Gestreckte Bühnen: jede Section ist ein eigener Akt mit Luft über und
+   unter dem Inhalt, damit die Papier-Choreografie im Hintergrund Raum hat,
+   sich zu entfalten, während der Besucher scrollt. */
+.section {
+  padding: clamp(160px, 24vw, 360px) 0;
+  min-height: 100vh;
+  scroll-margin-top: 84px;
+}
+.hero {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  padding: 60px 0;
+}
+/* The wrap is a flex item here: fit-content sizing plus its own auto margins
+   floated the copy mid-page. Pin it to the full row so the hero left-aligns
+   with every other section and the fixed figure keeps the right side. */
+.hero .wrap {
+  width: 100%;
+}
+
+.heroBox {
+  max-width: 640px;
+}
+/* Erste Sekunde: Konstruktions-Skizze rechts (Graphit-Gerüst der späteren
+   Cryostat-Zeichnung). Das .wrap ist der Verankerungspunkt (position:
+   relative); rechts bündig mit der wrap-Außenkante. Mobil aus — dort
+   gehört die volle Breite dem Text. */
+.heroTeaser {
+  position: absolute;
+  top: 50%;
+  right: clamp(20px, 4vw, 56px);
+  transform: translateY(-50%);
+  /* Kollisionsfrei: Breite ≤ Viewport − 2·Padding − 640px Textspalte;
+     unter 901px ist der Teaser ohnehin ausgeblendet. */
+  width: min(420px, calc(100vw - 2 * clamp(20px, 4vw, 56px) - 640px));
+  color: var(--hp-pen);
+  opacity: 1;
+  pointer-events: none;
+}
+.heroTeaser svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+}
+@media (max-width: 900px) {
+  .heroTeaser {
+    display: none;
+  }
+}
+.heroBox > * {
+  animation: heroIn 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.heroBox > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+.heroBox > :nth-child(3) {
+  animation-delay: 0.3s;
+}
+.heroBox > :nth-child(4) {
+  animation-delay: 0.45s;
+}
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.title {
+  font: 400 clamp(46px, 7.2vw, 100px) / 1 var(--font-newsreader), Newsreader, serif;
+  letter-spacing: -0.025em;
+  margin: 18px 0 24px;
+}
+.heading {
+  font: 400 clamp(32px, 4.4vw, 58px) / 1.08 var(--font-newsreader), Newsreader, serif;
+  letter-spacing: -0.015em;
+  margin: 14px 0 18px;
+  max-width: 22ch;
+}
+.subheading {
+  font: 500 26px/1.18 var(--font-newsreader), Newsreader, serif;
+  margin: 6px 0 10px;
+}
+.kicker {
+  font: 500 12px var(--font-inter), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--hp-cu);
+  margin: 0;
+}
+.lead {
+  font-size: 19px;
+  color: var(--hp-mut);
+  max-width: 60ch;
+}
+.cardTag {
+  font: italic 400 19px var(--font-newsreader), serif;
+  color: var(--hp-mut);
+  margin: 0 0 10px;
+}
+.marginNote {
+  font-style: italic;
+  color: var(--hp-cu);
+  font-size: 14px;
+}
+
+/* ---------- grids ---------- */
+.grid2,
+.grid3,
+.grid4,
+.archGrid {
+  display: grid;
+  margin-top: 44px;
+}
+.grid2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 1px;
+  background: var(--hp-line);
+  border: 1px solid var(--hp-line);
+}
+.grid3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 24px;
+}
+.grid4 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 28px;
+}
+.archGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  margin-top: 56px;
+}
+
+.archItem {
+  border-top: 1px solid var(--hp-ink);
+  padding: 26px 24px 0 0;
+  position: relative;
+}
+.archItem::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--hp-ink);
+  border-radius: 50%;
+  background: var(--hp-paper);
+}
+.archItem h3 {
+  font-size: 22px;
+}
+.archItem p {
+  margin: 0;
+  color: var(--hp-mut);
+}
+
+/* ---------- product cards ---------- */
+.card {
+  background: transparent;
+  padding: clamp(22px, 3vw, 40px);
+}
+.grid3 .card {
+  border: 1px solid var(--hp-line);
+}
+.card p {
+  margin: 0 0 12px;
+}
+.card a.cardLink {
+  border-bottom: 1px solid var(--hp-cu);
+  font-size: 15px;
+}
+
+.fig {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 100%;
+  max-width: 244px;
+  color: var(--hp-pen);
+  display: block;
+  /* Centered in the card: the drawn figure is the card's plate, so it sits
+     on the card's axis instead of hugging the left padding edge. */
+  margin: 0 auto 16px;
+}
+/* The dash state is driven entirely by the JS stroke player (per-frame);
+   any CSS transition here would make the ink lag behind the pencil sprite. */
+
+/* ---------- why / markets ---------- */
+.whyItem {
+  border-top: 1px solid var(--hp-ink);
+  padding-top: 20px;
+}
+.whyItem p {
+  color: var(--hp-mut);
+}
+.marketItem {
+  border-left: 1px solid var(--hp-line);
+  padding-left: 20px;
+}
+.marketItem p {
+  color: var(--hp-mut);
+  margin: 0;
+}
+.sourceLink {
+  border-bottom: 1px solid var(--hp-cu);
+  font-size: 14px;
+}
+
+/* ---------- reveal on scroll (gated behind JS, like the draft's html.js) ---------- */
+:global(html.js) [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px) rotate(-0.18deg);
+  transition: opacity 900ms cubic-bezier(0.2, 0.72, 0.2, 1), transform 1100ms cubic-bezier(0.2, 0.72, 0.2, 1);
+  will-change: opacity, transform;
+}
+:global(html.js) [data-reveal][data-on] {
+  opacity: 1;
+  transform: none;
+}
+/* The promotion above exists to keep the reveal transition off the main
+   thread. Once it has settled the element is static ink again, so the layer is
+   pure overhead - measured 24 of them held open at rest. Released by the
+   script's own settle timeout rather than by data-on alone: dropping
+   will-change while the 1100 ms transform is still running would demote the
+   element mid-flight, which is the exact hitch the promotion prevents. */
+:global(html.js) [data-reveal][data-revealed] {
+  will-change: auto;
+}
+:global(html.js) [data-reveal-child] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 700ms cubic-bezier(0.2, 0.72, 0.2, 1), transform 850ms cubic-bezier(0.2, 0.72, 0.2, 1);
+  transition-delay: var(--reveal-child-delay, 0ms);
+}
+:global(html.js) [data-reveal][data-on] > [data-reveal-child] {
+  opacity: 1;
+  transform: none;
+}
+:global(html.js) [data-write] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 700ms cubic-bezier(0.2, 0.72, 0.2, 1), transform 850ms cubic-bezier(0.2, 0.72, 0.2, 1);
+  transition-delay: var(--reveal-child-delay, 0ms);
+}
+:global(html.js) [data-reveal][data-on][data-write],
+:global(html.js) [data-reveal][data-on] [data-write] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- contact / footer ---------- */
+.contact {
+  padding-bottom: 220px;
+  overflow: hidden;
+}
+.contactLine {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: min(100%, 640px);
+  opacity: 0.3;
+  color: var(--hp-pen);
+}
+.contact .btn {
+  border-color: var(--hp-pen);
+  color: var(--hp-ink);
+}
+/* the home page scrolls softly to anchors; the run loop eases the pencil.
+   Scoped with html:has([data-home]) so the rule can only ever be live while
+   the home page is mounted — client-navigated routes keep this stylesheet
+   loaded, and a global smooth rule there turned every scroll RESTORATION
+   into a seconds-long glide (the rough home↔product transition). */
+:global(html:has([data-home])) {
+  scroll-behavior: smooth;
+}
+:global(html[data-motion="reduce"]) {
+  scroll-behavior: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(html) {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- scroll progress + phase note ---------- */
+.progress {
+  /* Lives inside the sticky header, drawn along its bottom rule — the
+     evidence-ruler metaphor — instead of cutting across the paper at the
+     top viewport edge. */
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: var(--hp-cu);
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 1;
+}
+/* A vertical edge stamp: ~16px wide, inside the wrap's smallest side padding,
+   so it can never intersect body text at any viewport width. */
+.phaseNote {
+  position: fixed;
+  left: 2px;
+  bottom: 18px;
+  z-index: 3;
+  margin: 0;
+  padding: 10px 3px;
+  writing-mode: vertical-rl;
+  background: transparent;
+  font: 500 10px/1 var(--font-plex-mono), monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hp-mut);
+  pointer-events: none;
+}
+/* Drafting registration ticks: short rules above and below the label, like
+   margin marks on a plate sheet — the note belongs to the figure's own
+   annotation language instead of floating as a plain chip. */
+.phaseNote::before,
+.phaseNote::after {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 1px;
+  background: var(--hp-line);
+}
+.phaseNote::before {
+  margin: 0 auto 6px;
+}
+.phaseNote::after {
+  margin: 6px auto 0;
+}
+.phaseNote.swap {
+  animation: phaseSwap 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes phaseSwap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phaseNote.swap {
+    animation: none;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- header: mobile menu + active section ---------- */
+.menuBtn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--hp-ink);
+  background: none;
+  cursor: pointer;
+  position: relative;
+  margin-bottom: 8px;
+}
+/* Drei Linien. Die Pseudos hängen am 22px-schmalen span (Containing Block)
+   — geerbte left/right:11px machten sie 0px breit, übrig blieb der
+   „Minus". Auf voller span-Breite zeichnen sie die oberste und unterste
+   Linie. */
+.menuBtn span,
+.menuBtn span::before,
+.menuBtn span::after {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 2px;
+  background: var(--hp-ink);
+}
+.menuBtn span::before,
+.menuBtn span::after {
+  content: "";
+  left: 0;
+  right: 0;
+}
+.menuBtn span {
+  top: 21px;
+}
+.menuBtn span::before {
+  top: -6px;
+}
+.menuBtn span::after {
+  top: 6px;
+}
+.nav a[aria-current="true"] {
+  color: var(--hp-cu);
+  border-bottom: 1px solid var(--hp-cu);
+}
+
+@media (max-width: 900px) {
+  .menuBtn {
+    display: block;
+  }
+  .header[data-menu="open"] .nav {
+    display: flex;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--hp-paper);
+    border-bottom: 1px solid var(--hp-line);
+    flex-direction: column;
+    padding: 14px clamp(20px, 4vw, 56px) 18px;
+    gap: 12px;
+    z-index: 6;
+  }
+  .header:not([data-menu="open"]) .nav {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .headerTools .btn {
+    display: none;
+  }
+  .iconBtn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ---------- philosophy diagram ---------- */
+/* Mobil horizontal scrollbar statt verkleinert: ein zentrales Erklärstück
+   darf auf halben Geräten nicht auf ~6 px Handschrift schrumpfen. */
+.diagramScroll {
+  margin-top: 44px;
+}
+.diagramHint {
+  display: none;
+  margin: 10px 0 0;
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hp-ink);
+  opacity: 0.55;
+}
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--hp-pen);
+  fill: none;
+  background: transparent;
+  border: 1px solid var(--hp-line);
+}
+@media (max-width: 740px) {
+  .diagramScroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .diagram {
+    /* 68 % der viewBox-Breite: Labels bleiben lesbar, Rest scrollt. */
+    width: 680px;
+  }
+  .diagramHint {
+    display: block;
+  }
+}
+@media (min-width: 900px) {
+  .archGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1200px) {
+  .archGrid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+.archProduct {
+  font: 500 12px var(--font-inter), sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hp-cu);
+  margin: 10px 0 0 !important;
+}
+
+/* ---------- journal as paper ---------- */
+.paperGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+  margin-top: 44px;
+}
+.paper {
+  background: var(--hp-paper-alpha);
+  border: 1px solid var(--hp-line);
+  border-top: 2px solid var(--hp-ink);
+  padding: clamp(22px, 3vw, 34px);
+  position: relative;
+}
+.paper p {
+  margin: 0 0 12px;
+}
+.paperAbstract {
+  color: var(--hp-mut);
+  border-top: 1px solid var(--hp-line);
+  padding-top: 12px;
+}
+.paperCitation {
+  font-size: 13px;
+  color: var(--hp-mut);
+}
+.paperCitation a {
+  border-bottom: 1px solid var(--hp-cu);
+}
+.paper .marginNote {
+  margin-top: 16px;
+  border-left: 1px solid var(--hp-line);
+  padding-left: 12px;
+}
+@media (min-width: 1180px) {
+  .paper {
+    padding-right: 170px;
+  }
+  .paper .marginNote {
+    position: absolute;
+    right: 20px;
+    top: clamp(22px, 3vw, 34px);
+    width: 128px;
+    border-left: none;
+    border-top: 1px solid var(--hp-line);
+    padding: 8px 0 0;
+    font-size: 13px;
+  }
+}
+
+/* ---------- contact: figure + three paths ---------- */
+.contactHero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+.contactIntro {
+  min-width: 0;
+}
+.contactFigure {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  margin: 0 auto;
+  color: #f1ead8;
+  opacity: 0.95;
+}
+.contactNote {
+  font: italic 400 17px/1.5 var(--font-newsreader), serif;
+  color: #d9dfce;
+  border-left: 1px solid #e3b28f;
+  padding-left: 14px;
+  margin: 22px 0 0;
+  max-width: 46ch;
+}
+@media (max-width: 900px) {
+  .contactHero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+  .contactNote {
+    text-align: left;
+    border-left: none;
+    border-top: 1px solid #e3b28f;
+    padding-left: 0;
+    padding-top: 14px;
+  }
+  .contactFigure {
+    max-width: 280px;
+  }
+}
+.contactPaths {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgb(241 234 216 / 0.35);
+  border: 1px solid rgb(241 234 216 / 0.35);
+  margin-top: 36px;
+}
+@media (max-width: 1100px) {
+  .contactPaths {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .contactPaths {
+    grid-template-columns: 1fr;
+  }
+}
+.contactPath {
+  display: block;
+  padding: 20px 22px;
+  background: #1e3a2b;
+}
+.contactPath span {
+  display: block;
+  font: 500 12px var(--font-inter), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e3b28f;
+  margin-bottom: 6px;
+}
+.contactPath strong {
+  font: 500 17px var(--font-newsreader), serif;
+  color: #f1ead8;
+}
+.contactPath:hover {
+  background: #f1ead8;
+}
+.contactPath:hover span {
+  color: #8a4f2e;
+}
+.contactPath:hover strong {
+  color: #1e3a2b;
+}
+
+/* ---------- icon buttons (replay / motion) ---------- */
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--hp-line);
+  border-radius: 0;
+  background: none;
+  color: var(--hp-ink);
+  cursor: pointer;
+  margin: 0 6px 8px 0;
+  padding: 0;
+  flex: none;
+}
+.iconBtn:hover {
+  border-color: var(--hp-ink);
+}
+.iconBtn[aria-pressed="true"] {
+  background: var(--hp-btn);
+  border-color: var(--hp-btn);
+  color: var(--hp-btf);
+}
+
+/* ---------- pipeline (How It Works) ---------- */
+.pipelineSteps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1px;
+  background: var(--hp-line);
+  border: 1px solid var(--hp-line);
+  margin-top: 40px;
+}
+.pipelineStep {
+  background: transparent;
+  padding: clamp(18px, 2.5vw, 26px);
+}
+.pipelineStepNum {
+  font: 500 12px var(--font-inter), sans-serif;
+  letter-spacing: 0.2em;
+  color: var(--hp-cu);
+  margin: 0 0 8px;
+}
+.pipelineStep h3 {
+  font: 500 20px/1.2 var(--font-newsreader), serif;
+  margin: 0 0 8px;
+}
+.pipelineStep p {
+  color: var(--hp-mut);
+  margin: 0;
+  font-size: 15px;
+}
+
+/* ---------- journal: editorial meta ---------- */
+.paperMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.paperTopic {
+  font: 500 11px var(--font-inter), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--hp-cu);
+  border: 1px solid var(--hp-line);
+  padding: 3px 8px;
+}
+.paperDate {
+  font: italic 400 14px var(--font-newsreader), serif;
+  color: var(--hp-mut);
+}
+.paperFigure {
+  font: italic 400 13px var(--font-newsreader), serif;
+  color: var(--hp-mut);
+  margin: 0 0 12px !important;
+  border-bottom: 1px solid var(--hp-line);
+  padding-bottom: 10px;
+}
+.paperFurther {
+  font-size: 14px;
+}
+.paperFurther a {
+  border-bottom: 1px solid var(--hp-cu);
+}
+
+/* ---------- reduced-motion fallbacks ---------- */
+:global(html[data-motion="reduce"]) .heroBox > * {
+  animation: none !important;
+}
+:global(html.js[data-motion="reduce"]) [data-reveal],
+:global(html.js[data-motion="reduce"]) [data-reveal-child],
+:global(html.js[data-motion="reduce"]) [data-write] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+:global(html[data-motion="reduce"]) .phaseNote.swap {
+  animation: none !important;
+}
+
+/* ---------- performance: low-power rendering ---------- */
+@media (max-width: 820px) {
+  .bgFigure {
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 800px) {
+  .bgFigure {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroBox > * {
+    animation: none;
+  }
+  :global(html.js) [data-reveal],
+  :global(html.js) [data-reveal-child],
+  :global(html.js) [data-write] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Trio pass: Caveat display, Newsreader prose, Plex Mono labels ---------- */
+.site {
+  --hp-cu: #5f584c;
+  --hp-mark: #c33b36;
+  --hp-btn: #514b41;
+  --hp-btf: #f1ead8;
+  font-family: var(--font-newsreader), Newsreader, serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+@media (prefers-color-scheme: dark) {
+  .site {
+    --hp-cu: #cfc6ae;
+    --hp-mark: #ff796f;
+    --hp-btn: #cfc6ae;
+    --hp-btf: #1a1915;
+  }
+}
+
+/* Display: Caveat, used with restraint — page title and section headings only. */
+.title {
+  font: 600 clamp(50px, 6.2vw, 86px) / 1.0 var(--font-caveat), cursive;
+  letter-spacing: 0;
+  text-shadow: 0.4px 0.5px rgb(74 69 59 / 0.14);
+}
+.heading {
+  font: 600 clamp(36px, 4.3vw, 56px) / 1.0 var(--font-caveat), cursive;
+  letter-spacing: 0;
+  text-shadow: 0.35px 0.4px rgb(74 69 59 / 0.12);
+}
+.subheading {
+  font: 500 24px / 1.2 var(--font-newsreader), Newsreader, serif;
+}
+/* Labels and measured values: Plex Mono, uppercase, tracked. */
+.kicker,
+.archProduct,
+.contactPath span,
+.pipelineStepNum {
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+/* Prose: Newsreader. */
+.lead {
+  font-size: clamp(19px, 1.45vw, 21px);
+  line-height: 1.62;
+}
+.nav {
+  font: 500 13px / 1.4 var(--font-plex-mono), monospace;
+  letter-spacing: 0.03em;
+}
+.wordmark {
+  font: 600 38px/1 var(--font-caveat), cursive;
+  letter-spacing: 0.025em;
+}
+.site .wordmarkMark,
+.site a:hover .wordmarkMark {
+  color: var(--hp-mark);
+}
+.site .btn {
+  display: inline-flex;
+  align-items: center;
+  font: 500 13px/1 var(--font-plex-mono), monospace;
+  letter-spacing: 0.06em;
+  min-height: 46px;
+  border-color: var(--hp-pen);
+  box-shadow: var(--hp-shadow-btn);
+}
+.site button.btn {
+  background: transparent;
+}
+.site .btn:hover,
+.site button.btn:hover {
+  background: rgb(74 69 59 / 0.08);
+  color: var(--hp-ink);
+}
+/* Primary carries the fill: an ink block on paper, pencil shadow kept from
+   .btn. Declared AFTER the generic hover so it wins the equal-specificity
+   cascade for resting and hover state alike. */
+.site .btnPrimary {
+  background: var(--hp-btn);
+  color: var(--hp-btf);
+  border-color: var(--hp-btn);
+}
+.site .btnPrimary:hover,
+.site .btnPrimary:focus-visible {
+  background: color-mix(in srgb, var(--hp-btn) 86%, var(--hp-ink));
+  border-color: color-mix(in srgb, var(--hp-btn) 86%, var(--hp-ink));
+  color: var(--hp-btf);
+}
+.grid2 {
+  gap: 20px;
+  background: transparent;
+  border: 0;
+}
+.card,
+.grid3 .card {
+  /* Einheitlicher Kartenstil wie im Footer-Router: freier Blick auf das Papier,
+     Konturzeichnung läuft durch die Karte, nur Border und Bleistift-Schatten. */
+  background: transparent;
+  border: 1px solid var(--hp-line);
+  box-shadow: var(--hp-shadow-plate);
+}
+.archItem {
+  border-color: var(--hp-pen);
+  background: transparent;
+}
+.whyItem {
+  border-color: var(--hp-pen);
+  /* Lichtregie: die Oberkante liegt im Licht der Quelle links oben,
+     dort eine helle Böschungskante statt einer zweiten Schattenkante. */
+  box-shadow: 0 -0.6px 0 rgb(255 253 246 / 0.45);
+  background: transparent;
+}
+.marketItem {
+  border-color: var(--hp-line);
+  background: transparent;
+}
+.sourceLink,
+.card a.cardLink,
+.site a:not(.btn):not(.wordmark):not(.contactPath):not(.archItem) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.contact {
+  background: transparent; /* Seam-Audit: die letzte Bahn ist dasselbe Blatt —
+     der Kasten war ein harter DOM-Schnitt über der Canvas-Bahn; die Falz-
+     behandlung am Knick übernimmt den Übergang */
+  color: var(--hp-ink);
+}
+.contact .lead,
+.contact .contactNote {
+  color: var(--hp-mut);
+}
+.contact .kicker,
+.contactPath span {
+  color: var(--hp-cu);
+}
+.contact a,
+.contact .contactPath strong {
+  color: var(--hp-ink);
+}
+.contact a:hover {
+  background: transparent;
+  color: var(--hp-cu);
+}
+.contact .contactNote {
+  border-color: var(--hp-line);
+}
+.contact .contactFigure {
+  color: var(--hp-pen);
+}
+.contactPaths {
+  gap: 10px;
+  background: transparent;
+  border: 0;
+}
+.contactPath {
+  background: transparent;
+  border: 1px solid var(--hp-line);
+  box-shadow: var(--hp-shadow-plate);
+}
+.contactPath:hover {
+  background: rgb(74 69 59 / 0.06);
+}
+.contactPath:hover span,
+.contactPath:hover strong {
+  color: var(--hp-ink);
+}
+.contact .btn,
+.contact .site .btn:hover {
+  border-color: var(--hp-pen);
+  color: var(--hp-ink);
+}
+.pipelineSteps {
+  gap: 14px;
+  background: transparent;
+  border: 0;
+}
+.pipelineStep {
+  background: transparent;
+  border: 1px solid var(--hp-line);
+  box-shadow: var(--hp-shadow-quiet);
+}
+.menuBtn,
+.iconBtn {
+  border-color: var(--hp-pen);
+  box-shadow: var(--hp-shadow-plate);
+}
+.menuBtn span,
+.menuBtn span::before,
+.menuBtn span::after {
+  background: var(--hp-pen);
+}
+/* 12-column grid from tablet up. archGrid keeps its own 3/5 breakpoints:
+   five items do not divide twelve. */
+@media (min-width: 901px) {
+  .grid2,
+  .grid3,
+  .grid4,
+  .pipelineSteps {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .grid2 > *:nth-child(-n + 3) {
+    grid-column: span 4;
+  }
+  .grid2 > *:nth-child(n + 4) {
+    grid-column: span 6;
+  }
+  .grid3 > * {
+    grid-column: span 4;
+  }
+  .grid4 > *,
+  .pipelineSteps > * {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .wordmark {
+    font-size: 32px;
+  }
+}
+
+/* ---------- hero: plain-language bridge ---------- */
+.heroPlain {
+  font: italic 400 19px/1.55 var(--font-newsreader), serif;
+  color: var(--hp-mut);
+  max-width: 52ch;
+  margin: 16px 0 0;
+}
+
+/* ---------- contact: inquiry router ---------- */
+.inquiry {
+  margin-top: 8px;
+}
+.inquiryFieldset {
+  border: 0;
+  padding: 0;
+  margin: 44px 0 0;
+  min-width: 0;
+}
+/* Funktionsregister in Mono: Auswahl-Texte müssen bei Kleingröße klar und
+   gleichmäßig lesen — die Handschrift bleibt den Display-Stimmen vorbehalten
+   (Founder-Zeile, Überschriften). Register wie .fieldLabel. */
+.inquiryLegend {
+  font: 500 11px/1.4 var(--font-plex-mono), monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hp-cu);
+  padding: 0;
+  margin-bottom: 14px;
+}
+.inquiryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.inquiryCard {
+  display: block;
+  padding: 16px 18px 14px;
+  border: 1px solid var(--hp-line);
+  background: transparent;
+  cursor: pointer;
+  box-shadow: var(--hp-shadow-plate);
+  transition: background 200ms cubic-bezier(0.2, 0.72, 0.2, 1), border-color 200ms cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+.inquiryCard:hover {
+  background: rgb(74 69 59 / 0.06);
+}
+.inquiryCard:has(.inquiryRadio:focus-visible) {
+  outline: 2px solid var(--hp-mark);
+  outline-offset: 3px;
+}
+.inquiryCardOn {
+  border-color: var(--hp-cu);
+  background: rgb(74 69 59 / 0.05);
+}
+.inquiryRadio {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin: 0 8px 0 0;
+  border: 1px solid var(--hp-pen);
+  border-radius: 50%;
+  display: inline-block;
+  /* Ausrichtung auf das kleinere Mono-Register statt -1px (vorher 19px Caveat). */
+  vertical-align: middle;
+  cursor: pointer;
+}
+.inquiryRadio:checked {
+  background: var(--hp-cu);
+  box-shadow: inset 0 0 0 2.5px var(--hp-paper);
+  border-color: var(--hp-cu);
+}
+.inquiryLabel {
+  display: inline;
+  font: 500 13px/1.45 var(--font-plex-mono), monospace;
+  letter-spacing: 0.02em;
+  color: var(--hp-ink);
+}
+.inquiryCardOn .inquiryLabel {
+  color: var(--hp-cu);
+}
+.inquiryWho {
+  display: block;
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--hp-mut);
+}
+.inquiryHint {
+  min-height: 22px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--hp-mut);
+}
+.inquiryForm {
+  margin-top: 6px;
+  border: 1px solid var(--hp-line);
+  background: transparent;
+  padding: 26px 28px 30px;
+  box-shadow: var(--hp-shadow-quiet);
+}
+.inquiryForm .subheading {
+  margin: 0 0 18px;
+}
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+.field {
+  display: block;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+.fieldLabel {
+  display: block;
+  font: 500 11px var(--font-inter), sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hp-mut);
+  margin-bottom: 6px;
+}
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--hp-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--hp-ink);
+  font: 400 16px/1.4 var(--font-inter), sans-serif;
+  padding: 10px 12px;
+}
+.input:hover {
+  border-color: var(--hp-pen);
+}
+textarea.input {
+  resize: vertical;
+}
+.input[aria-invalid="true"] {
+  border-color: var(--hp-err);
+}
+.fieldError {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--hp-err);
+}
+.formNote {
+  display: block;
+  margin: 4px 0 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--hp-mut);
+  max-width: 62ch;
+}
+.sentPanel {
+  margin-top: 6px;
+  border: 1px solid var(--hp-line);
+  background: transparent;
+  padding: 30px 32px 34px;
+  box-shadow: var(--hp-shadow-quiet);
+}
+.sentPanel .subheading {
+  margin: 0 0 12px;
+}
+.sentPanel .subheading:focus {
+  outline: none;
+}
+.sentPanel .subheading:focus-visible {
+  outline: 2px solid var(--hp-mark);
+  outline-offset: 3px;
+}
+.sentCopy {
+  display: block;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--hp-mut);
+  max-width: 58ch;
+}
+.sentActions {
+  margin: 20px 0 0;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.inquiryDirect {
+  margin: 24px 0 0;
+  font-size: 15px;
+  color: var(--hp-mut);
+}
+.inquiryDirect a {
+  color: var(--hp-ink);
+}
+.inquiryDirect a:hover {
+  color: var(--hp-cu);
+}
+/* The founder route: one quiet handwritten line — the same Caveat voice as
+   the page headings, no card, no form. Bewusste Ausnahme vom Mono-Register:
+   Display-Größe (24–32 px), trägt kein Ausfüllen/Wählen — die Funktion liegt
+   im Link, nicht in der Schrift. */
+.inquiryFounder {
+  margin: 30px 0 0;
+  font: 600 clamp(24px, 2.4vw, 32px) / 1.25 var(--font-caveat), cursive;
+  color: var(--hp-ink);
+}
+.inquiryFounder a {
+  color: var(--hp-cu);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.inquiryFounder a:hover {
+  color: var(--hp-ink);
+}
+@media (max-width: 1100px) {
+  .inquiryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .inquiryGrid {
+    grid-template-columns: 1fr;
+  }
+  .fieldRow {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .inquiryForm {
+    padding: 20px 18px 24px;
+  }
+}
+
+/* ---------- contact: footer ---------- */
+.footer {
+  margin-top: 76px;
+  border-top: 1px solid var(--hp-line);
+  padding-top: 30px;
+}
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.footerWordmark {
+  font-family: var(--font-caveat), cursive;
+  font-size: 30px;
+  letter-spacing: 0.02em;
+  color: var(--hp-ink);
+}
+.footerStatement {
+  display: block;
+  margin-top: 6px;
+  font: italic 400 15px/1.5 var(--font-newsreader), serif;
+  color: var(--hp-mut);
+}
+.footerNav,
+.footerCol {
+  display: grid;
+  gap: 9px;
+  justify-items: start;
+}
+.footerNav a,
+.footerCol a {
+  font-size: 14.5px;
+  color: var(--hp-mut);
+}
+.footerNav a:hover,
+.footerCol a:hover {
+  color: var(--hp-cu);
+}
+.footerColophon {
+  display: block;
+  margin-top: 28px;
+  font-size: 12.5px;
+  color: var(--hp-mut);
+}
+@media (max-width: 900px) {
+  .footerGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* ---------- contact: primary cta line, copy fallback, filed line ---------- */
+.inquiryCtaLine {
+  font: 400 20px/1.55 var(--font-newsreader), serif;
+  color: var(--hp-ink);
+  max-width: 58ch;
+  margin: 40px 0 0;
+}
+.inquiryCtaLine strong {
+  font-weight: 600;
+}
+.copyBtn {
+  margin-left: 10px;
+  border: 1px solid var(--hp-line);
+  background: transparent;
+  color: var(--hp-mut);
+  font: 500 12px var(--font-inter), sans-serif;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+.copyBtn:hover {
+  border-color: var(--hp-cu);
+  color: var(--hp-cu);
+}
+.copyStatus {
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--hp-mut);
+}
+.footerFiled {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--hp-mut);
+  max-width: 34ch;
+}
+
+/* ---------- PERF ROUND 2: compositor-only paper breath ----------
+   The original `paperBreath` keyframes animated `background-color` on
+   `.site` — a paint-invalidating, main-thread animation over the full
+   document height, running every frame for the whole life of the page.
+   Measured against real wheel input (rAF-gap probe + longtask observer):
+   it was the dominant source of scroll jank (29 janky frames per protocol
+   run with it, 6 without). The identical visual — the paper breathing
+   1.5% toward the ink — is reproduced by a fixed full-viewport overlay
+   tinted with --hp-ink whose OPACITY animates. Overlaying ink at alpha a
+   over the paper equals color-mix(paper 100−a%, ink a%); opacity is
+   compositor-only, so the document no longer repaints every frame.
+   Layering: ::before paints below .bgFigure (both z-index 0, pseudo first),
+   matching the old background-under-drawing order; .main/.siteFooter
+   (z-index 1) still sit above both. */
+.site {
+  animation: none !important;
+}
+.site::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--hp-ink);
+  opacity: 0;
+  pointer-events: none;
+  animation: paperBreathOverlay 36s ease-in-out infinite;
+}
+@keyframes paperBreathOverlay {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.015;
+  }
+}
+/* Keep the existing reduced-motion contract for the new overlay too. */
+:global(html[data-motion="reduce"]) .site::before {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site::before {
+    animation: none !important;
+  }
+}
+
+/* ---------- C3 PASS · shared grain registry (task C.3) ----------
+   The grain registry now lives at :root in src/app/globals.css:
+     --paper-grain      canonical 320px tile → src/app/paper-grain.svg
+                        (route sheet, home.module.css sheets, record pages)
+     --grain-home-tile  THIS page's bespoke 220px paper field, data-URI verbatim
+     --grain-home-mask  THIS page's 260px .bgFigure alpha mask, data-URI verbatim
+   These appended rules re-point this module at the registry instead of
+   carrying its own copies. The URLs are byte-for-byte the ones previously
+   inlined above, so the rendered output is pixel-identical (verified by
+   comparing computed background-image / mask-image before and after).
+   NOTE: this block sits after the original ≤820px mask-removal query, so that
+   removal is re-asserted here to keep the low-power fallback intact. */
+.site {
+  background:
+    var(--hp-paper)
+    var(--grain-home-tile);
+}
+.bgFigure {
+  -webkit-mask-image: var(--grain-home-mask);
+  mask-image: var(--grain-home-mask);
+  -webkit-mask-size: 260px;
+  mask-size: 260px;
+}
+@media (max-width: 820px) {
+  .bgFigure {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* ---------- C4 PASS · native controls color-scheme (task C.4) ----------
+   color-scheme is declared once, globally: html { color-scheme: light dark }
+   in src/app/globals.css (C4). The inquiry form's native controls — the
+   name/email/organization/role <input>s, the product <select> (its popup most
+   of all), the message <textarea>, plus page scrollbars and iOS native
+   pickers — are transparent-on-paper and colored by the .site tokens above,
+   so they need no override here: they now follow the same light/dark scheme
+   the paper tokens already flip on. The radio inputs are appearance:none and
+   fully custom. Record pages pin light on .page (their sheet never flips).
+   Marker.rule check only — no existing rule in this file was modified. */
+
+/* =====================================================================
+   DAS GEFALTETE PROTOKOLL — Teil I (Karten-Drucke, Stempel, Canvas-Bühne)
+   Nur Ergänzungen: keine bestehende Regel dieses Moduls wird verändert.
+   ---------------------------------------------------------------------
+   Schichtung (Spec D2): .foldStage = Canvas (fix, z 0, hinter dem Inhalt),
+   .mapPrint = SVG-Tinte (dokumentverankert via transform, compositor-only),
+   .foldStamp = Kupfer-Siegel an den Faltkanten (Einmal-Animation, D7).
+   ===================================================================== */
+
+.foldStage {
+  position: fixed;
+  inset: 0;
+  /* Explizite Anzeigegröße: ein Canvas mit nur inset:0 nimmt seine Bitmap-
+     Kantenlänge als CSS-Größe — auf Retina war das Blatt doppelt so groß
+     wie der Viewport und die Cursor-Falte lag bei ~2× der Mausposition. */
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Karten-Tinte: dokumentverankerte Ebene. Die Drucke tragen ihre
+   Dokument-Position selbst im Transform (translate = docX/docY, A2) — der
+   Browser scrollt die Schicht nativ im Kompositor, die Tinte hinkt dem
+   Scroll nicht um einen Frame hinterher. Culling-/Pen-Code rechnet die
+   Viewport-Lage als docY − scrollY selbst nach. */
+.mapInkLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Karten-Druck: Wrapper wird per translate3d dokumentverankert — left/top
+   bleiben 0, die Platzierung schreibt ausschließlich transform (A2), und
+   zwar nur bei Relayout (nie pro Frame). */
+.mapPrint {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  /* max-content darf den Sichtbereich nie sprengen (das handschriftliche
+     Label kann breiter als der Stich sein) — sonst zoomt der Mobilbrowser
+     heraus, um den Überlauf zu zeigen, und innerWidth bleibt dauerhaft
+     vergiftet. Das Label bricht innerhalb der Kappe um. */
+  max-width: calc(100vw - 28px);
+  z-index: 0;
+  pointer-events: none;
+  contain: layout style;
+  /* will-change zieht in applyPrint um (Aktivfenster: Reveal-Band oder
+     Strich-Scrub, sonst auto) — 14 permanente GPU-Layer im Ruhezustand
+     waren Budget ohne aktive Animation (qa-home-scroll-Gate). */
+}
+
+/* Reveal-Scale (0.96→1.0 beim Band-Öffnen) liegt auf einem eigenen inneren
+   Element: der Positions-Transform des Wraps bleibt dadurch statisch, das
+   Skalieren kostet keinen Layout-Bezug und wirft die Tinte nicht aus der
+   nativen Kompositor-Scrollspur. */
+.mapPrintIn {
+  display: block;
+  transform-origin: 50% 50%;
+}
+.mapFig {
+  display: block;
+  color: var(--hp-pen);
+  overflow: visible;
+}
+
+/* Beschriftung (A8): Hand-name + EINE echte Aussage, Serif kursiv —
+   kein Eyebrow, kein ALL-CAPS, keine neue UI-Sprache. */
+.mapLabel {
+  margin-top: 10px;
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+}
+.mapLabelName {
+  font: 500 20px/1.1 var(--font-caveat), cursive;
+  color: var(--hp-ink);
+}
+.mapLabelNote {
+  font: italic 400 13.5px/1.5 var(--font-newsreader), Newsreader, serif;
+  color: var(--hp-mut);
+}
+
+/* Stempel (D7): an den Knicke dokumentverankert im Fluss, einmalige
+   Aufschlag-Animation beim Erreichen der Sektion, danach statisch. */
+.foldStamp {
+  position: absolute;
+  left: 2px;
+  width: 30px;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+.foldStampBig {
+  position: absolute;
+  right: clamp(16px, 4vw, 64px);
+  width: 108px;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+.foldStamp svg,
+.foldStampBig svg {
+  color: var(--hp-cu);
+  opacity: 0;
+  /* Lichtregie: der Stempel liegt auf dem Blatt und wirft seinen kleinen
+     Kontakt-Schatten nach unten rechts (Quelle links oben). */
+  filter: drop-shadow(0.7px 0.8px 0.5px rgb(45 32 18 / 0.28));
+  transform: scale(1.18) rotate(-6deg);
+  transition:
+    opacity 480ms cubic-bezier(0.2, 0.72, 0.2, 1),
+    transform 480ms cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+.foldStamp[data-on] svg,
+.foldStampBig[data-on] svg {
+  opacity: 0.92;
+  transform: scale(1) rotate(-2deg);
+}
+.stampFiled {
+  margin-top: 3px;
+  font: 500 9.5px/1 var(--font-plex-mono), monospace;
+  letter-spacing: 0.08em;
+  color: var(--hp-cu);
+  opacity: 0;
+  transition: opacity 480ms cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+.foldStamp[data-on] .stampFiled {
+  opacity: 0.75;
+}
+/* D10: Reduced Motion — keine Übergänge, Stempel stehen sofort. */
+@media (prefers-reduced-motion: reduce) {
+  .foldStamp svg,
+  .foldStampBig svg,
+  .stampFiled {
+    transition: none;
+  }
+}
+/* D9: auf schwachem Mobilitäts-Budget keine Stempel-Ebene. */
+@media (max-width: 900px) {
+  .foldStamp,
+  .foldStampBig {
+    display: none;
+  }
+}
+
+/* ---------------- Freihand-Zeichnen ---------------- */
+/* Die Einladung nach Stillstand: eine Randnotiz in Handschrift, in Cursor-
+   Nähe gesetzt vom Skript. Kein pointer-events, kein Layout-Anspruch — sie
+   ist Teil des Blatts, nicht der Oberfläche. Lichtregie: ein weicher Licht-
+   pool liegt hinter der Notiz, die Schrift trägt einen hellen Hof — die
+   Einladung liest sich wie von einer Lampe angestrahlt, auf hellem und
+   dunklem Papier. */
+.inkInvite {
+  position: fixed;
+  z-index: 40;
+  font-family: var(--font-caveat), cursive;
+  font-size: 26px;
+  line-height: 1.12;
+  color: var(--hp-ink);
+  opacity: 0;
+  transform: translateY(5px) rotate(-1.6deg);
+  transition: opacity 480ms cubic-bezier(0.22, 0.68, 0.24, 1), transform 480ms cubic-bezier(0.22, 0.68, 0.24, 1);
+  pointer-events: none;
+  /* Der Satz nennt jetzt auch das Wie und ist auf dem Handy zweizeilig —
+     die Position misst die echte Breite (Skript), hier nur die Kante. */
+  white-space: normal;
+  max-width: min(86vw, 540px);
+}
+.inkInvite::before {
+  content: "";
+  position: absolute;
+  inset: -16px -24px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 250 234 / 0.9), rgb(255 250 234 / 0));
+  z-index: -1;
+}
+.inkInvite[data-on] {
+  opacity: 0.94;
+  transform: translateY(0) rotate(-1.6deg);
+  text-shadow:
+    0 0 8px rgb(255 252 240 / 0.95),
+    0 0 20px rgb(255 240 200 / 0.55),
+    0 1px 0 rgb(255 255 252 / 0.6);
+}
+@media (prefers-color-scheme: dark) {
+  /* Dunkles Papier: der Lichtpool schrumpft auf einen Hauch (ein heller
+     Blob wäre ein Fleck), der Hof trägt warm statt weiß. */
+  .inkInvite::before {
+    background: radial-gradient(closest-side, rgb(255 240 200 / 0.22), rgb(255 240 200 / 0));
+  }
+  .inkInvite[data-on] {
+    text-shadow:
+      0 0 8px rgb(255 236 190 / 0.5),
+      0 0 22px rgb(255 220 150 / 0.3);
+  }
+}
+/* Während gezeichnet wird: keine Textauswahl, Fadenkreuz statt Pfeil. */
+:global(html[data-inking]),
+:global(html[data-inking] *) {
+  user-select: none;
+  -webkit-user-select: none;
+}
+:global(html[data-inking]) {
+  cursor: crosshair;
+}
+/* D10: Reduced Motion — die Einladung erscheint ohne Übergang oder gar
+   nicht (das Skript schaltet sie ab); hier nur der harte Schalter. */
+@media (prefers-reduced-motion: reduce) {
+  .inkInvite {
+    transition: none;
+  }
+}
+
+/* ---------------- Akzent-Buchstaben (das rote Ø) ---------------- */
+/* Der erste „o“-Buchstabe großer Überschriften dreht beim Vorbeiscrollen
+   in die Marken-Rot-Farbe des Wortmarks (EPHEMØRA). Der Zustand hängt rein
+   am Scroll (data-acc-on, gesetzt vom Skript); die Transition glättet nur
+   den Farbwechsel. Große Schrift — der Kontrast braucht hier 3:1, das Rot
+   trägt 4,39:1 auf dem Papier. */
+.writtenAcc {
+  transition: color 560ms cubic-bezier(0.22, 0.68, 0.24, 1);
+}
+.writtenAcc[data-acc-on] {
+  color: var(--hp-mark);
+}
+@media (prefers-reduced-motion: reduce) {
+  .writtenAcc {
+    transition: none;
+  }
+}
