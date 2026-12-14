@@ -1,11 +1,16 @@
 {
-  "name": "ephemora-website",
-  "version": "1.0.0",
+  "name": "ephemora-paper-world",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "eslint"
+    "postbuild": "node scripts/harden-export.mjs",
+    "lint": "eslint",
+    "qa:home": "node scripts/qa-home-quality.mjs",
+    "verify:evidence": "node --experimental-strip-types scripts/verify-evidence.ts",
+    "test:evidence": "node --experimental-strip-types scripts/test-evidence-negative.mjs",
+    "qa:home-scroll": "node scripts/qa-home-scroll.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

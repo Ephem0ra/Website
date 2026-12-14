@@ -14,6 +14,36 @@ const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axe
 const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], style: ["normal", "italic"], display: "swap" });
 const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], display: "swap" });
 
+/* Security policies for static hosting. GitHub Pages sends no response
+   headers we control, so these travel as <meta> elements; React 19 hoists
+   them into <head>. Meta-CSP limits (documented in SECURITY-AUDIT notes):
+   frame-ancestors / report-uri / sandbox are ignored by browsers in meta,
+   and a nonce is impossible in a static export — the production script-src
+   therefore ships 'unsafe-inline' here and the postbuild step
+   (scripts/harden-export.mjs, run by `npm run build`) replaces it with
+   per-page SHA-256 hashes of every inline script. Dev keeps
+   'unsafe-inline' + 'unsafe-eval' + HMR websockets for Turbopack. */
+const isProductionBuild = process.env.NODE_ENV === "production";
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'" + (isProductionBuild ? "" : " 'unsafe-eval'"),
+  "style-src 'self' 'unsafe-inline'",
+  // data: — the paper-grain textures are app-authored SVG noise filters
+  // (feTurbulence) inlined in the CSS files; without data: they would not
+  // load. data: images cannot execute script, so this stays inert.
+  "img-src 'self' data:",
+  "font-src 'self'",
+  isProductionBuild ? "connect-src 'self'" : "connect-src 'self' ws://localhost:* ws://127.0.0.1:*",
+  "media-src 'self'",
+  "object-src 'none'",
+  "frame-src 'none'",
+  // Inert inside a meta CSP (browsers ignore it there); kept so the policy
+  // stays correct if the site ever moves to a host that can send headers.
+  "base-uri 'self'",
+  "form-action 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
 export const metadata: Metadata = {
   title: "EPHEMØRA · Trust infrastructure for software that acts",
   description:
@@ -48,6 +78,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
        availability. */
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${archivo.variable} ${inter.variable} ${interTight.variable} ${plexMono.variable} ${fraunces.variable} ${newsreader.variable} ${caveat.variable} h-full antialiased`}>
       <body className="min-h-full">
+        {/* Static-host security policies (see const above). React hoists
+            both into <head>; the build verification asserts they precede
+            every inline script. */}
+        <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
         {/* Pre-paint bootstrap, in the document shell on purpose: layouts do
             not re-render on navigation (Next.js App Router), so these run once
             per full page load and never enter the client render tree — a bare

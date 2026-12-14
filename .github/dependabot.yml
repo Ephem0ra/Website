@@ -1,0 +1,24 @@
+# Dependabot version updates.
+# NOTE: Dependabot security updates (automatic fix PRs) are a repo setting,
+# enabled in Settings → Code security — no entry needed here.
+version: 2
+updates:
+  # npm production + dev dependencies
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      # Bundle minor/patch bumps into one PR to keep review noise low;
+      # major bumps arrive as individual PRs.
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # Keep the GitHub Actions used by .github/workflows current
+  # (actions/checkout, actions/setup-node, actions/*-pages).
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
