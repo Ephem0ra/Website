@@ -459,9 +459,10 @@
   text-align: center;
 }
 
-/* Zoom buttons exist for wheel-less devices; desktop zooms by wheel. */
+/* Zoom buttons: sichtbar an jedem Breakpoint — sie bedienen nicht nur
+   Geräte ohne Wheel, sondern auch Tastatur-Nutzende (es gibt keine
+   Tastatur-Zoom-Alternative); Wheel/Pinch bleibt zusätzlich verfügbar. */
 .ctlZoom {
-  display: none;
   font-size: 17px;
   line-height: 1;
 }
@@ -532,7 +533,6 @@
   .phaseName { display: none; }
   .btnRow { gap: 6px; }
   .ctl { width: 36px; height: 36px; }
-  .ctlZoom { display: block; }
   .phaseDesc { font-size: 11px; }
   .hint { display: none; }
   .hintTouch { display: block; }
