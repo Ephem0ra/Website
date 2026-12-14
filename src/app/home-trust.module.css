@@ -1216,6 +1216,14 @@
   .grid2 > *:nth-child(n + 4) {
     grid-column: span 6;
   }
+  /* Compute (fünfte Karte) tritt zurück: kompakte Spalte rechts, Enterprise
+     trägt die zweite Reihe. Reihenfolge bleibt — Compute steht zuletzt. */
+  .grid2 > *:nth-child(4) {
+    grid-column: span 8;
+  }
+  .grid2 > *:nth-child(5) {
+    grid-column: span 4;
+  }
   .grid3 > * {
     grid-column: span 4;
   }
@@ -1236,25 +1244,29 @@
   font: italic 400 19px/1.55 var(--font-newsreader), serif;
   color: var(--hp-mut);
   max-width: 52ch;
-  margin: 16px 0 0;
+  margin: 12px 0 0;
 }
-/* „Was gibt es konkret" — drei Zeilen mit Verfügbarkeits-Stand. Inhalt ist
-   eine Kompression der productTruth-Status; das Kupfer der Kicker markiert
-   das Heute, das Matte das Frühe. */
+/* „Was gibt es konkret" — zwei Verfügbarkeits-Karten (Cell, Skyline) über
+   einer stillen Early-&-Private-Zeile. Inhalt ist eine Kompression der
+   productTruth-Status; das gefüllte Badge markiert das Heute (dieselbe
+   Füllsprache wie der Primär-Button), die gestrichelte Randnote das Frühe. */
 .heroStatus {
   list-style: none;
-  margin: 20px 0 0;
+  margin: 14px 0 0;
   padding: 0;
-  border-top: 1px solid var(--hp-line);
+  display: grid;
+  gap: 8px;
   max-width: 56ch;
 }
 .heroStatus li {
   display: flex;
   gap: 14px;
-  align-items: baseline;
-  padding: 9px 0 10px;
-  border-bottom: 1px solid var(--hp-line);
-  font: 400 16px/1.5 var(--font-inter), sans-serif;
+  align-items: flex-start;
+  padding: 11px 14px;
+  border: 1px solid var(--hp-line);
+  background: var(--hp-paper-alpha);
+  box-shadow: var(--hp-shadow-plate);
+  font: 400 15px/1.55 var(--font-inter), sans-serif;
   color: var(--hp-ink);
 }
 .heroStatus a {
@@ -1263,17 +1275,55 @@
   text-decoration-color: var(--hp-cu);
   text-underline-offset: 3px;
 }
+/* Status-Badge: Mono-Register wie die Kicker, gefüllt für „heute". */
 .heroState {
   flex: 0 0 auto;
-  font: 500 11px var(--font-inter), sans-serif;
+  font: 500 10px/1.2 var(--font-plex-mono), monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--hp-cu);
   white-space: nowrap;
-  transform: translateY(-1px);
+  border: 1px solid var(--hp-cu);
+  padding: 4px 8px 3px;
+  margin-top: 2px;
 }
-.heroState[data-early] {
+.heroState[data-available] {
+  background: var(--hp-btn);
+  border-color: var(--hp-btn);
+  color: var(--hp-btf);
+}
+/* Early & private: klar getrennt und dezenter — gestrichelt, ohne Karten-
+   körper, matte Tinte, kleinere Type. */
+.heroStatus li[data-early] {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
   color: var(--hp-mut);
+  font-size: 14px;
+  padding: 8px 14px;
+}
+.heroStatus li[data-early] .heroState {
+  color: var(--hp-mut);
+  border-style: dashed;
+  border-color: var(--hp-line);
+}
+.heroAudience {
+  font: 500 14px/1.55 var(--font-inter), sans-serif;
+  color: var(--hp-ink);
+  max-width: 52ch;
+  margin: 8px 0 0;
+}
+/* Schmale Screens: Badge über den Text stapeln, sonst bleibt für die
+   Beschreibung nur ein schmaler Streifen. */
+@media (max-width: 640px) {
+  .heroStatus li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .heroState {
+    margin-top: 0;
+  }
 }
 .cardStatus {
   font: 500 12px/1.5 var(--font-inter), sans-serif;
@@ -1998,4 +2048,80 @@ textarea.input {
   .writtenAcc {
     transition: none;
   }
+}
+
+/* ---------- Philosophy: die drei Phasen als Schiene ---------- */
+/* Verständnis-Diagramm zur Überschrift „Understand. Execute. Verify.":
+   drei Tafeln mit Verbindungspfeilen im Bleistift-Stil, jede Tafel nennt,
+   welche Produkte an dieser Phase arbeiten (Kompressionen der productTruth,
+   Compute ausdrücklich als in development markiert). Links bleiben in den
+   fünf Karten darunter; IDs und Reihenfolge der Sections sind unberührt. */
+.archRail {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 12px;
+  align-items: stretch;
+  margin-top: 44px;
+}
+.archPhase {
+  border: 1px solid var(--hp-line);
+  background: var(--hp-paper-alpha);
+  box-shadow: var(--hp-shadow-plate);
+  padding: 18px 20px 16px;
+}
+.archPhaseNum {
+  font: 500 11px/1 var(--font-plex-mono), monospace;
+  letter-spacing: 0.16em;
+  color: var(--hp-cu);
+  margin: 0 0 8px;
+}
+.archPhaseWord {
+  font: 500 24px/1.2 var(--font-newsreader), serif;
+  margin: 0 0 6px;
+}
+.archPhaseText {
+  color: var(--hp-mut);
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+.archPhaseProducts {
+  font: 500 11px/1.6 var(--font-inter), sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hp-cu);
+  border-top: 1px solid var(--hp-line);
+  padding-top: 10px;
+  margin: 0;
+}
+.archArrow {
+  color: var(--hp-pen);
+  width: 44px;
+  height: 24px;
+  align-self: center;
+  flex: none;
+  overflow: visible;
+}
+@media (max-width: 900px) {
+  .archRail {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .archArrow {
+    transform: rotate(90deg);
+    margin: -2px auto;
+  }
+}
+/* Phasen-Chip auf den fünf Architektur-Karten: nummeriert die Zuordnung
+   zur Schiene. Höhere Spezifität als .archItem p (margin/color-Erbe). */
+.archItem .archPhaseTag {
+  font: 500 10px/1.2 var(--font-plex-mono), monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hp-cu);
+  margin: 0 0 12px;
+}
+/* Compute-Karte: kleinerer Körper, gleiche Kontur — die Tafel fehlt,
+   der Text trägt die Karte (Status bleibt in Kupfer lesbar). */
+.card[data-dev] {
+  padding: clamp(16px, 2.2vw, 28px);
 }

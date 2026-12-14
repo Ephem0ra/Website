@@ -1,0 +1,253 @@
+/* ComputePlanningDialog — a sketched planning-dialog prototype for the
+   Compute product page. Static rendering only: it deliberately ships no
+   interaction, no state and no script, because the interaction does not
+   exist yet. It inherits the page's paper/ink tokens (--paper, --ink,
+   --accent, --rule, …) from .page in product-pages.module.css, so no
+   palette is duplicated here. */
+
+.section {
+  width: min(100% - 48px, 1360px);
+  margin-inline: auto;
+  padding: clamp(64px, 10vw, 126px) 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* Same drafting-margin close as the sibling sections: a short hairline with
+   a registration tick at its left end. */
+.section::after {
+  content: "";
+  display: block;
+  width: 76px;
+  height: 9px;
+  margin-top: clamp(28px, 4vw, 46px);
+  background:
+    linear-gradient(var(--accent-ink), var(--accent-ink)) left center / 1px 9px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) left center / 100% 1px no-repeat;
+}
+
+.intro { max-width: 760px; }
+
+.index {
+  margin: 0 0 16px;
+  color: var(--accent-ink);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* The one mandatory disclaimer, set like a rubber stamp in accent ink.
+   Rendered verbatim — no text-transform — so the wording stays exact. */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 20px;
+  padding: 7px 12px;
+  border: 1.5px dashed var(--accent-ink);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .03em;
+  line-height: 1.4;
+}
+
+.title {
+  margin: 0 0 18px;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  font-weight: 540;
+  line-height: .98;
+  letter-spacing: -.07em;
+  text-wrap: balance;
+  color: var(--carbon);
+}
+
+.lead {
+  max-width: 54ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* The dialog sheet: a raised paper plate, framed like the hero plate. */
+.sheet {
+  margin-top: 40px;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  box-shadow: 1.5px 1px 0 rgb(74 69 59 / .2), -.6px -.4px 0 rgb(74 69 59 / .11);
+}
+
+.sheetHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stampSmall {
+  flex: none;
+  padding: 5px 9px;
+  border: 1.5px dashed var(--accent-ink);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  text-transform: none;
+  letter-spacing: .03em;
+}
+
+.fields {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.field {
+  padding: 24px 18px;
+  border-bottom: 1px dashed rgb(10 12 15 / .25);
+}
+
+.field:last-child { border-bottom: 0; }
+
+.fieldHead {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.fieldIndex {
+  flex: none;
+  color: var(--accent-ink);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .1em;
+}
+
+.fieldLabel {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 570;
+  letter-spacing: -.045em;
+  color: var(--carbon);
+}
+
+.exampleTag {
+  flex: none;
+  margin-left: auto;
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* The two sides of one field: what a partner might describe, and what a
+   plan might show back. Input left in quoted Newsreader italic, response
+   right — the same serif the current-stage copy uses. */
+.fieldBody {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: 14px;
+}
+
+.side { margin: 0; min-width: 0; }
+
+.sideAnswer {
+  padding-left: clamp(20px, 3vw, 40px);
+  border-left: 1px dashed rgb(10 12 15 / .25);
+}
+
+.sideLabel {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.sideInput {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.sideOutput {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.sheetFoot {
+  margin: 0;
+  padding: 13px 18px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .04em;
+  line-height: 1.6;
+}
+
+/* Handwritten margin note, set in the page's own hand (Caveat) — the same
+   register as the why-now notes. Static, slightly tilted, no motion. */
+.marginNote {
+  max-width: 34ch;
+  margin: 26px 0 0;
+  rotate: -1.2deg;
+  color: var(--accent-ink);
+  font-family: var(--font-caveat), cursive;
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+@media (max-width: 760px) {
+  .section {
+    width: min(100% - 32px, 1360px);
+    padding: 54px 0;
+  }
+
+  .sheetHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .fieldHead { flex-wrap: wrap; }
+
+  .exampleTag { order: 3; margin-left: 0; }
+
+  .fieldBody {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .sideAnswer {
+    padding-left: 16px;
+  }
+}
