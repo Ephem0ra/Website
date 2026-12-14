@@ -39,8 +39,8 @@ function focusRouteTarget() {
 }
 
 /** usePathname() is basePath-free; location.pathname is not. Their difference
- *  is the deployed basePath ("/Website" in production builds, "" in dev),
- *  derived rather than hardcoded. */
+ *  is the deployed basePath (the SITE_BASE pathname in production builds,
+ *  "" for a domain-root site and in dev), derived rather than hardcoded. */
 function basePathFor(currentPath: string): string {
   const locationPath = tidy(window.location.pathname);
   const current = tidy(currentPath);
