@@ -63,26 +63,41 @@ function findCspMeta(html) {
 }
 
 function decodeEntities(value) {
-  return value
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#x27;/g, "'")
-    .replace(/&#39;/g, "'");
+  /* Ein einziger Pass über eine feste Tabelle: sequenzielle .replace-Aufrufe
+     dekodieren &amp;lt; doppelt (erst zu &lt;, dann zu <) — genau die
+     Double-Decoding-Falle, vor der CodeQL warnt. */
+  const named = {
+    "&amp;": "&",
+    "&lt;": "<",
+    "&gt;": ">",
+    "&quot;": '"',
+    "&apos;": "'",
+    "&#x27;": "'",
+    "&#39;": "'",
+  };
+  return value.replace(/&(?:amp|lt|gt|quot|apos|#x27|#39);/g, (m) => named[m]);
 }
 
 function encodePolicyForAttribute(value) {
-  return value.replace(/&/g, "&amp;").replace(/'/g, "&#x27;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  /* Alle fünf HTML-Attribut-Sonderzeichen, inklusive " — sonst bricht ein
+     Anführungszeichen im Policy-Text aus dem content="..."-Attribut aus. */
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/'/g, "&#x27;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 function inlineScriptHashes(html) {
   const hashes = [];
-  const scriptRegex = /<script\b([^>]*)>([\s\S]*?)<\/script>/g;
+  /* 'i'-Flag: <SCRIPT>-Varianten dürfen nicht unsichtbar an der Hash-Erfassung
+     vorbeirutschen (CodeQL bad-tag-filter). */
+  const scriptRegex = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
   let match;
   while ((match = scriptRegex.exec(html)) !== null) {
     const attrs = match[1];
-    if (/\bsrc\s*=/.test(attrs)) continue; // external script, governed by 'self'
+    if (/\bsrc\s*=/i.test(attrs)) continue; // external script, governed by 'self'
     const content = match[2];
     const digest = createHash("sha256").update(content, "utf8").digest("base64");
     hashes.push(`'sha256-${digest}'`);
