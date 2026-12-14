@@ -1238,6 +1238,50 @@
   max-width: 52ch;
   margin: 16px 0 0;
 }
+/* „Was gibt es konkret" — drei Zeilen mit Verfügbarkeits-Stand. Inhalt ist
+   eine Kompression der productTruth-Status; das Kupfer der Kicker markiert
+   das Heute, das Matte das Frühe. */
+.heroStatus {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--hp-line);
+  max-width: 56ch;
+}
+.heroStatus li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 9px 0 10px;
+  border-bottom: 1px solid var(--hp-line);
+  font: 400 16px/1.5 var(--font-inter), sans-serif;
+  color: var(--hp-ink);
+}
+.heroStatus a {
+  color: var(--hp-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--hp-cu);
+  text-underline-offset: 3px;
+}
+.heroState {
+  flex: 0 0 auto;
+  font: 500 11px var(--font-inter), sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hp-cu);
+  white-space: nowrap;
+  transform: translateY(-1px);
+}
+.heroState[data-early] {
+  color: var(--hp-mut);
+}
+.cardStatus {
+  font: 500 12px/1.5 var(--font-inter), sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--hp-cu);
+  margin: 0 0 6px;
+}
 
 /* ---------- contact: inquiry router ---------- */
 .inquiry {
