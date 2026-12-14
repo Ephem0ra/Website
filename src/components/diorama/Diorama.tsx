@@ -162,13 +162,15 @@ export default function Diorama() {
         <p className={styles.caption} role="note">{caption}</p>
       ) : null}
 
-      {/* Center play cue: at the start, and after the build finished (the
-           world stays built — the cue invites a replay). Pausing mid-way is
-           inspecting, not an invitation; the footer button keeps working. */}
+      {/* Center play cue: at the start, over the still-empty site. After the
+           build finished the world must stay unobstructed — the replay
+           invitation becomes a compact pill above the phase card instead of
+           a full-center panel. Pausing mid-way is inspecting, not an
+           invitation; the footer button keeps working. */}
       {!state.playing && ready && (state.t < 0.5 || state.t >= BUILD_SECONDS - 0.5) ? (
         <button
           type="button"
-          className={styles.playCue}
+          className={`${styles.playCue} ${state.t >= BUILD_SECONDS - 0.5 ? styles.playCueEnd : ""}`}
           onClick={() => engine.current?.setPlaying(true)}
         >
           <b aria-hidden="true">▶</b>
