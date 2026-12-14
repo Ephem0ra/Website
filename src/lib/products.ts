@@ -16,6 +16,9 @@ export interface ProductTruth {
   form: ProductForm;
   schemaType: ProductSchemaType;
   answer: string; // concise, answer-first description
+  /** Search-title phrase, always a strict compression of `answer` — never a
+      second source of claims. Empty/omitted falls back to `name`. */
+  seoTitle?: string;
   audience: string;
   status: string; // exact approved release/evidence status
   license: string; // reader-facing licensing statement
@@ -68,6 +71,7 @@ export const productTruth: ProductTruth[] = [
       "Build and test small apps with Forge",
       "Learning exercises for schools and universities",
     ],
+    seoTitle: "Skyline — software projects as explorable 3D cities",
     tagline: "Explore software as a city. Learn by building in Forge.",
     bullets: [
       "See how a project is laid out",
@@ -103,6 +107,7 @@ export const productTruth: ProductTruth[] = [
       "Optional Ed25519-signed execution reports",
       "Built-in MCP connector",
     ],
+    seoTitle: "Cell — run WASM code with clear limits",
     tagline: "Run WASM code with clear limits.",
     bullets: [
       "Choose what each run can access",
@@ -206,6 +211,7 @@ ephemora-cell --help`,
       "Guarded execution with explicit limits",
       "Signed, checkable evidence records",
     ],
+    seoTitle: "Ephemora Enterprise — governance for sensitive work",
     tagline: "Set the terms for sensitive work, together.",
     bullets: [
       "Start with a real workload and its needs",
@@ -244,6 +250,7 @@ ephemora-cell --help`,
       "Signed, hash-chained receipts for successful runs",
       "Local Qiskit Aer simulator backend",
     ],
+    seoTitle: "QuBurn — approval tickets for quantum jobs",
     tagline: "Give quantum jobs a clear approval and run record.",
     bullets: [
       "Approve a job before it is sent to run",
@@ -281,6 +288,7 @@ ephemora-cell --help`,
       "Help shape how resources are selected and released",
       "Work directly with the team as a design partner",
     ],
+    seoTitle: "Compute — request computing resources per job",
     tagline: "Describe the work. Help shape how it gets done.",
     bullets: [
       "Bring a real workload into the design process",
