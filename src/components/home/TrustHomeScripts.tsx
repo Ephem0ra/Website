@@ -1173,19 +1173,23 @@ export default function TrustHomeScripts() {
 
       /* ---------------- Freihand-Zeichnen ----------------
          Nach ~2.5s Stillstand lädt eine handschriftliche Einladung (DOM,
-         pointer-events:none, in Cursor-Nähe), die auch das Wie nennt —
-         Maus: press and drag, Touch: draw with a finger — press and drag.
-         Mausdruck +
-         Ziehen zeichnet 1:1 an der Cursorposition aufs Papier (Canvas-
-         Ebene, dokumentverankert — der Strich bleibt am Blatt). Scrollen
-         blendet die Zeichnung weich aus und die Einladung armiert sich
-         nach neuerlicher Stillstandszeit neu. Touch zeichnet mit Tipp +
-         Ziehen, bis der Browser die Geste als Scroll übernimmt (pointer-
-         cancel beendet den Strich) — das native Scrollverhalten bleibt
-         unangetastet. Auch im LOW-Modus aktiv (Tinte ist billig, anders
-         als Falten und Staub); Reduced Motion bekommt nichts davon (D10).
-         Interaktive Elemente zeichnen nie; Klicks auf Content gehen normal
-         durch. */
+         in Cursor-Nähe), die auch das Wie nennt.
+         Maus: press and drag zeichnet 1:1 an der Cursorposition aufs
+         Papier (Canvas-Ebene, dokumentverankert — der Strich bleibt am
+         Blatt). Scrollen blendet die Zeichnung weich aus und die
+         Einladung armiert sich nach neuerlicher Stillstandszeit neu.
+         Touch: der Browser übergibt jede Wisch-Geste an das Scrollen
+         (pointercancel nach wenigen Pixeln) — Freihand „neben dem
+         Scrollen" ist auf echten Geräten nicht zu haben. Deshalb läuft
+         Touch über den Pen-Modus: die Einladung ist ein Button
+         („tap here, then draw with a finger"), ihr Tipp sperrt das
+         Scrollen (html[data-pen]) und der Finger zeichnet 1:1, Strich um
+         Strich, bis der „done"-Chip (oder Escape/Blur) den Modus beendet.
+         Außerhalb des Modus bleibt jede Berührung natives Scrollen —
+         keine Fragment-Striche mehr. Auch im LOW-Modus aktiv (Tinte ist
+         billig, anders als Falten und Staub); Reduced Motion bekommt
+         nichts davon (D10). Interaktive Elemente zeichnen nie; Klicks auf
+         Content gehen normal durch. */
       const canInk = () => !motionReduce() && stage !== null;
       const INK_IDLE_MS = 2500;
       let idleTimer = 0;
@@ -1200,9 +1204,24 @@ export default function TrustHomeScripts() {
          390 px in eine Zeile passt; einmal beim Mount gelesen, ein Gerät
          wird unterwegs kein Mausgerät. */
       const touchInk = matchMedia("(pointer: coarse)").matches;
+      /* Touch drückt die Geste dem Scrollen ab: sobald der Browser eine
+         Wisch-Absicht erkennt, kommt pointercancel und der Strich bricht
+         nach wenigen Pixeln ab (auf echten Geräten die Regel, nicht die
+         Ausnahme). Deshalb zeichnet Touch nur im Pen-Modus: die Einladung
+         ist ein Button, ihr Tipp sperrt das Scrollen (data-pen) und der
+         Finger zeichnet 1:1, mehrere Striche, bis „done" den Modus beendet.
+         Außerhalb des Modus bleibt jede Berührung natives Scrollen. */
       invite.textContent = touchInk
-        ? "draw with a finger — press and drag"
+        ? "tap here, then draw with a finger"
         : "draw something, or write something? press and drag";
+      if (touchInk) {
+        /* Der Tipp ist der einzige Weg in den Modus — also ein echtes
+           Steuerelement (Role/Fokus/Label), kein aria-versteckter Dekor. */
+        invite.removeAttribute("aria-hidden");
+        invite.setAttribute("role", "button");
+        invite.setAttribute("tabindex", "0");
+        invite.setAttribute("aria-label", "Enter drawing mode: the page pauses scrolling and you draw with a finger");
+      }
       document.body.appendChild(invite);
       const hideInvite = () => {
         if (invite.hasAttribute("data-on")) invite.removeAttribute("data-on");
@@ -1250,7 +1269,7 @@ export default function TrustHomeScripts() {
       };
       const showInvite = () => {
         idleTimer = 0;
-        if (!canInk() || inkDrawing || editableActive()) return;
+        if (!canInk() || inkDrawing || editableActive() || penMode) return;
         /* F-A: freien Randplatz suchen statt fester Bildmitte — die alte
            Position (vh 0.62 ohne Hand) saß mitten im Hero-Absatz. Breite
            UND Höhe messen (der Satz ist auf dem Handy zweizeilig). */
@@ -1279,12 +1298,63 @@ export default function TrustHomeScripts() {
            würde die Einladung nach dem ersten Tipp nie wiederkommen. */
         armIdle();
       };
+      /* -------- Pen-Modus (nur Touch) --------
+         Ein Tipp auf die Einladung macht die Seite zur Zeichenfläche:
+         data-pen sperrt das Scrollen (CSS: overflow + touch-action), der
+         Finger zeichnet 1:1, Strich um Strich. Beendet wird über den
+         „done"-Chip, Escape oder Fenster-Blur — danach armiert sich die
+         Einladung wie gewohnt neu. Maus-Geräte sehen davon nichts. */
+      let penMode = false;
+      const penDone = touchInk ? document.createElement("button") : null;
+      if (penDone) {
+        penDone.type = "button";
+        penDone.className = styles.inkDone;
+        penDone.textContent = "drawing — tap to finish";
+        document.body.appendChild(penDone);
+      }
+      const enterPen = () => {
+        if (penMode || !canInk() || inkDrawing) return;
+        penMode = true;
+        if (idleTimer) {
+          clearTimeout(idleTimer);
+          idleTimer = 0;
+        }
+        hideInvite();
+        document.documentElement.setAttribute("data-pen", "");
+        /* Scroll-Fade sofort abschließen: beginInk verweigert sonst still
+           für 850 ms — genau dann tippt ein Nutzer „zeichnen" nach dem
+           Anscrollen, und der erste Strich wäre unsichtbar. */
+        stage?.resetInk();
+        penDone?.setAttribute("data-on", "true");
+      };
+      const exitPen = () => {
+        if (!penMode) return;
+        penMode = false;
+        document.documentElement.removeAttribute("data-pen");
+        penDone?.removeAttribute("data-on");
+        endStroke();
+        armIdle();
+      };
+      if (penDone) penDone.addEventListener("click", exitPen);
+      const onInviteActivate = (e: Event) => {
+        e.preventDefault();
+        enterPen();
+      };
+      if (touchInk) {
+        invite.addEventListener("click", onInviteActivate);
+        invite.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") onInviteActivate(e);
+        });
+      }
       const inkTargetOk = (t: EventTarget | null) =>
         t instanceof Element &&
         !t.closest("a, button, input, textarea, select, label, summary, [contenteditable='true'], [role='button']");
       const onInkDown = (e: PointerEvent) => {
         if (!canInk() || inkDrawing) return;
         if (e.pointerType === "mouse" && e.button !== 0) return;
+        /* Touch zeichnet nur im Pen-Modus; sonst bleibt die Berührung
+           vollständig beim nativen Scrollen (keine Fragment-Striche mehr). */
+        if (e.pointerType !== "mouse" && !penMode) return;
         if (!inkTargetOk(e.target)) return;
         inkDrawing = true;
         hideInvite();
@@ -1294,7 +1364,10 @@ export default function TrustHomeScripts() {
         }
         /* Auswahl-Segen aus, Fadenkreuz an — nur solange gezeichnet wird. */
         document.documentElement.setAttribute("data-inking", "");
-        if (e.pointerType === "mouse") e.preventDefault();
+        /* preventDefault: Maus (Textauswahl-Drag) und Pen-Modus (Touch —
+           unterdrückt Kompatibilitäts-Maus-Events; das Scrollen selbst ist
+           über data-pen CSS gesperrt). */
+        if (e.pointerType === "mouse" || penMode) e.preventDefault();
         /* Auch der bloße Tipp setzt die Hand-Verankerung — sonst kehrt die
            Einladung nach einem Touch-Tipp in der Bildmitte statt neben dem
            Punkt wieder (Touch feuert kein pointermove nach). */
@@ -1316,19 +1389,25 @@ export default function TrustHomeScripts() {
       };
       const onInkScroll = () => {
         hideInvite();
+        /* Pen-Modus scrollt nicht (data-pen); ein vereinzelt durchsackendes
+           Scroll-Event (iOS Rubber-Band) darf die frische Zeichnung nicht
+           ausblenden. */
+        if (penMode) return;
         armIdle();
         /* Scrollen während eines Strichs beendet ihn — die Zeichnung bleibt
            als Fragment stehen und blendet aus, statt am Papier zu kleben. */
         endStroke();
         stage?.fadeInk();
       };
-      const onInkKey = () => {
+      const onInkKey = (e: KeyboardEvent) => {
+        if (e.key === "Escape") exitPen();
         hideInvite();
         armIdle();
       };
       const onInkBlur = () => {
         hideInvite();
         endStroke();
+        exitPen();
       };
       addEventListener("pointerdown", onInkDown);
       addEventListener("pointermove", onInkMove, { passive: true });
@@ -1350,7 +1429,9 @@ export default function TrustHomeScripts() {
         removeEventListener("keydown", onInkKey);
         removeEventListener("blur", onInkBlur);
         document.documentElement.removeAttribute("data-inking");
+        document.documentElement.removeAttribute("data-pen");
         invite.remove();
+        penDone?.remove();
       });
       /* The shared resize listener above refreshes the cached range first, so
          onScroll here re-reads the target against the new document height. */

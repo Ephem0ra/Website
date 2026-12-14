@@ -717,6 +717,19 @@ export class FoldStage {
     if (this.inkStrokes.length && this.inkFadeT0 < 0) this.inkFadeT0 = performance.now();
   }
 
+  /** Pen-Modus-Betritt (Touch): einen laufenden Scroll-Fade sofort
+      abschließen statt 850 ms warten — beginInk verweigert sonst still,
+      und genau in dem Fenster tippt ein Nutzer „zeichnen" nach dem
+      Anscrollen. Räumt die Ebene synchron (der Fade sah man ohnehin
+      nur als Rest-Alpha). */
+  resetInk() {
+    if (this.inkStrokes.length || this.inkFadeT0 >= 0) {
+      this.inkStrokes.length = 0;
+      this.inkFadeT0 = -1;
+      this.inkDirty = true;
+    }
+  }
+
   /* Adaptive Auflösung (EMA über die Renderzeit, mit Hysterese): Drop bei
      anhaltend > 9 ms (ein 60-Hz-Frame hat 16,7 — der Canvas darf keine
      halbe Frame fressen), Rückkehr erst unter 3,5 ms über 300 Frames, damit
