@@ -162,7 +162,7 @@ export default function HomePage() {
       <div id="mapInk" className={styles.mapInkLayer} aria-hidden="true" />
       <div id="foldStamps" aria-hidden="true" />
       <p className={styles.srOnly}>
-        Background figure. The homepage is drawn as a folded field map. A canvas layer renders the paper, its creases and its shading at every fold, City, Cell, Qubit, Enterprise and Compute, each revealed as its fold opens, with graphite dust at every crease. The pencil schematic of a dilution cryostat is drawn in five phases, from construction through structure, components and annotation to evidence.
+        Background figure. The homepage is drawn as a folded field map. A canvas layer renders the paper, its creases and its shading at every fold, City, Cell, QuBurn, Enterprise and Compute, each revealed as its fold opens, with graphite dust at every crease. The pencil schematic of a dilution cryostat is drawn in five phases, from construction through structure, components and annotation to evidence.
       </p>
       <p id="ph" className={styles.phaseNote} aria-hidden="true" />
 
@@ -274,7 +274,7 @@ export default function HomePage() {
           <div className={styles.wrap}>
             <p className={styles.kicker}>One architecture</p>
             <h2 className={styles.heading}>Understand. Execute. Verify.</h2>
-            <p className={styles.lead}>Every product serves one of the three jobs. Every run stays bounded and every outcome can be checked.</p>
+            <p className={styles.lead}>Every product serves one of the three jobs. When code runs, it runs within chosen limits; when a run leaves a record, that record stays traceable.</p>
             {/* Die drei Phasen als Schiene mit Verbindungslinie: der Besucher
                 sieht sofort, wer was beiträgt und wie der Lauf fließt — vom
                 Lesen des Codes über den begrenzten Lauf zum geprüften Record.
