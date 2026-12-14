@@ -128,7 +128,15 @@ export default function IntroBurn() {
     };
   }, []);
 
-  const skip = () => handleRef.current?.skip();
+  const skip = () => {
+    handleRef.current?.skip();
+    /* Das Overlay unmountet (gone → null): der Skip-Button fällt aus dem DOM
+       und der Fokus würde auf <body> fallen. Fokus stattdessen auf das
+       Haupt-Landmark setzen (tabIndex={-1} an <main id="main">). */
+    requestAnimationFrame(() => {
+      document.getElementById("main")?.focus({ preventScroll: true });
+    });
+  };
 
   if (gone) return null;
 

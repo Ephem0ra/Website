@@ -667,6 +667,11 @@
   .header:not([data-menu="open"]) .nav {
     display: none;
   }
+  /* Tap-Targets: Menü-Links im aufgeklappten Dropdown auf ≥44px Höhe,
+     damit die primäre Navigation per Daumen sicher treffbar ist. */
+  .header[data-menu="open"] .nav a {
+    padding: 11px 2px;
+  }
 }
 
 @media (max-width: 640px) {

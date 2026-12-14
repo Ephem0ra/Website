@@ -187,7 +187,7 @@ export default function HomePage() {
         <i id="pg" className={styles.progress} aria-hidden="true" />
       </header>
 
-      <main id="main" className={styles.main}>
+      <main id="main" className={styles.main} tabIndex={-1}>
         <section id="top" className={styles.hero}>
           <div className={styles.wrap}>
             <div className={styles.heroBox}>
