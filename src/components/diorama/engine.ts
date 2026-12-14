@@ -2,10 +2,10 @@
    day/night cycles, the master clock and the render loop.
 
    Everything the worlds animate is a function of build time t; the engine
-   owns only the master clock (build → hold → rewind → loop) and derives
-   t from it. The clock starts PAUSED — the viewer scrubs the timeline or
-   presses play; the camera stays fully live and independent (spec
-   section 5/7).
+   owns only the master clock (build → end, no loop — the finished state
+   holds) and derives t from it. The clock starts PAUSED — the viewer
+   scrubs the timeline or presses play; the camera stays fully live and
+   independent (spec section 5/7).
 
    Performance guards: adaptive device pixel ratio (house pattern from
    foldStage), bloom + shadows on desktop only, automatic quality fallback
@@ -40,7 +40,6 @@ import { buildQLab } from "./worldQLab";
 import { CameraRig, PRESETS, type Preset } from "./cameraRig";
 import {
   BUILD_SECONDS,
-  MASTER_SECONDS,
   dayAt,
   masterToBuild,
   phaseAt,
@@ -61,14 +60,23 @@ export interface EngineOpts {
   reduced: boolean;
 }
 
+export interface PickInfo {
+  title: string;
+  body: string;
+  task?: string;
+  relates?: string;
+}
+
 export interface Engine {
   setPlaying(playing: boolean): void;
   isPlaying(): boolean;
   seek(t: number): void;
   restart(): void;
   setPreset(id: Preset["id"]): void;
+  /* Button zoom (no wheel needed — touch/trackpad fallback). */
+  zoomBy(factor: number): void;
   onState(cb: (s: EngineState) => void): void;
-  onPick(cb: (info: { title: string; body: string } | null) => void): void;
+  onPick(cb: (info: PickInfo | null) => void): void;
   stats(): { calls: number; dpr: number; fps: number; t: number };
   dispose(): void;
 }
@@ -173,7 +181,7 @@ export function createEngine(container: HTMLElement, opts: EngineOpts): Engine {
   }
 
   /* ---------- camera rig ---------- */
-  const rig = new CameraRig(camera, renderer.domElement, renderer, { reduced });
+  const rig = new CameraRig(camera, renderer.domElement, renderer);
   rig.setPickRoot(root);
 
   /* ---------- master clock ---------- */
@@ -186,13 +194,13 @@ export function createEngine(container: HTMLElement, opts: EngineOpts): Engine {
   let frameMsEma = 12;
   let frameCalls = 0;
   let stateCb: ((s: EngineState) => void) | null = null;
-  let pickCb: ((info: { title: string; body: string } | null) => void) | null = null;
+  let pickCb: ((info: PickInfo | null) => void) | null = null;
   let lastStateSent = "";
   let framesAtDpr = 0;
 
   rig.onPick = (obj) => {
     if (!obj) { pickCb?.(null); return; }
-    const info = obj.userData.info as { title: string; body: string } | undefined;
+    const info = obj.userData.info as PickInfo | undefined;
     pickCb?.(info ?? null);
   };
 
@@ -202,8 +210,15 @@ export function createEngine(container: HTMLElement, opts: EngineOpts): Engine {
     lastNow = nowMs;
     const tNow = nowMs / 1000;
 
-    /* Master clock: build → hold → rewind → loop. */
-    if (playing) masterT = (masterT + dt) % MASTER_SECONDS;
+    /* Master clock: build → stop. The finished ecosystem stays on screen —
+       no hold-and-rewind tail, no loop back to the empty site. */
+    if (playing) {
+      masterT += dt;
+      if (masterT >= BUILD_SECONDS) {
+        masterT = BUILD_SECONDS;
+        playing = false; /* built — holds until the viewer replays */
+      }
+    }
     const { t, mode } = masterToBuild(masterT);
 
     /* Day/night lighting: the sun orbits, elevation follows the cycle. */
@@ -279,7 +294,11 @@ export function createEngine(container: HTMLElement, opts: EngineOpts): Engine {
 
   /* ---------- public API ---------- */
   return {
-    setPlaying(p: boolean) { playing = p; },
+    setPlaying(p: boolean) {
+      playing = p;
+      /* ▶ am Ende des Baus = neue Vorführung von vorn, kein Stillstand. */
+      if (p && masterT >= BUILD_SECONDS - 1e-6) masterT = 0;
+    },
     isPlaying: () => playing,
     seek(t: number) { masterT = Math.max(0, Math.min(BUILD_SECONDS, t)); },
     restart() { masterT = 0; playing = true; },
@@ -287,6 +306,7 @@ export function createEngine(container: HTMLElement, opts: EngineOpts): Engine {
       const p = PRESETS.find((x) => x.id === id);
       if (p) rig.goTo(p);
     },
+    zoomBy(factor: number) { rig.zoomBy(factor); },
     onState(cb) { stateCb = cb; },
     onPick(cb) { pickCb = cb; },
     stats() {

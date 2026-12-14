@@ -67,7 +67,12 @@ export interface World {
 export interface InfoEntry {
   id: string;
   title: string;
+  /* WHAT IT IS: what the visitor is looking at. */
   body: string;
+  /* WHAT IT DOES: the element's job, one or two plain sentences. */
+  task?: string;
+  /* HOW IT CONNECTS: relation to the other components. */
+  relates?: string;
 }
 
 /* Deterministic 32-bit hash → [0,1). Same seed, same value, forever. */

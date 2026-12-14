@@ -109,7 +109,9 @@ export function buildQLab(): World {
   group.userData.info = {
     id: "qlab",
     title: "Q-LAB — The Birth of a Quantum Computer",
-    body: "A quantum research site in eleven phases: chip fabrication, the dilution refrigerator, cryogenic cooling to millikelvin temperatures, microwave control electronics and the first measured readouts.",
+    body: "A separate exhibit beside the AI campus — its own technological area, not a stage of the AI. A complete quantum laboratory that builds its own machine in eleven phases, on its own floating island.",
+    task: "Builds and runs a quantum computer: fabricate the chip, cool it to millikelvin temperatures, control the qubits, read out the first results.",
+    relates: "Develops in parallel to the AI campus — never as one of its stages. The only (experimental) link is the hybrid bridge between the islands.",
   } satisfies InfoEntry;
   const parts = scene.parts as Record<string, Group | undefined>;
   const setInfo = (g: Group | undefined, info: InfoEntry) => {
@@ -118,32 +120,44 @@ export function buildQLab(): World {
   setInfo(parts.fridge, {
     id: "fridge",
     title: "Dilution Refrigerator",
-    body: "A helium-3/helium-4 mixture cools the quantum processor stage by stage to millikelvin temperatures — colder than deep space — so superconducting qubits can hold their quantum states.",
+    body: "A helium-3/helium-4 mixture cools the quantum processor stage by stage to millikelvin temperatures — colder than deep space.",
+    task: "Holds the qubits at ~15 millikelvin, the only way superconducting quantum states survive.",
+    relates: "The heart of Q-LAB: the chip from the fabrication bay is mounted here, driven by the control electronics racks.",
   });
   setInfo(parts.fab, {
     id: "fab",
     title: "Chip Fabrication",
-    body: "The quantum processor is patterned on site, then carried across the lab to the cold-stage mount of the refrigerator.",
+    body: "A cleanroom bay where the quantum processor is patterned on site.",
+    task: "Manufactures the quantum chip, then carries it across the lab to the cold stage of the refrigerator.",
+    relates: "Supplies the processor for the dilution refrigerator; its pulses are tuned by the control electronics.",
   });
   setInfo(parts.quantum, {
     id: "quantum",
     title: "Quantum Processor",
     body: "Superconducting qubits addressed through microwave control lines. The probability visualizations stand for superposition and entanglement — not literal objects.",
+    task: "Runs the actual quantum computation — a fundamentally different kind of computing from the AI campus next door.",
+    relates: "Sits at the coldest point of the refrigerator; controlled and read out by the electronics racks and the classical hybrid link.",
   });
   setInfo(parts.racks, {
     id: "racks",
     title: "Control Electronics",
-    body: "Racks of signal generators and measurement electronics drive the qubits and record the readout — every quantum experiment leans on classical hardware.",
+    body: "Racks of signal generators and measurement electronics — every quantum experiment leans on classical hardware.",
+    task: "Generates the microwave pulses that drive the qubits and records their readout.",
+    relates: "Commands the processor in the refrigerator; supervised from operations, fed by the classical compute racks.",
   });
   setInfo(parts.hpc, {
     id: "hpc",
     title: "Classical Compute & Hybrid Link",
-    body: "Classical computers compile quantum programs, calibrate pulses and decode results. A hybrid data link ties the lab to conventional infrastructure — complement, not replacement.",
+    body: "Classical computers compile quantum programs, calibrate pulses and decode results — complement, not replacement.",
+    task: "Does the classical half of every quantum run: compile, calibrate, decode.",
+    relates: "Tied to the qubits through the control racks — and, experimentally, to the AI campus through the hybrid bridge.",
   });
   setInfo(parts.operations, {
     id: "operations",
     title: "Operations",
-    body: "Scientists supervise calibration sweeps, gate sequences and measurement runs while the laboratory holds temperature.",
+    body: "Scientists supervise calibration sweeps, gate sequences and measurement runs.",
+    task: "Runs the laboratory: keeps it at temperature, sequences the experiments, watches every measurement.",
+    relates: "Supervises fabrication, refrigerator and control racks — the human oversight of the whole Q-LAB flow.",
   });
 
   const pickables: Object3D[] = [group];

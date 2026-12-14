@@ -128,27 +128,37 @@ export function buildAIWorld(): World {
     {
       id: "data-center",
       title: "AI Data Center",
-      body: "Server halls with glass inspection fronts: ~500 GPU racks in cold-aisle rows, LED activity per machine, rooftop HVAC and a monitoring mast. The building is deliberately readable — compute made architectural.",
+      body: "Server halls with glass inspection fronts: ~500 GPU racks in cold-aisle rows, LED activity per machine, rooftop HVAC and a monitoring mast. Compute made architectural.",
+      task: "Houses the GPU racks that train and run the AI — the compute heart of the campus.",
+      relates: "Powered by the substation, cooled by the cooling plant; the racks below build the neural network floating above the roofs.",
     },
     {
       id: "cooling",
       title: "Cooling Plant",
-      body: "Three cooling towers and four CRAC units feed the halls through coolant runs. Fans spin up as the racks come online — a data center is, before all else, a thermodynamic machine.",
+      body: "Three cooling towers and four CRAC units feed the halls through coolant runs — a data center is, before all else, a thermodynamic machine.",
+      task: "Carries away the heat of the racks. The fans spin up as the machines come online — compute only keeps running if cooling keeps running.",
+      relates: "Serves the data center halls next door; powered through the substation.",
     },
     {
       id: "substation",
       title: "Power Substation",
-      body: "A lattice feed pylon with catenary lines, a transformer yard of four units, an MV switchgear annex and a cable trench into the halls. AI compute is an energy story: this small yard is what makes every flickering rack possible.",
+      body: "A lattice feed pylon with catenary lines, a transformer yard of four units, an MV switchgear annex and a cable trench into the halls.",
+      task: "Converts grid power and distributes it to every hall, rack and cooling unit — AI compute is an energy story.",
+      relates: "Feeds the data center and the cooling plant; without this small yard every flickering rack would go dark.",
     },
     {
       id: "agv",
       title: "Autonomous Site",
-      body: "AGV units patrol a supply loop while the construction crew works the aisles. During installation the site largely runs itself.",
+      body: "AGV units patrol a supply loop while the construction crew works the aisles.",
+      task: "Keeps the site supplied during installation: AGVs move material, the crew finishes the racks.",
+      relates: "Active while the compute deployment phase installs the machines; the finished campus runs itself.",
     },
     {
       id: "hub",
       title: "Data Exchange Hub",
-      body: "The spine where everything meets: fiber trasses from every hall terminate here, data streams flow through, and from here the trained model reaches the deployment terminals on the platform edge.",
+      body: "The spine where everything meets: fiber trasses from every hall terminate here, and data streams flow through the exchange.",
+      task: "Routes training data into the campus and the finished model out to the edge.",
+      relates: "Connects the halls to the neural network above and, at deployment, to the terminals on the platform edge.",
     },
   ];
 

@@ -143,7 +143,9 @@ export function buildPlatform(): World {
   const info: InfoEntry = {
     id: "platform",
     title: "The Cutaway Platform",
-    body: "A floating museum base in three strata: dressed working surface, a technical underground layer with power and fiber conduits, and a polished foundation slab. Every structure on it is anchored to real foundations — nothing floats except the platform itself.",
+    body: "A floating museum base in three strata: dressed working surface, a technical underground layer with power and fiber conduits, and a polished foundation slab.",
+    task: "Carries every building, road and cable of the AI campus — the stage the whole time-lapse plays on.",
+    relates: "Everything stands on it: data center, cooling, power, the fiber spine and the edge terminals.",
   };
   base.userData.info = info;
   pickables.push(base);

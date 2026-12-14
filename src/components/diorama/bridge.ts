@@ -145,7 +145,9 @@ export function buildBridge(): World {
   const info: InfoEntry = {
     id: "bridge",
     title: "The Hybrid Bridge",
-    body: "A raised conduit where classical AI infrastructure and the quantum laboratory exchange work. Cyan packets flow machine-regular one way; shimmering qubit states wander back — two computational languages meeting. A research direction, not a finished technology.",
+    body: "A raised conduit between the two islands. Cyan packets flow machine-regular one way; shimmering qubit states wander back — two computational languages meeting.",
+    task: "Exchanges work between the two exhibits: classical AI compute on one side, quantum states on the other.",
+    relates: "The only connection between the AI campus and Q-LAB — a research direction, not a finished technology.",
   };
   group.userData.info = info;
   pickables.push(group);

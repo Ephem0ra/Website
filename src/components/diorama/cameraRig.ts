@@ -4,7 +4,9 @@
    - Double-click / double-tap: smooth focus on the picked object
    - Four cinematic presets — OVERVIEW, AI WORLD, QUANTUM WORLD, CENTER —
      always interruptible by manual input
-   - Idle auto-orbit after 5 s, slow and elegant; any input stops it
+   - No automatic motion: the camera never orbits, drifts or swings on its
+     own (the build must play from one fixed, framed viewpoint); only the
+     viewer's hand moves it
    - Framing guard: target clamped to the platform, distance clamped so the
      camera cannot clip through the diorama */
 
@@ -65,9 +67,6 @@ export class CameraRig {
     start: number; dur: number;
   } | null = null;
   private clockNow = 0;
-  private idleAt = 0;
-  private autoRotate = false;
-  private reduced: boolean;
   private raycaster = new Raycaster();
   private downXY: Vector2 = new Vector2(-1, -1);
   private moved = 0;
@@ -84,10 +83,8 @@ export class CameraRig {
     camera: Camera,
     dom: HTMLElement,
     private renderer: WebGLRenderer,
-    opts: { reduced: boolean },
   ) {
     this.camera = camera;
-    this.reduced = opts.reduced;
     /* Layer 1 carries the Q-LAB miniature — picks must reach it. */
     this.raycaster.layers.enable(1);
     this.controls = new OrbitControls(camera, dom);
@@ -99,7 +96,8 @@ export class CameraRig {
     this.controls.maxDistance = 520;
     this.controls.maxPolarAngle = 1.46; /* just above the horizon */
     this.controls.minPolarAngle = 0.12;
-    this.controls.autoRotateSpeed = 0.4; /* very slow, elegant */
+    /* No auto-orbit, ever: the camera holds the authored viewpoint until the
+       viewer moves it (the previous 5 s idle orbit made the build drift). */
     /* Boot framing = the overview preset (same target, so the first resize
        only has to fit the distance). */
     this.controls.target.set(...PRESETS[0].target);
@@ -108,11 +106,10 @@ export class CameraRig {
     dom.addEventListener("pointerdown", this.onDown);
     dom.addEventListener("pointerup", this.onUp);
     dom.addEventListener("dblclick", this.onDbl);
-    /* Any interaction resets the idle timer and kills the tween/auto-orbit. */
+    /* Any interaction kills the tween so the viewer has the camera. */
     for (const ev of ["pointerdown", "wheel", "touchstart"] as const) {
       dom.addEventListener(ev, this.onInteract, { passive: true });
     }
-    this.idleAt = performance.now();
   }
 
   /* ---------- public API ---------- */
@@ -127,13 +124,6 @@ export class CameraRig {
       this.controls.target.lerpVectors(this.tween.fromTgt, this.tween.toTgt, e);
       if (u >= 1) this.tween = null;
     }
-    /* Idle auto-orbit: resume 5 s after the last input (never on reduce). */
-    const idle = performance.now() - this.idleAt > 5000;
-    const wantAuto = idle && !this.tween && !this.reduced;
-    if (wantAuto !== this.autoRotate) {
-      this.autoRotate = wantAuto;
-      this.controls.autoRotate = wantAuto;
-    }
     /* Framing guard: keep the target inside the diorama's volume. */
     this.controls.target.clamp(BOUNDS.min, BOUNDS.max);
     this.controls.update();
@@ -142,6 +132,18 @@ export class CameraRig {
 
   goTo(preset: Preset): void {
     this.startTween(this.fittedPos(preset), new Vector3(...preset.target), 1700);
+  }
+
+  /* Button zoom (mobile has no wheel): dolly along the view direction,
+     clamped to the same distance bounds as the wheel. Kills any tween. */
+  zoomBy(factor: number): void {
+    this.tween = null;
+    const dir = this.camera.position.clone().sub(this.controls.target);
+    const len = Math.min(
+      Math.max(dir.length() * factor, this.controls.minDistance),
+      this.controls.maxDistance,
+    );
+    this.camera.position.copy(this.controls.target).add(dir.normalize().multiplyScalar(len));
   }
 
   /* One-shot boot framing: the engine calls this from its first resize, when
@@ -185,10 +187,6 @@ export class CameraRig {
     this.startTween(pos, target, 1200);
   }
 
-  resetIdle(): void {
-    this.idleAt = performance.now();
-  }
-
   dispose(dom: HTMLElement): void {
     dom.removeEventListener("pointerdown", this.onDown);
     dom.removeEventListener("pointerup", this.onUp);
@@ -213,10 +211,7 @@ export class CameraRig {
   }
 
   private onInteract = (): void => {
-    this.idleAt = performance.now();
     this.tween = null;
-    this.controls.autoRotate = false;
-    this.autoRotate = false;
   };
 
   private onDown = (e: PointerEvent): void => {
