@@ -377,7 +377,7 @@ export default function HomePage() {
               <div className={styles.contactIntro}>
                 <p className={styles.kicker}>Ephemora</p>
                 <h2 className={styles.heading}>Build trust into the execution layer.</h2>
-                <p className={styles.lead}>Controlled software execution and signed, checkable evidence for quantum workloads. Tell us which of the two you came for.</p>
+                <p className={styles.lead}>Controlled software execution with optional signed run reports. Traceable approval and outcome records for delegated quantum jobs. Tell us which of the two you came for.</p>
                 <p className={styles.contactNote}>Talk with us about a product, a technical partnership, an evaluation, a pilot, or a strategic opportunity.</p>
               </div>
               {/* The main drawing, re-featured prominently as the closing piece. */}

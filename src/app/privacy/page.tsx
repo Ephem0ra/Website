@@ -107,11 +107,11 @@ export default function PrivacyPage() {
         <div className={styles.privacyList}>
           <div className={styles.privacyItem}>
             <h3>Runs in your browser</h3>
-            <p>Rendering, vehicle movement and ball interactions run locally on your device. The optional playground has no account, multiplayer session, leaderboard or server-side game state.</p>
+            <p>The playground is a 3D diorama rendered by your browser&apos;s WebGL. Camera movement, object selection with its info panels, and the 180-day construction timeline run entirely on your device. The optional playground has no account, no multiplayer session and no server-side state.</p>
           </div>
           <div className={styles.privacyItem}>
-            <h3>No gameplay upload</h3>
-            <p>The website does not upload routes, positions, lap times, screenshots or other gameplay data to EPHEMØRA. Refreshing or leaving the page discards the current simulation state.</p>
+            <h3>Nothing is uploaded</h3>
+            <p>The website does not upload camera positions, timeline positions, selections, screenshots or any other interaction data to EPHEMØRA. The playground makes no network requests while it runs and stores nothing on your device; refreshing or leaving the page discards everything you moved or set.</p>
           </div>
         </div>
       </RecordSection>
