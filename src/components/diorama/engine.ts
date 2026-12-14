@@ -79,7 +79,7 @@ export interface Engine {
   orbitBy(dAzimuth: number, dPolar: number): void;
   onState(cb: (s: EngineState) => void): void;
   onPick(cb: (info: PickInfo | null) => void): void;
-  stats(): { calls: number; dpr: number; fps: number; t: number };
+  stats(): { calls: number; dpr: number; fps: number; t: number; cam: number[]; tgt: number[] };
   dispose(): void;
 }
 

@@ -95,10 +95,10 @@ export default function Diorama() {
       return;
     }
     engine.current = e;
-    /* Dev-only QA probe (Playwright): live renderer stats + presets. */
-    if (process.env.NODE_ENV !== "production") {
-      (window as unknown as { __diorama?: Engine }).__diorama = e;
-    }
+    /* QA probe (Playwright): live renderer stats + presets, auch für
+       Live-Checks auf Produktion. Hält nur die Engine-Referenz — kein
+       State, keine Requests. */
+    (window as unknown as { __diorama?: Engine }).__diorama = e;
     e.onState((s) => {
       setState({ ...s, ready: true });
       if (slider.current) slider.current.value = String(s.t);
