@@ -15,29 +15,29 @@ const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"
 const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: "EPHEMØRA — Make digital work easier to understand",
+  title: "EPHEMØRA · Trust infrastructure for software that acts",
   description:
-    "EPHEMØRA is a company in formation building tools that help teams understand, shape and run software and computing work.",
+    "EPHEMØRA is a company in formation building trust infrastructure for software that acts: defined boundaries around how software runs and checkable records for what it does.",
   metadataBase: new URL(SITE_BASE), // GitHub Pages project site — sole source: src/lib/site.ts
   alternates: {
     canonical: siteUrl(),
   },
   openGraph: {
-    title: "EPHEMØRA — Make digital work easier to understand",
-    description: "Explore five EPHEMØRA products at different stages, from an open-source learning environment to products in development.",
+    title: "EPHEMØRA · Trust infrastructure for software that acts",
+    description: "EPHEMØRA builds infrastructure for trusted software execution, with defined boundaries for every run and checkable records for every outcome.",
     siteName: "EPHEMØRA",
     type: "website",
     locale: "en_US",
     url: siteUrl(),
     // Central OG images use absolute canonical URLs. Product routes define
     // their own Open Graph objects, including colocated build-time images.
-    images: [{ url: siteUrl("og/opengraph-image"), width: 1200, height: 630, alt: "EPHEMØRA — Software that knows when to leave." }],
+    images: [{ url: siteUrl("og/opengraph-image"), width: 1200, height: 630, alt: "EPHEMØRA · Software that knows when to leave." }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "EPHEMØRA — Make digital work easier to understand",
-    description: "Explore five EPHEMØRA products at different stages, from an open-source learning environment to products in development.",
-    images: [{ url: siteUrl("og/opengraph-image"), width: 1200, height: 630, alt: "EPHEMØRA — Software that knows when to leave." }],
+    title: "EPHEMØRA · Trust infrastructure for software that acts",
+    description: "EPHEMØRA builds infrastructure for trusted software execution, with defined boundaries for every run and checkable records for every outcome.",
+    images: [{ url: siteUrl("og/opengraph-image"), width: 1200, height: 630, alt: "EPHEMØRA · Software that knows when to leave." }],
   },
 };
 

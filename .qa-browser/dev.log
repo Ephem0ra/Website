@@ -3140,3 +3140,182 @@ Incoming: [[object Object], [object Object], [object Object], [object Object]]
 [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
 [browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
 [browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET / 200 in 20ms (next.js: 1.0ms, application-code: 19ms)
+ GET /world/cell 200 in 24ms (next.js: 0.4ms, generate-params: 1.0ms, application-code: 23ms)
+ GET / 200 in 32ms (next.js: 1.9ms, application-code: 30ms)
+ GET / 200 in 26ms (next.js: 0.3ms, application-code: 26ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET / 200 in 46ms (next.js: 1.5ms, application-code: 44ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET / 200 in 32ms (next.js: 0.5ms, application-code: 32ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET / 200 in 26ms (next.js: 1.0ms, application-code: 25ms)
+ GET / 200 in 24ms (next.js: 0.7ms, application-code: 23ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET / 200 in 42ms (next.js: 1.2ms, application-code: 40ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET / 200 in 21ms (next.js: 0.5ms, application-code: 20ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET /world/cell 200 in 45ms (next.js: 1.3ms, generate-params: 1.3ms, application-code: 43ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/ephe 200 in 35ms (next.js: 0.6ms, generate-params: 1.8ms, application-code: 32ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/omega 200 in 36ms (next.js: 0.4ms, generate-params: 1.1ms, application-code: 35ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/skyline 200 in 38ms (next.js: 0.5ms, generate-params: 1.0ms, application-code: 36ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/proofgate 200 in 33ms (next.js: 0.6ms, generate-params: 1.7ms, application-code: 31ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/enterprise 200 in 38ms (next.js: 0.8ms, generate-params: 1.1ms, application-code: 36ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET / 200 in 34ms (next.js: 0.4ms, application-code: 33ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET /world/cell 200 in 33ms (next.js: 0.5ms, generate-params: 1.2ms, application-code: 31ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/ephe 200 in 39ms (next.js: 0.4ms, generate-params: 1.0ms, application-code: 38ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/omega 200 in 32ms (next.js: 0.5ms, generate-params: 1.7ms, application-code: 29ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/skyline 200 in 33ms (next.js: 0.4ms, generate-params: 1.7ms, application-code: 31ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/proofgate 200 in 33ms (next.js: 0.6ms, generate-params: 1.8ms, application-code: 30ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/enterprise 200 in 33ms (next.js: 1.7ms, generate-params: 1.7ms, application-code: 29ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET / 200 in 29ms (next.js: 0.5ms, application-code: 29ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET / 200 in 23ms (next.js: 0.4ms, application-code: 23ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET /world/cell 200 in 51ms (next.js: 0.5ms, generate-params: 1.0ms, application-code: 49ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/ephe 200 in 30ms (next.js: 0.7ms, generate-params: 1.2ms, application-code: 28ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/omega 200 in 22ms (next.js: 0.6ms, generate-params: 1.4ms, application-code: 20ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/skyline 200 in 43ms (next.js: 0.5ms, generate-params: 1.0ms, application-code: 41ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/proofgate 200 in 39ms (next.js: 0.5ms, generate-params: 1.1ms, application-code: 37ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/enterprise 200 in 38ms (next.js: 0.5ms, generate-params: 2ms, application-code: 36ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET / 200 in 37ms (next.js: 0.4ms, application-code: 37ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET /world/cell 200 in 37ms (next.js: 1.0ms, generate-params: 1.4ms, application-code: 35ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/ephe 200 in 28ms (next.js: 0.4ms, generate-params: 1.1ms, application-code: 26ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/omega 200 in 33ms (next.js: 0.5ms, generate-params: 1.1ms, application-code: 32ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/skyline 200 in 31ms (next.js: 0.5ms, generate-params: 1.0ms, application-code: 30ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/proofgate 200 in 25ms (next.js: 0.5ms, generate-params: 1.4ms, application-code: 23ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET / 200 in 44ms (next.js: 0.7ms, application-code: 44ms)
+ GET /world/enterprise 200 in 54ms (next.js: 1.1ms, generate-params: 4ms, application-code: 49ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET / 200 in 43ms (next.js: 0.6ms, application-code: 43ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET /world/cell 200 in 43ms (next.js: 0.5ms, generate-params: 1.9ms, application-code: 40ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET / 200 in 36ms (next.js: 0.7ms, application-code: 35ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET /world/omega 200 in 50ms (next.js: 2ms, generate-params: 1.4ms, application-code: 46ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ HEAD / 200 in 27ms (next.js: 1.0ms, application-code: 26ms)
+ GET / 200 in 27ms (next.js: 0.6ms, application-code: 26ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET /world/cell 200 in 30ms (next.js: 0.9ms, generate-params: 2ms, application-code: 27ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/skyline 200 in 34ms (next.js: 0.7ms, generate-params: 1.7ms, application-code: 32ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/proofgate 200 in 33ms (next.js: 1.3ms, generate-params: 3ms, application-code: 29ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/enterprise 200 in 35ms (next.js: 1.0ms, generate-params: 2ms, application-code: 32ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET / 200 in 30ms (next.js: 0.8ms, application-code: 29ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET / 200 in 39ms (next.js: 0.7ms, application-code: 39ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET / 200 in 38ms (next.js: 1.3ms, application-code: 37ms)
+ GET / 200 in 29ms (next.js: 0.9ms, application-code: 28ms)
+ GET / 200 in 30ms (next.js: 0.9ms, application-code: 29ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET /world/cell 200 in 36ms (next.js: 0.9ms, generate-params: 2ms, application-code: 33ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/skyline 200 in 33ms (next.js: 1.0ms, generate-params: 2ms, application-code: 30ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/proofgate 200 in 27ms (next.js: 0.9ms, generate-params: 2ms, application-code: 24ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET /world/enterprise 200 in 35ms (next.js: 1.1ms, generate-params: 3ms, application-code: 31ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET / 200 in 35ms (next.js: 0.6ms, application-code: 34ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET / 200 in 27ms (next.js: 0.6ms, application-code: 26ms)
+ GET /world/cell 200 in 25ms (next.js: 0.5ms, generate-params: 1.6ms, application-code: 23ms)
+ GET /world/ephe 200 in 23ms (next.js: 0.9ms, generate-params: 0.0ms, application-code: 22ms)
+ GET /world/proofgate 200 in 23ms (next.js: 0.3ms, generate-params: 0.0ms, application-code: 23ms)
+ GET /world/enterprise 200 in 20ms (next.js: 0.4ms, generate-params: 0.0ms, application-code: 20ms)
+ GET /sitemap.xml 200 in 4ms (next.js: 0.4ms, application-code: 4ms)
+ GET /robots.txt 200 in 1.8ms (next.js: 0.4ms, application-code: 1.5ms)
+ GET /og/opengraph-image 200 in 21ms (next.js: 0.8ms, application-code: 20ms)
+ GET / 200 in 32ms (next.js: 0.8ms, application-code: 31ms)
+ GET /world/cell 200 in 24ms (next.js: 0.3ms, generate-params: 1.1ms, application-code: 23ms)
+ GET /world/ephe 200 in 21ms (next.js: 0.3ms, generate-params: 0.0ms, application-code: 21ms)
+ GET /world/proofgate 200 in 16ms (next.js: 0.3ms, generate-params: 0.0ms, application-code: 16ms)
+ GET /world/enterprise 200 in 19ms (next.js: 0.3ms, generate-params: 0.0ms, application-code: 18ms)
+ GET /world/not-a-product 200 in 27ms (next.js: 0.7ms, generate-params: 0.0ms, application-code: 27ms)
+ GET /sitemap.xml 200 in 3ms (next.js: 0.6ms, application-code: 2ms)
+ GET /robots.txt 200 in 2ms (next.js: 0.5ms, application-code: 1.9ms)
+ GET / 200 in 30ms (next.js: 0.6ms, application-code: 30ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET / 200 in 38ms (next.js: 0.7ms, application-code: 37ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+ GET /world/not-a-product 200 in 31ms (next.js: 1.1ms, generate-params: 3ms, application-code: 28ms)
+ GET /world/CELL 200 in 20ms (next.js: 0.4ms, generate-params: 0.0ms, application-code: 20ms)
+ GET /world/ephe/extra 404 in 18ms (next.js: 4ms, application-code: 14ms)
+ GET / 200 in 35ms (next.js: 1.0ms, application-code: 34ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.
+[?25h

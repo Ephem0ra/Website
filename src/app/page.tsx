@@ -13,26 +13,26 @@ import styles from "./home-trust.module.css";
    copy and links come from the approved truth record in src/lib/products.ts. */
 
 export const metadata: Metadata = {
-  title: "EPHEMØRA — Make digital work easier to understand",
+  title: "EPHEMØRA · Trust infrastructure for software that acts",
   description:
-    "EPHEMØRA builds tools that help teams understand, shape and run software and computing work.",
+    "Defined boundaries for every run. Checkable records for every outcome. EPHEMØRA builds infrastructure for trusted software execution.",
   alternates: { canonical: siteUrl() },
   openGraph: {
-    title: "EPHEMØRA — Make digital work easier to understand",
+    title: "EPHEMØRA · Trust infrastructure for software that acts",
     description:
-      "Explore five products that make different parts of computing work easier to understand and manage.",
+      "EPHEMØRA builds infrastructure for trusted software execution: defined boundaries for every run, checkable records for every outcome.",
     siteName: "EPHEMØRA",
     type: "website",
     locale: "en_US",
     url: siteUrl(),
-    images: [{ url: siteUrl("og/opengraph-image"), width: 1200, height: 630, alt: "EPHEMØRA — Trust Begins at Execution" }],
+    images: [{ url: siteUrl("og/opengraph-image"), width: 1200, height: 630, alt: "EPHEMØRA · Trust Begins at Execution" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "EPHEMØRA — Make digital work easier to understand",
+    title: "EPHEMØRA · Trust infrastructure for software that acts",
     description:
-      "Explore five products that make different parts of computing work easier to understand and manage.",
-    images: [{ url: siteUrl("og/opengraph-image"), width: 1200, height: 630, alt: "EPHEMØRA — Trust Begins at Execution" }],
+      "EPHEMØRA builds infrastructure for trusted software execution: defined boundaries for every run, checkable records for every outcome.",
+    images: [{ url: siteUrl("og/opengraph-image"), width: 1200, height: 630, alt: "EPHEMØRA · Trust Begins at Execution" }],
   },
 };
 
@@ -50,13 +50,13 @@ const philosophyItems = [
 const whyColumns = [
   {
     heading: "AI & Software Execution",
-    copy: "A 2026 CISA-led guide flags privilege creep, misaligned behavior and opaque event records as risks of agentic AI—and recommends avoiding broad, unrestricted access.",
+    copy: "A 2026 CISA-led guide flags privilege creep, misaligned behavior and opaque event records as risks of agentic AI and recommends avoiding broad, unrestricted access.",
     source: "CISA + international partners · Agentic AI guidance (May 2026)",
     href: "https://www.cisa.gov/news-events/news/cisa-us-and-international-partners-release-guide-secure-adoption-agentic-ai",
   },
   {
     heading: "Quantum Computing",
-    copy: "A 2026 GAO review found the U.S. quantum strategy still lacks progress measures, future resource planning and clear agency roles—making accountable milestones essential.",
+    copy: "A 2026 GAO review found the U.S. quantum strategy still lacks progress measures, future resource planning and clear agency roles, which makes accountable milestones essential.",
     source: "U.S. GAO · Quantum strategy review (March 2026)",
     href: "https://files.gao.gov/reports/GAO-26-107759/index.html",
   },
@@ -70,9 +70,9 @@ const whyColumns = [
 
 const marketItems = [
   { heading: "Software teams", copy: "Understand a large project or set clearer limits around code that runs." },
-  { heading: "Schools & universities", copy: "Explore software structure and learn by working through practical exercises." },
+  { heading: "Schools & universities", copy: "See how a project is put together, then learn by working through practical exercises." },
   { heading: "Platform teams", copy: "Bring workload needs into conversations about execution and compute." },
-  { heading: "Quantum research", copy: "Explore how delegated jobs can be approved and tracked." },
+  { heading: "Quantum research", copy: "Follow how delegated quantum jobs are approved, accepted and checked." },
 ];
 
 /* Product-card copy: plain summaries of the different work each product does. */
@@ -131,7 +131,7 @@ export default function HomePage() {
       <div id="mapInk" className={styles.mapInkLayer} aria-hidden="true" />
       <div id="foldStamps" aria-hidden="true" />
       <p className={styles.srOnly}>
-        Background figure: the homepage is drawn as a folded field map. A canvas layer renders the paper, its creases and a copper route line across five product regions — City, Cell, Qubit, Enterprise and Compute — each revealed as its fold opens, with graphite dust at every crease and a verified node where the route ends. The pencil schematic of a dilution cryostat is drawn in five phases: construction, structure, components, annotation and evidence.
+        Background figure. The homepage is drawn as a folded field map. A canvas layer renders the paper, its creases and its shading at every fold, City, Cell, Qubit, Enterprise and Compute, each revealed as its fold opens, with graphite dust at every crease. The pencil schematic of a dilution cryostat is drawn in five phases, from construction through structure, components and annotation to evidence.
       </p>
       <p id="ph" className={styles.phaseNote} aria-hidden="true" />
 
@@ -148,7 +148,6 @@ export default function HomePage() {
             <a href="#contact">Contact</a>
           </nav>
           <div className={styles.headerTools}>
-            <Link href="/playground" className={styles.quietPlayground}>Playground</Link>
             <button className={styles.menuBtn} id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Menu">
               <span aria-hidden="true" />
             </button>
@@ -161,16 +160,22 @@ export default function HomePage() {
         <section id="top" className={styles.hero}>
           <div className={styles.wrap}>
             <div className={styles.heroBox}>
-              <p className={styles.kicker}>Tools for computing work</p>
-              <h1 className={styles.title}>Make digital work easier to understand.</h1>
+              <p className={styles.kicker}>Trust infrastructure for software that acts</p>
+              <h1 className={styles.title}>Trust begins at execution.</h1>
               <p className={styles.lead}>
-                EPHEMØRA builds tools that help teams explore software, shape how it runs, and plan the compute it needs.
+                EPHEMØRA builds infrastructure that sets defined boundaries around how software runs and keeps checkable records of what it does. It is for teams running code and agents they need to trust.
               </p>
-              <p className={styles.heroPlain}>Five products address different parts of the work, from visual learning to controlled execution and compute planning.</p>
+              <p className={styles.heroPlain}>Five products share one architecture, built to understand the code, control the execution and verify the outcome.</p>
               <p>
                 <a className={`${styles.btn} ${styles.btnPrimary}`} href="#products">Explore the products</a>
                 <a className={styles.btn} href="#contact">Build with EPHEMØRA</a>
               </p>
+            </div>
+            {/* Erste Sekunde: die Konstruktions-Skizze der Cryostat-Zeichnung
+                beginnt hier, noch vor dem ersten Scroll (Jury-Gap „rechte
+                Bildhälfte leer"). Reine Dekoration, aria-hidden. */}
+            <div className={styles.heroTeaser} data-hero-teaser="" aria-hidden="true">
+              <svg viewBox="0 0 600 900" />
             </div>
           </div>
         </section>
@@ -178,8 +183,8 @@ export default function HomePage() {
         <section id="products" className={styles.section}>
           <div className={styles.wrap}>
             <p className={styles.kicker}>Portfolio</p>
-            <h2 className={styles.heading}>Five tools for better computing work.</h2>
-            <p className={styles.lead}>Each product makes a different part of digital work easier to understand, shape, or run.</p>
+            <h2 className={styles.heading}>Five products for software that acts.</h2>
+            <p className={styles.lead}>Each product takes on one layer of the run, from reading the code to verifying what it did.</p>
             <div className={styles.grid2}>
               {homeProducts.map(({ id, product }, index) => (
                 <article key={id} className={styles.card} data-reveal="" data-fig-host="">
@@ -197,9 +202,9 @@ export default function HomePage() {
 
         <section id="philosophy" className={styles.section}>
           <div className={styles.wrap}>
-            <p className={styles.kicker}>Control. Verify. Trust.</p>
-            <h2 className={styles.heading}>Different products. A clearer view of computing.</h2>
-            <p className={styles.lead}>Together, they help people understand software, make decisions about how work runs, and plan the resources it needs.</p>
+            <p className={styles.kicker}>One architecture</p>
+            <h2 className={styles.heading}>Understand. Execute. Verify.</h2>
+            <p className={styles.lead}>Every product serves one of the three jobs. Every run stays bounded and every outcome can be checked.</p>
             <div className={styles.archGrid}>
               {philosophyItems.map((item) => (
                 <PortalLink key={item.product} href={item.href} world={item.product} className={styles.archItem} data-reveal="">
@@ -217,7 +222,10 @@ export default function HomePage() {
             <p className={styles.kicker}>How It Works</p>
             <h2 className={styles.heading}>How Cell handles a run.</h2>
             <p className={styles.lead}>Cell gives each WebAssembly program a set of access and resource limits, then can leave an optional report for later review.</p>
-            <svg id="pipelineDiagram" className={styles.diagram} viewBox="0 0 1000 150" aria-hidden="true" />
+            <div className={styles.diagramScroll}>
+              <svg id="pipelineDiagram" className={styles.diagram} viewBox="0 0 1000 150" aria-hidden="true" />
+            </div>
+            <p className={styles.diagramHint} data-no-write="" aria-hidden="true">→ the diagram scrolls sideways</p>
             <div className={styles.pipelineSteps}>
               {[
                 { n: "01", t: "Choose access", d: "Decide what the program needs to reach." },
@@ -239,7 +247,8 @@ export default function HomePage() {
         <section id="why" className={styles.section}>
           <div className={styles.wrap}>
             <p className={styles.kicker}>Why Now</p>
-            <h2 className={styles.heading}>The Next Generation of Computing Needs More Than Performance.</h2>
+            <h2 className={styles.heading}>Software that runs on its own needs more than performance.</h2>
+            <p className={styles.lead}>Regulators and audit offices are converging on the same requirement: software that runs on its own must leave evidence. The three records below are this year&apos;s paper trail.</p>
             <div className={styles.grid3}>
               {whyColumns.map((col) => (
                 <div key={col.heading} className={styles.whyItem} data-reveal="">
@@ -257,7 +266,7 @@ export default function HomePage() {
         <section id="markets" className={styles.section}>
           <div className={styles.wrap}>
             <p className={styles.kicker}>Markets</p>
-            <h2 className={styles.heading}>Designed for Environments Where Trust Matters.</h2>
+            <h2 className={styles.heading}>Designed for environments where trust matters.</h2>
             <div className={styles.grid4}>
               {marketItems.map((item) => (
                 <div key={item.heading} className={styles.marketItem} data-reveal="">
@@ -275,8 +284,8 @@ export default function HomePage() {
             <div className={styles.contactHero}>
               <div className={styles.contactIntro}>
                 <p className={styles.kicker}>Ephemora</p>
-                <h2 className={styles.heading}>Build Trust Into the Execution Layer.</h2>
-                <p className={styles.lead}>Explore how Ephemora’s technologies can support controlled software execution and signed, checkable evidence for quantum workloads.</p>
+                <h2 className={styles.heading}>Build trust into the execution layer.</h2>
+                <p className={styles.lead}>Controlled software execution and signed, checkable evidence for quantum workloads. Tell us which of the two you came for.</p>
                 <p className={styles.contactNote}>Talk with us about a product, a technical partnership, an evaluation, a pilot, or a strategic opportunity.</p>
               </div>
               {/* The main drawing, re-featured prominently as the closing piece. */}

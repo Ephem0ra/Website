@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 /* Companion to qa-browser.mjs: verifies documentElement.scrollWidth ===
-   innerWidth on ALL six product sub-worlds at 320/390 and writes a screenshot
+   innerWidth on ALL five product pages at 320/390 and writes a screenshot
    per page. Same launch config as qa-browser.mjs. Read-only against the app;
    writes only into ./.qa-browser.
-   Usage: node scripts/qa-overflow-all.mjs   (dev server on :3001 must be up) */
+   Usage: node scripts/qa-overflow-all.mjs   (dev server on :3000 must be up) */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "/Users/mimiai/ephemora-site-v2-atlas/node_modules/playwright-core/index.mjs";
 
-const BASE = "http://127.0.0.1:3001";
-const IDS = ["cell", "ephe", "omega", "skyline", "proofgate", "enterprise"];
+const BASE = (process.env.QA_BASE || "http://127.0.0.1:3000").replace(/\/+$/, "");
+/* ?intro=0 on home: the intro overlay locks body scroll and paints its own
+   fixed canvas, which would make the overflow sample meaningless. */
+const U = (p) => (p === "/" ? `${BASE}/?intro=0` : `${BASE}${p}/`);
+const IDS = ["skyline", "cell", "quburn", "enterprise", "compute"];
 const SHELL = "/Users/mimiai/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell";
 const OUT = new URL("../.qa-browser/", import.meta.url).pathname;
 mkdirSync(OUT, { recursive: true });
@@ -22,7 +25,7 @@ for (const vp of [{ width: 320, height: 700 }, { width: 390, height: 844 }]) {
     const path = id === "home" ? "/" : `/world/${id}`;
     const tag = `overflow-${id}-${vp.width}`;
     try {
-      await page.goto(BASE + path, { waitUntil: "domcontentloaded", timeout: 30000 });
+      await page.goto(U(path), { waitUntil: "domcontentloaded", timeout: 30000 });
       await page.waitForTimeout(900);
       // measure at top and at mid-scroll (lazy content can widen the doc later)
       const top = await page.evaluate(() => ({ scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth }));

@@ -50,7 +50,12 @@ let pendingReveal: PendingReveal | null = null;
    applies it before paint; TrustHomeScripts re-applies it once fonts settle
    (section tops may shift when webfonts swap) and then clears it. */
 export const FOLD_ANCHOR_OFFSET = 0.58; /* anchorAt(): sectionTop − 0.58·innerHeight */
-export const FOLD_ANCHOR_LIFT = 0.3; /* crease rests ~30 % below the viewport top */
+/* Der Knick ruht knapp unter der Oberkante (~8 % der Viewport-Höhe). Damit ist
+   die Bahn beim Ankommen praktisch ganz geöffnet (f ≈ 0.9, Region-Drucke über
+   der printReveal-Schwelle) und die Ankunft zeigt die Produktregion statt einer
+   leeren Papierbahn — bei 0.3 landete der Blick am Deckel-Ende und die Karte
+   blieb unsichtbar. */
+export const FOLD_ANCHOR_LIFT = 0.08;
 export const FOLD_ANCHOR_MAX_AGE_MS = 4000;
 
 function foldAnchorScrollY(sectionId: string): number | null {
@@ -88,6 +93,19 @@ function stampWorldNavigation() {
   (window as unknown as Record<string, number>)[STAMP_KEY] = Date.now();
 }
 
+/* Fokussiert ein Ziel auch dann, wenn es nicht von Natur aus fokussierbar ist
+   (main ohne tabindex): tabindex="-1" nachrüsten, beim Verlassen wieder
+   entfernen — gleiche Vereinbarung wie focusRouteTarget im Template. */
+function focusWithFallback(target: HTMLElement | null): void {
+  if (!target) return;
+  const added = !target.hasAttribute("tabindex");
+  if (added) {
+    target.setAttribute("tabindex", "-1");
+    target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
+  }
+  target.focus({ preventScroll: true });
+}
+
 function focusWorldTarget() {
   const dialog = document.querySelector<HTMLElement>('[role="dialog"][aria-modal="true"]');
   const target = dialog
@@ -95,12 +113,134 @@ function focusWorldTarget() {
         'button:not([disabled]):not([aria-hidden="true"]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]',
       ) ?? dialog
     : document.querySelector<HTMLElement>("[data-world-focus]") ?? document.querySelector<HTMLElement>("main");
-  target?.focus({ preventScroll: true });
+  focusWithFallback(target);
 }
 
 export function worldTransitionRecent(): boolean {
   const at = (window as unknown as Record<string, number | undefined>)[STAMP_KEY];
   return typeof at === "number" && Date.now() - at < 1600;
+}
+
+/* Navigations-Spur für die Pop-Richtung (Browser zurück/vor). Jeder SPA-Push
+   trägt sein Ziel ein; ein Pop, dessen Ziel der linke oder rechte Nachbar des
+   Zeigers ist, ist zurück bzw. vorwärts. Reine Heuristik — sie entscheidet
+   nur die Falz-Richtung des Reveals, nie ob ein Reveal spielt. */
+const navTrail: string[] = [];
+let navTrailIdx = 0;
+
+/* Scroll-Vertrag der Ankunft (Jury-Anforderung: „keine Ankunft in der Mitte"):
+   - Push ohne Anker-Hash → Zielseite beginnt oben.
+   - Push mit Anker (Rückportal, Falz-Verankerung) → Anker-Position.
+   - History-Pop → die mit dem Eintrag journaled Position (template.tsx).
+   Die Flags setzen die Navigationsquellen (template-Klick, Portal), gelesen
+   wird beim Commit im Reveal-Effekt des Templates. */
+let pushScrollPending = false;
+
+export function markPushScrollPending(top: boolean): void {
+  pushScrollPending = top;
+}
+
+export function consumePushScrollPending(): boolean {
+  const was = pushScrollPending;
+  pushScrollPending = false;
+  return was;
+}
+
+function tidyNavPath(path: string): string {
+  return path.length > 1 ? path.replace(/\/+$/, "") : path;
+}
+
+/* Journal der Scrollposition je Spur-Eintrag. history.state eignet sich
+   nicht: Next ersetzt den State beim Navigieren mit dem eigenen Objekt und
+   wirft fremde Schlüssel weg (Audit Szenario D: Pop landete auf der Position
+   der VERLASSENEN Seite). Das Modul-Journal lebt im SPA-Dokument. */
+const navTrailScroll: number[] = [];
+
+/* Position des aktuellen Eintrags journalen (throttled vom Template gerufen;
+   recordNavPush ruft sie selbst als Sicherheitsnetz beim Verlassen). */
+export function journalScrollNow(): void {
+  if (navTrailIdx < 0 || navTrailIdx >= navTrailScroll.length) return;
+  navTrailScroll[navTrailIdx] = Math.round(window.scrollY);
+}
+
+/* Zielposition eines Pops: der Slot, auf den der Spur-Zeiger zeigt (nach
+   resolvePopLanding bzw. hashPopScrollTarget). Unbekannt → 0 (oben). */
+export function popScrollTarget(): number {
+  const y = navTrailScroll[navTrailIdx];
+  return typeof y === "number" && Number.isFinite(y) ? Math.max(0, y) : 0;
+}
+
+export function recordNavPush(href: string): void {
+  let p = href;
+  try {
+    p = new URL(href, window.location.href).pathname;
+  } catch {
+    /* relativer Pfad ohne Basis — Rohwert übernehmen */
+  }
+  const t = tidyNavPath(p);
+  /* Idempotenz: Der Template-Seed ruft bei jedem Remount auf — ein Pfad, der
+     bereits Spur-Kopf ist (Push schon registriert, Pop-Ziel schon aufgelöst),
+     darf die Spur nicht duplizieren und das Journal nicht mit der leftover-
+     Position der Vorseite überschreiben. */
+  if (navTrail[navTrailIdx] === t) return;
+  /* Position des verlassenen Eintrags sichern, bevor der Zeiger wandert. */
+  journalScrollNow();
+  navTrail.splice(navTrailIdx + 1);
+  navTrailScroll.splice(navTrailIdx + 1);
+  navTrail.push(t);
+  navTrailScroll.push(0); /* neuer Eintrag beginnt oben */
+  if (navTrail.length > 32) {
+    navTrail.shift();
+    navTrailScroll.shift();
+  }
+  navTrailIdx = navTrail.length - 1;
+}
+
+/* Pop-Landung am Commit auflösen — NICHT im popstate-Listener: Next rendert
+   die Zielseite in dieser Version, bevor Anwendungspopstates feuern (gemessen),
+   der Reveal-Effekt braucht Richtung und Zielposition also vorher.
+   null = kein Pop (Push-Landing, bereits als Spur-Kopf registriert). */
+export function resolvePopLanding(
+  rawPathname: string,
+): { direction: "forward" | "back"; scrollY: number } | null {
+  let clean = tidyNavPath(rawPathname);
+  const hit = (p: string | undefined) => p === clean;
+  if (hit(navTrail[navTrailIdx])) return null;
+  if (!hit(navTrail[navTrailIdx - 1]) && !hit(navTrail[navTrailIdx + 1])) {
+    /* Prod-Pfade tragen den basePath ("/Website"); die Spur führt App-Pfade. */
+    const stripped = tidyNavPath(clean.replace(/^\/[^/]+/, ""));
+    if (hit(navTrail[navTrailIdx - 1]) || hit(navTrail[navTrailIdx + 1])) clean = stripped;
+  }
+  if (hit(navTrail[navTrailIdx - 1])) {
+    navTrailIdx -= 1;
+    return { direction: "back", scrollY: popScrollTarget() };
+  }
+  if (hit(navTrail[navTrailIdx + 1])) {
+    navTrailIdx += 1;
+    return { direction: "forward", scrollY: popScrollTarget() };
+  }
+  /* Unbekanntes Ziel (erster Pop ohne Seed, externer Eintrag): als Zurück
+     registrieren, damit der darauffolgende Forward-Pop seinen Nachbarn
+     findet; Position oben (das Journal kennt den Eintrag nicht). */
+  navTrail.splice(navTrailIdx + 1);
+  navTrailScroll.splice(navTrailIdx + 1);
+  navTrail.push(clean);
+  navTrailScroll.push(0);
+  if (navTrail.length > 32) {
+    navTrail.shift();
+    navTrailScroll.shift();
+  }
+  navTrailIdx = navTrail.length - 1;
+  return { direction: "back", scrollY: 0 };
+}
+
+/* Reiner Hash-Pop (gleicher Pfad): der Zeiger steht auf dem Hash-Eintrag,
+   das Ziel ist der Slot davor. null = kein Hash-Pop. */
+export function hashPopScrollTarget(rawPathname: string): number | null {
+  const clean = tidyNavPath(rawPathname);
+  if (navTrail[navTrailIdx] !== clean || navTrail[navTrailIdx - 1] !== clean) return null;
+  navTrailIdx -= 1;
+  return popScrollTarget();
 }
 
 /* The homepage stylesheet pins `html { scroll-behavior: smooth }`, and CSS
@@ -277,7 +417,14 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
 
   const endPortal = () => {
     const overlay = overlayRef.current;
-    if (overlay && overlay.dataset.portal) delete overlay.dataset.portal;
+    if (!overlay) return;
+    /* Reihenfolge ist entscheidend: setPhase("idle") rendert erst im nächsten
+       React-Frame. Solange würde der sichtbare Container (Kinder längst auf
+       Opacity 0) seinen Carbon-Grund zeigen — exakt ein gemalter Schwarzblitz
+       auf langsam gerasterten Viewports (mobil). Deshalb die Bühne synchron
+       verstecken, erst danach data-portal lösen. */
+    overlay.dataset.phase = "idle";
+    delete overlay.dataset.portal;
   };
 
   const portalCoverForward = useCallback((origin: { x: number; y: number }, onComplete: () => void) => {
@@ -285,6 +432,8 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
     const proxy = { r: 0 };
     setPortalClips(origin.x, origin.y, 0);
     gsap.set(washRef.current, { opacity: 0 });
+    gsap.set(ringRef.current, { opacity: 1 });
+    gsap.set(discRef.current, { opacity: 1 });
     gsap.set(slipRef.current, { opacity: 0, y: 12 });
     pinFoldStates(foldTrRef.current, foldBlRef.current, true);
     const tl = gsap.timeline({ onComplete });
@@ -298,9 +447,13 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
 
   const portalCoverBack = useCallback((origin: { x: number; y: number }, onComplete: () => void) => {
     const R = coverRadius(origin.x, origin.y);
-    const proxy = { r: R * 1.45 };
+    /* 1.12·R statt 1.45·R: die Kante bleibt voll deckend, aber die Kontraktion
+       wird an den Ecken lesbar, statt 0.3 s lang Unsichtbarkeit zu tweenen. */
+    const proxy = { r: R * 1.12 };
     setPortalClips(origin.x, origin.y, proxy.r);
     gsap.set(washRef.current, { opacity: 1 });
+    gsap.set(ringRef.current, { opacity: 1 });
+    gsap.set(discRef.current, { opacity: 1 });
     gsap.set(slipRef.current, { opacity: 0, y: 12 });
     pinFoldStates(foldTrRef.current, foldBlRef.current, true);
     const tl = gsap.timeline({ onComplete });
@@ -316,7 +469,10 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
     const tl = gsap.timeline({ onComplete });
     if (dir === "forward") {
       /* Der Ring wächst über das Blickfeld hinaus, das Papier löst sich in
-         der angekommenen Seite auf (P1 Reveal). */
+         der angekommenen Seite auf (P1 Reveal). Der Kupfer-Ring verlischt
+         DABEI unter der noch deckenden Papierfläche — sonst bleibt seine
+         voll deckende Fläche als Kupfer-Wand stehen und die Seite poppt
+         erst beim Unmount der Portal-Ebene hart herein. */
       const proxy = { r: R };
       setPortalClips(origin.x, origin.y, R);
       gsap.set(washRef.current, { opacity: 1 });
@@ -325,9 +481,10 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
       tl.to(slipRef.current, { opacity: 0, duration: 0.10, ease: "power1.out" }, 0)
         .to(foldTrRef.current, { opacity: 0, x: 34, y: -34, duration: 0.14, ease: "power2.in" }, 0)
         .to(foldBlRef.current, { opacity: 0, x: -34, y: 34, duration: 0.14, ease: "power2.in" }, 0.02)
-        .to(proxy, { r: R * 1.45 + 80, duration: 0.42, ease: "power2.out", onUpdate: () => setPortalClips(origin.x, origin.y, proxy.r) }, 0)
-        .to(discRef.current, { opacity: 0, duration: 0.22, ease: "power1.in" }, 0.10)
-        .to(washRef.current, { opacity: 0, duration: 0.24, ease: "power1.in" }, 0.14);
+        .to(proxy, { r: R * 1.45 + 80, duration: 0.40, ease: "power2.out", onUpdate: () => setPortalClips(origin.x, origin.y, proxy.r) }, 0)
+        .to(ringRef.current, { opacity: 0, duration: 0.12, ease: "power1.in" }, 0.02)
+        .to(washRef.current, { opacity: 0, duration: 0.20, ease: "power1.in" }, 0.10)
+        .to(discRef.current, { opacity: 0, duration: 0.24, ease: "power1.out" }, 0.14);
     } else {
       /* Invertiert: der Ring zieht sich auf den Ursprungspunkt zurück. Vor
          dem Öffnen landet das Dokument exakt am Knick der Produktregion —
@@ -448,13 +605,13 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
         const target = dialog.querySelector<HTMLElement>(
           'button:not([disabled]):not([aria-hidden="true"]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]',
         ) ?? dialog;
-        target.focus({ preventScroll: true });
+        focusWithFallback(target);
       } else {
         const main = document.querySelector<HTMLElement>("main");
         const target = main && !main.hasAttribute("inert")
           ? document.querySelector<HTMLElement>("[data-world-focus]") ?? main
           : document.querySelector<HTMLElement>("[data-cover-enter]");
-        target?.focus({ preventScroll: true });
+        focusWithFallback(target);
       }
       navigationRequested.current = false;
       window.dispatchEvent(new CustomEvent("ephemora:world-transition", { detail: { active: false } }));
@@ -472,6 +629,7 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
       const back = !href.startsWith("/world/");
       navigationRequested.current = true;
       stampWorldNavigation();
+      recordNavPush(href);
       beginScrollCalmWindow();
       let anchorId: string | null = null;
       if (back) {
@@ -484,6 +642,9 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
           (window as unknown as { __ephemoraFoldAnchor?: { id: string; at: number } }).__ephemoraFoldAnchor = { id: anchorId, at: Date.now() };
         }
       }
+      /* Rückportale mit Anker landen an der Falz-Verankerung; ohne Anker und
+         alle Vorwärtsportale beginnen oben. */
+      pushScrollPending = back ? anchorId === null : true;
       pendingReveal = {
         from: pathname,
         world: nextWorld,
@@ -546,7 +707,11 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
       });
     }
     navigationRequested.current = true;
+    recordNavPush(href);
     focusPending.current = true;
+    /* Ankerlose Wechsel beginnen oben; ein Ziel mit Hash scrollt zu seinem
+       Ankerelement. */
+    pushScrollPending = !href.includes("#");
     if (href.startsWith("/world/")) {
       pendingReveal = { from: pathname, world: nextWorld };
     } else {
@@ -649,7 +814,7 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
             <div ref={slipRef} className="world-transition__slip">
               <span className="world-transition__slipName">{world}</span>
               <span className="world-transition__slipRule" />
-              <span className="world-transition__slipMeta">Record: {world} · Filed 2026</span>
+              <span className="world-transition__slipMeta">Record · Filed 2026</span>
             </div>
           </div>
           <div ref={flatRef} className="world-transition__flat" />

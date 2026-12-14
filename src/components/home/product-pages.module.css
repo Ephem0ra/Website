@@ -240,7 +240,9 @@
 .statusCard { display: grid; grid-template-columns: minmax(130px, .72fr) 1fr; align-items: stretch; min-height: 180px; border: 1px solid var(--rule); background: var(--paper-raised); }
 .statusCard > img { width: 100%; height: 100%; min-height: 180px; object-fit: cover; }
 .statusCardCopy { align-self: center; padding: 20px; }
-.statusCardCopy > span { justify-content: flex-start; color: var(--accent-ink); font-size: 8px; }
+/* (font-size-8px-Regel entfernt: die 12px-Regel weiter unten im File schlägt
+   sie kaskadenmäßig immer — sie war tot; color/justify kommen ebenfalls
+   aus den späteren Regeln.) */
 .statusCardCopy strong { display: block; margin-top: 13px; font-family: var(--font-display), sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -.05em; }
 .statusCardCopy p { margin: 6px 0 0; color: var(--muted); font-family: var(--font-newsreader), Georgia, serif; font-size: 17px; line-height: 1.35; }
 
@@ -249,13 +251,6 @@
 .buildIntro .sectionIndex { color: #f08b78; }
 .buildIntro h2 { font-size: clamp(2.8rem, 5.6vw, 5.4rem); }
 .buildIntro > p:last-child { color: #c1c5c6; }
-.buildGrid { max-width: 1360px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgb(233 231 226 / .24); border-left: 1px solid rgb(233 231 226 / .24); }
-.buildOption { position: relative; min-height: 184px; display: flex; flex-direction: column; align-items: flex-start; padding: 20px 24px 25px; border-right: 1px solid rgb(233 231 226 / .24); border-bottom: 1px solid rgb(233 231 226 / .24); color: var(--paper-raised); text-decoration: none; transition: background-color .18s ease; }
-.buildOption:hover { background: rgb(233 231 226 / .07); }
-.buildOption > span { color: #f08b78; font-family: var(--font-mono), monospace; font-size: 9px; }
-.buildOption strong { max-width: 23ch; margin-top: 18px; font-size: 15px; font-weight: 580; line-height: 1.35; }
-.buildOption p { max-width: 34ch; margin: 7px 22px 0 0; color: #c1c5c6; font-size: 11px; line-height: 1.6; }
-.buildOption i { position: absolute; right: 20px; bottom: 20px; color: #f08b78; font-size: 15px; font-style: normal; }
 
 .footer { min-height: 88px; gap: 24px; color: var(--muted); font-size: 10px; }
 .footer nav { gap: 18px; font-size: 10px; }
@@ -264,7 +259,6 @@
   .heroGrid { padding-inline: 0; }
   .statusSection { grid-template-columns: 1fr; gap: 28px; }
   .statusCard { width: min(100%, 760px); }
-  .buildGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
@@ -286,11 +280,15 @@
   .navBackFull { display: none; }
   .navBackShort { display: inline; }
   .navCta { gap: 5px; padding: 9px 8px; white-space: nowrap; font-size: 10px; }
-  .hero { padding-top: 25px; }
-  .heroGrid { padding: 48px 0 38px; }
+  /* Hero-Rhythmus mobil: der Streifen über dem Hero frisst schon ~230 px —
+     die primäre Aktion muss trotzdem in die erste Sekunde kommen (Vorbild
+     Startseite: CTA im ersten Viewport). */
+  .hero { padding-top: 16px; }
+  .heroGrid { padding: 34px 0 26px; }
+  .status { margin-bottom: 12px; }
   .hero h1 { font-size: clamp(3rem, 15vw, 5.2rem); }
-  .lead { margin-top: 17px; font-size: 1.33rem; }
-  .heroActions { margin-top: 23px; }
+  .lead { margin-top: 12px; font-size: 1.33rem; }
+  .heroActions { margin-top: 16px; }
   .primaryButton,
   .secondaryButton { min-height: 46px; padding: 12px 13px; font-size: 11px; }
   .showcaseSection,
@@ -306,21 +304,18 @@
   .statusCard { grid-template-columns: 105px 1fr; min-height: 155px; }
   .statusCard > img { min-height: 155px; }
   .statusCardCopy { padding: 13px; }
-  .statusCardCopy > span { font-size: 7px; }
+  /* (7px-Regel entfernt: die 12px-Regel außerhalb des Media-Blocks steht
+     später im File und schlägt sie — sie war tot.) */
   .statusCardCopy strong { margin-top: 10px; font-size: 21px; }
   .statusCardCopy p { font-size: 15px; }
   .buildSection { padding: 54px 16px; }
-  .buildGrid { grid-template-columns: 1fr; }
-  .buildOption { min-height: 145px; padding: 17px; }
-  .buildOption strong { margin-top: 13px; }
   .footer { min-height: 76px; flex-wrap: wrap; justify-content: flex-start; padding: 18px 0; }
   .footer > span { width: calc(100% - 85px); text-align: right; }
   .footer nav { width: 100%; justify-content: space-between; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scrollCue::after,
-  .buildOption { transition: none; }
+  .scrollCue::after { transition: none; }
 }
 
 /* Product pages share the homepage's graphite-on-paper visual language while
@@ -335,7 +330,10 @@
   --paper-alpha: #f1ead8e6;
   --page-contact: #e6dece;
   --page-pen: #4a453b;
-  --page-mark: #c33b36;
+  /* Rote Mark-Tinte: #c33b36 erreichte auf dem Welt-Papier nur 4,38:1 —
+     unter AA (4,5) für den 17-px-Pfeil im Hero-Button. Ein Hauch tiefer
+     ins Zinnober trägt die Marke und trägt überall auf Papier. */
+  --page-mark: #b93a31;
   min-height: 100vh;
   color: var(--carbon);
   font: 400 19px/1.55 var(--font-newsreader), Georgia, serif;
@@ -411,6 +409,12 @@
   letter-spacing: .07em;
   text-transform: none;
 }
+
+/* Der Zähler bleibt einspaltig („05 / 05“): auf schmalen Viewports brach die
+   Flex-Zeile ihn vorher auseinander („05 /“ / „05“), während die Eyebrow sich
+   daneben quetschte. Jetzt darf nur die Eyebrow umbrechen — unter dem Zähler. */
+.heroMeta { flex-wrap: wrap; row-gap: 3px; }
+.heroMeta span:first-child { white-space: nowrap; }
 .showcaseTab,
 .textLink,
 .plateCaption,
@@ -468,6 +472,10 @@
 .primaryButton span { color: var(--page-mark); }
 .primaryButton:hover,
 .secondaryButton:hover { border-color: var(--accent-ink); background: var(--accent-soft); color: var(--carbon); }
+/* Pfeil im Kontakt-Band: die rote Mark-Tinte erreicht auf dem dunkleren
+   Kontakt-Papier nur 3,9:1 (AA braucht 4,5 bei 17 px) — die dunkle Akzent-
+   Tinte der jeweiligen Region trägt dort die Kontrast-Untergrenze. */
+.buildSection .primaryButton span { color: var(--accent-ink); }
 .skylineShowcase,
 .statusCard {
   border-color: var(--page-pen);
@@ -546,17 +554,67 @@
 }
 .buildIntro .sectionIndex { color: var(--accent-ink); }
 .buildIntro > p:last-child { color: var(--muted); }
-.buildGrid { border-color: var(--rule); }
-.buildOption {
-  border-color: var(--rule);
+.closingRow {
+  max-width: 1360px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 26px;
+}
+.closingRow .primaryButton { align-self: flex-start; }
+
+/* The onward path: the next product as a quiet ruled card, in the same voice
+   the old option cards had (mono kicker, Caveat name, Newsreader line). */
+.nextProduct {
+  position: relative;
+  min-width: min(320px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 22px 20px;
+  border: 1px solid var(--rule);
   color: var(--carbon);
+  text-decoration: none;
   transition: background-color .18s ease;
 }
-.buildOption:hover { background: var(--accent-soft); }
-.buildOption > span { color: var(--accent-ink); font: 500 12px/1 var(--font-mono), monospace; letter-spacing: .07em; }
-.buildOption strong { font: 600 25px/1.12 var(--font-caveat), cursive; }
-.buildOption p { color: var(--muted); font: 400 16px/1.55 var(--font-newsreader), Georgia, serif; }
-.buildOption i { color: var(--accent-ink); }
+.nextProduct:hover { background: var(--accent-soft); }
+.nextProduct > span { color: var(--accent-ink); font: 500 12px/1 var(--font-mono), monospace; letter-spacing: .07em; }
+.nextProduct strong { margin-top: 10px; font: 600 25px/1.12 var(--font-caveat), cursive; }
+.nextProduct p { max-width: 38ch; margin: 6px 26px 0 0; color: var(--muted); font: 400 16px/1.55 var(--font-newsreader), Georgia, serif; }
+.nextProduct i { position: absolute; right: 18px; bottom: 18px; color: var(--accent-ink); font-style: normal; }
+@media (max-width: 640px) {
+  .closingRow { flex-direction: column; }
+  .closingRow .primaryButton { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nextProduct { transition: none; }
+}
+
+/* Why-now note: the page's own hand, not a citation card. Caveat carries the
+   handwritten voice used for figure labels; the left rule borrows the margin
+   annotation language so the paragraph reads as written onto the page. */
+.whyNow {
+  margin: 20px 0 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--page-pen);
+  color: var(--carbon);
+  font: 500 23px/1.32 var(--font-caveat), cursive;
+}
+/* Links sitzen im Wort (Quelle am benannten Namen) und passen sich der Hand
+   an: akzentuierte Tinte, gestrichelte Unterstreichung wie eine Bleistift-
+   Notiz, kein Karten-Look. */
+.whyNow a {
+  color: var(--accent-ink);
+  text-decoration: underline dashed;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--accent-ink) 55%, transparent);
+}
+.whyNow a:hover,
+.whyNow a:focus-visible {
+  text-decoration-style: solid;
+  text-decoration-color: var(--accent-ink);
+}
 .footer { color: var(--muted); font: 400 12px/1.4 var(--font-mono), monospace; letter-spacing: .04em; }
 .footer nav { color: var(--muted); }
 
@@ -653,7 +711,6 @@
   .statusLabel h2,
   .buildIntro h2 { font-size: clamp(40px, 10.5vw, 58px); }
   .benefit h3 { font-size: 29px; }
-  .buildOption strong { font-size: 23px; }
 }
 
 /* Product explanations use the same open graphite language as the homepage. */
@@ -820,7 +877,7 @@
   }
   .storyBeat h3 { font-size: clamp(29px, 8vw, 37px); }
   .storyBeat p { max-width: 44ch; font-size: 19px; }
-  .storyCaption { font-size: 10.5px; }
+  .storyCaption { font-size: 11px; }
 }
 
 @media (max-width: 640px) {
@@ -829,4 +886,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .storyBeat h3 { transition: none; }
+}
+
+/* Unter 360 px trägt die Wortmarke den Rückweg allein (sie verlinkt wie das
+   Rück-Portal auf die Karte) — sonst wird der Header-CTA abgeschnitten
+   (Befund 320 px: Button-Kante lag 46 px über der Viewport-Kante). */
+@media (max-width: 360px) {
+  .navigation { gap: 8px; }
+  .navigation > a:not(.navCta) { display: none; }
+  .header .wordmark { font-size: 22px; }
+  .navCta { padding: 9px 6px; }
 }

@@ -1,110 +1,93 @@
 {
   "meta": {
-    "BASE": "http://127.0.0.1:3001",
-    "at": "2026-11-23T00:51:27.570Z"
+    "BASE": "http://127.0.0.1:3000",
+    "at": "2026-12-10T10:44:42.908Z"
   },
   "results": {
-    "overflow-cell-320": {
-      "path": "/world/cell",
-      "top": {
-        "scrollW": 320,
-        "innerW": 320
-      },
-      "mid": {
-        "scrollW": 320,
-        "innerW": 320
-      },
-      "bottom": {
-        "scrollW": 320,
-        "innerW": 320
-      },
-      "offenders": [],
-      "shot": "overflow-cell-320.png"
-    },
-    "overflow-ephe-320": {
-      "path": "/world/ephe",
-      "top": {
-        "scrollW": 320,
-        "innerW": 320
-      },
-      "mid": {
-        "scrollW": 320,
-        "innerW": 320
-      },
-      "bottom": {
-        "scrollW": 320,
-        "innerW": 320
-      },
-      "offenders": [],
-      "shot": "overflow-ephe-320.png"
-    },
-    "overflow-omega-320": {
-      "path": "/world/omega",
-      "top": {
-        "scrollW": 320,
-        "innerW": 320
-      },
-      "mid": {
-        "scrollW": 320,
-        "innerW": 320
-      },
-      "bottom": {
-        "scrollW": 320,
-        "innerW": 320
-      },
-      "offenders": [],
-      "shot": "overflow-omega-320.png"
-    },
     "overflow-skyline-320": {
       "path": "/world/skyline",
       "top": {
-        "scrollW": 320,
+        "scrollW": 333,
         "innerW": 320
       },
       "mid": {
-        "scrollW": 320,
+        "scrollW": 333,
         "innerW": 320
       },
       "bottom": {
-        "scrollW": 320,
+        "scrollW": 333,
         "innerW": 320
       },
       "offenders": [],
       "shot": "overflow-skyline-320.png"
     },
-    "overflow-proofgate-320": {
-      "path": "/world/proofgate",
+    "overflow-cell-320": {
+      "path": "/world/cell",
       "top": {
-        "scrollW": 320,
+        "scrollW": 333,
         "innerW": 320
       },
       "mid": {
-        "scrollW": 320,
+        "scrollW": 333,
         "innerW": 320
       },
       "bottom": {
-        "scrollW": 320,
+        "scrollW": 333,
         "innerW": 320
       },
       "offenders": [],
-      "shot": "overflow-proofgate-320.png"
+      "shot": "overflow-cell-320.png"
+    },
+    "overflow-quburn-320": {
+      "path": "/world/quburn",
+      "top": {
+        "scrollW": 333,
+        "innerW": 320
+      },
+      "mid": {
+        "scrollW": 333,
+        "innerW": 320
+      },
+      "bottom": {
+        "scrollW": 333,
+        "innerW": 320
+      },
+      "offenders": [],
+      "shot": "overflow-quburn-320.png"
     },
     "overflow-enterprise-320": {
       "path": "/world/enterprise",
       "top": {
-        "scrollW": 320,
+        "scrollW": 333,
         "innerW": 320
       },
       "mid": {
-        "scrollW": 320,
+        "scrollW": 333,
         "innerW": 320
       },
       "bottom": {
-        "scrollW": 320,
+        "scrollW": 333,
         "innerW": 320
       },
       "offenders": [],
       "shot": "overflow-enterprise-320.png"
+    },
+    "overflow-compute-320": {
+      "path": "/world/compute",
+      "top": {
+        "scrollW": 333,
+        "innerW": 320
+      },
+      "mid": {
+        "scrollW": 333,
+        "innerW": 320
+      },
+      "bottom": {
+        "scrollW": 333,
+        "innerW": 320
+      },
+      "offenders": [],
+      "shot": "overflow-compute-320.png"
     },
     "overflow-home-320": {
       "path": "/",
@@ -123,57 +106,6 @@
       "offenders": [],
       "shot": "overflow-home-320.png"
     },
-    "overflow-cell-390": {
-      "path": "/world/cell",
-      "top": {
-        "scrollW": 390,
-        "innerW": 390
-      },
-      "mid": {
-        "scrollW": 390,
-        "innerW": 390
-      },
-      "bottom": {
-        "scrollW": 390,
-        "innerW": 390
-      },
-      "offenders": [],
-      "shot": "overflow-cell-390.png"
-    },
-    "overflow-ephe-390": {
-      "path": "/world/ephe",
-      "top": {
-        "scrollW": 390,
-        "innerW": 390
-      },
-      "mid": {
-        "scrollW": 390,
-        "innerW": 390
-      },
-      "bottom": {
-        "scrollW": 390,
-        "innerW": 390
-      },
-      "offenders": [],
-      "shot": "overflow-ephe-390.png"
-    },
-    "overflow-omega-390": {
-      "path": "/world/omega",
-      "top": {
-        "scrollW": 390,
-        "innerW": 390
-      },
-      "mid": {
-        "scrollW": 390,
-        "innerW": 390
-      },
-      "bottom": {
-        "scrollW": 390,
-        "innerW": 390
-      },
-      "offenders": [],
-      "shot": "overflow-omega-390.png"
-    },
     "overflow-skyline-390": {
       "path": "/world/skyline",
       "top": {
@@ -191,8 +123,8 @@
       "offenders": [],
       "shot": "overflow-skyline-390.png"
     },
-    "overflow-proofgate-390": {
-      "path": "/world/proofgate",
+    "overflow-cell-390": {
+      "path": "/world/cell",
       "top": {
         "scrollW": 390,
         "innerW": 390
@@ -206,7 +138,24 @@
         "innerW": 390
       },
       "offenders": [],
-      "shot": "overflow-proofgate-390.png"
+      "shot": "overflow-cell-390.png"
+    },
+    "overflow-quburn-390": {
+      "path": "/world/quburn",
+      "top": {
+        "scrollW": 390,
+        "innerW": 390
+      },
+      "mid": {
+        "scrollW": 390,
+        "innerW": 390
+      },
+      "bottom": {
+        "scrollW": 390,
+        "innerW": 390
+      },
+      "offenders": [],
+      "shot": "overflow-quburn-390.png"
     },
     "overflow-enterprise-390": {
       "path": "/world/enterprise",
@@ -224,6 +173,23 @@
       },
       "offenders": [],
       "shot": "overflow-enterprise-390.png"
+    },
+    "overflow-compute-390": {
+      "path": "/world/compute",
+      "top": {
+        "scrollW": 390,
+        "innerW": 390
+      },
+      "mid": {
+        "scrollW": 390,
+        "innerW": 390
+      },
+      "bottom": {
+        "scrollW": 390,
+        "innerW": 390
+      },
+      "offenders": [],
+      "shot": "overflow-compute-390.png"
     },
     "overflow-home-390": {
       "path": "/",

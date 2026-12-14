@@ -179,6 +179,16 @@
   backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--hp-line);
 }
+
+/* WebKit (Safari): der Blur liegt über dem fixen Falz-Canvas, das sich pro
+   Scroll-Frame neu zeichnet — WebKit re-blurt dann jede Frame neu und ist
+   dort drastisch teurer als Chromium (gemessen: p50 der Scroll-Frame-Gaps
+   46 → 27 ms ohne Header). Opakes Papier ersetzt die Tiefenwirkung. */
+:global(html[data-webkit="1"]) .header {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--hp-paper);
+}
 .headerRow {
   display: flex;
   align-items: center;
@@ -231,8 +241,12 @@
   cursor: pointer;
 }
 /* ---------- sections ---------- */
+/* Gestreckte Bühnen: jede Section ist ein eigener Akt mit Luft über und
+   unter dem Inhalt, damit die Papier-Choreografie im Hintergrund Raum hat,
+   sich zu entfalten, während der Besucher scrollt. */
 .section {
-  padding: clamp(72px, 11vw, 150px) 0;
+  padding: clamp(160px, 24vw, 360px) 0;
+  min-height: 100vh;
   scroll-margin-top: 84px;
 }
 .hero {
@@ -250,6 +264,33 @@
 
 .heroBox {
   max-width: 640px;
+}
+/* Erste Sekunde: Konstruktions-Skizze rechts (Graphit-Gerüst der späteren
+   Cryostat-Zeichnung). Das .wrap ist der Verankerungspunkt (position:
+   relative); rechts bündig mit der wrap-Außenkante. Mobil aus — dort
+   gehört die volle Breite dem Text. */
+.heroTeaser {
+  position: absolute;
+  top: 50%;
+  right: clamp(20px, 4vw, 56px);
+  transform: translateY(-50%);
+  /* Kollisionsfrei: Breite ≤ Viewport − 2·Padding − 640px Textspalte;
+     unter 901px ist der Teaser ohnehin ausgeblendet. */
+  width: min(420px, calc(100vw - 2 * clamp(20px, 4vw, 56px) - 640px));
+  color: var(--hp-pen);
+  opacity: 1;
+  pointer-events: none;
+}
+.heroTeaser svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+}
+@media (max-width: 900px) {
+  .heroTeaser {
+    display: none;
+  }
 }
 .heroBox > * {
   animation: heroIn 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -361,7 +402,7 @@
 
 /* ---------- product cards ---------- */
 .card {
-  background: var(--hp-paper-alpha);
+  background: transparent;
   padding: clamp(22px, 3vw, 40px);
 }
 .grid3 .card {
@@ -456,23 +497,8 @@
 
 /* ---------- contact / footer ---------- */
 .contact {
-  padding-bottom: 120px;
-  background: #1e3a2b;
-  color: #f1ead8;
+  padding-bottom: 220px;
   overflow: hidden;
-}
-.contact .lead {
-  color: #d9dfce;
-}
-.contact .kicker {
-  color: #e3b28f;
-}
-.contact a {
-  color: #f1ead8;
-}
-.contact a:hover {
-  background: #f1ead8;
-  color: #1e3a2b;
 }
 .contactLine {
   position: absolute;
@@ -481,15 +507,11 @@
   height: 100%;
   width: min(100%, 640px);
   opacity: 0.3;
-  color: #f1ead8;
+  color: var(--hp-pen);
 }
 .contact .btn {
-  border-color: #f1ead8;
-  color: #f1ead8;
-}
-.contact .site .btn:hover {
-  background: #f1ead8;
-  color: #1e3a2b;
+  border-color: var(--hp-pen);
+  color: var(--hp-ink);
 }
 /* the home page scrolls softly to anchors; the run loop eases the pencil.
    Scoped with html:has([data-home]) so the rule can only ever be live while
@@ -533,7 +555,7 @@
   margin: 0;
   padding: 10px 3px;
   writing-mode: vertical-rl;
-  background: var(--hp-paper-alpha);
+  background: transparent;
   font: 500 10px/1 var(--font-plex-mono), monospace;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -592,15 +614,24 @@
   position: relative;
   margin-bottom: 8px;
 }
+/* Drei Linien. Die Pseudos hängen am 22px-schmalen span (Containing Block)
+   — geerbte left/right:11px machten sie 0px breit, übrig blieb der
+   „Minus". Auf voller span-Breite zeichnen sie die oberste und unterste
+   Linie. */
 .menuBtn span,
 .menuBtn span::before,
 .menuBtn span::after {
-  content: "";
   position: absolute;
   left: 11px;
   right: 11px;
   height: 2px;
   background: var(--hp-ink);
+}
+.menuBtn span::before,
+.menuBtn span::after {
+  content: "";
+  left: 0;
+  right: 0;
 }
 .menuBtn span {
   top: 21px;
@@ -638,22 +669,6 @@
   }
 }
 
-/* A quiet header route to the 3D playground. On smaller screens the main
-   navigation folds into the menu, so keep this link beside the menu control. */
-.quietPlayground {
-  display: none;
-  align-items: center;
-  margin-right: 14px;
-  color: var(--hp-ink);
-  font: 500 18px/1 var(--font-caveat), cursive;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.quietPlayground:hover { color: var(--hp-cu); }
-@media (max-width: 900px) {
-  .quietPlayground { display: inline-flex; }
-}
-
 @media (max-width: 640px) {
   .headerTools .btn {
     display: none;
@@ -665,17 +680,41 @@
 }
 
 /* ---------- philosophy diagram ---------- */
+/* Mobil horizontal scrollbar statt verkleinert: ein zentrales Erklärstück
+   darf auf halben Geräten nicht auf ~6 px Handschrift schrumpfen. */
+.diagramScroll {
+  margin-top: 44px;
+}
+.diagramHint {
+  display: none;
+  margin: 10px 0 0;
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hp-ink);
+  opacity: 0.55;
+}
 .diagram {
   display: block;
   width: 100%;
   height: auto;
-  margin-top: 44px;
   color: var(--hp-pen);
   fill: none;
-  /* The diagram is its own sheet — keeps the fixed figure from scribbling
-     through the RECORD stage. */
-  background: var(--hp-paper-alpha);
+  background: transparent;
   border: 1px solid var(--hp-line);
+}
+@media (max-width: 740px) {
+  .diagramScroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .diagram {
+    /* 68 % der viewBox-Breite: Labels bleiben lesbar, Rest scrollt. */
+    width: 680px;
+  }
+  .diagramHint {
+    display: block;
+  }
 }
 @media (min-width: 900px) {
   .archGrid {
@@ -869,7 +908,7 @@
   margin-top: 40px;
 }
 .pipelineStep {
-  background: var(--hp-paper-alpha);
+  background: transparent;
   padding: clamp(18px, 2.5vw, 26px);
 }
 .pipelineStepNum {
@@ -971,7 +1010,6 @@
   --hp-mark: #c33b36;
   --hp-btn: #514b41;
   --hp-btf: #f1ead8;
-  --hp-contact: #e6dece;
   font-family: var(--font-newsreader), Newsreader, serif;
   font-size: 17px;
   line-height: 1.55;
@@ -983,7 +1021,6 @@
     --hp-mark: #ff796f;
     --hp-btn: #cfc6ae;
     --hp-btf: #1a1915;
-    --hp-contact: #24221d;
   }
 }
 
@@ -1067,28 +1104,26 @@
 }
 .card,
 .grid3 .card {
-  /* Sheet over the fixed figure: 90% paper so the background cryostat reads
-     as a faint presence, not a scribble across the card. */
-  background: var(--hp-paper-alpha);
+  /* Einheitlicher Kartenstil wie im Footer-Router: freier Blick auf das Papier,
+     Konturzeichnung läuft durch die Karte, nur Border und Bleistift-Schatten. */
+  background: transparent;
   border: 1px solid var(--hp-line);
   box-shadow: var(--hp-shadow-plate);
 }
 .archItem {
   border-color: var(--hp-pen);
-  /* Same sheet-over-figure wash as cards, why and market columns — applied to
-     all five so the row reads as one rule, not half-washed. */
-  background: var(--hp-paper-alpha);
+  background: transparent;
 }
 .whyItem {
   border-color: var(--hp-pen);
-  box-shadow: 0 -0.6px 0 rgb(74 69 59 / 0.18);
-  /* Sheet over the fixed figure — same 90% paper as the cards, so late-phase
-     figure density never scribbles across these columns. */
-  background: var(--hp-paper-alpha);
+  /* Lichtregie: die Oberkante liegt im Licht der Quelle links oben,
+     dort eine helle Böschungskante statt einer zweiten Schattenkante. */
+  box-shadow: 0 -0.6px 0 rgb(255 253 246 / 0.45);
+  background: transparent;
 }
 .marketItem {
   border-color: var(--hp-line);
-  background: var(--hp-paper-alpha);
+  background: transparent;
 }
 .sourceLink,
 .card a.cardLink,
@@ -1097,9 +1132,10 @@
   text-underline-offset: 4px;
 }
 .contact {
-  background: var(--hp-contact);
+  background: transparent; /* Seam-Audit: die letzte Bahn ist dasselbe Blatt —
+     der Kasten war ein harter DOM-Schnitt über der Canvas-Bahn; die Falz-
+     behandlung am Knick übernimmt den Übergang */
   color: var(--hp-ink);
-  border-top: 1px solid var(--hp-line);
 }
 .contact .lead,
 .contact .contactNote {
@@ -1151,7 +1187,7 @@
   border: 0;
 }
 .pipelineStep {
-  background: var(--hp-paper-alpha);
+  background: transparent;
   border: 1px solid var(--hp-line);
   box-shadow: var(--hp-shadow-quiet);
 }
@@ -1213,9 +1249,13 @@
   margin: 44px 0 0;
   min-width: 0;
 }
+/* Funktionsregister in Mono: Auswahl-Texte müssen bei Kleingröße klar und
+   gleichmäßig lesen — die Handschrift bleibt den Display-Stimmen vorbehalten
+   (Founder-Zeile, Überschriften). Register wie .fieldLabel. */
 .inquiryLegend {
-  font-family: var(--font-caveat), cursive;
-  font-size: 20px;
+  font: 500 11px/1.4 var(--font-plex-mono), monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--hp-cu);
   padding: 0;
   margin-bottom: 14px;
@@ -1253,7 +1293,8 @@
   border: 1px solid var(--hp-pen);
   border-radius: 50%;
   display: inline-block;
-  vertical-align: -1px;
+  /* Ausrichtung auf das kleinere Mono-Register statt -1px (vorher 19px Caveat). */
+  vertical-align: middle;
   cursor: pointer;
 }
 .inquiryRadio:checked {
@@ -1263,8 +1304,8 @@
 }
 .inquiryLabel {
   display: inline;
-  font-family: var(--font-caveat), cursive;
-  font-size: 19px;
+  font: 500 13px/1.45 var(--font-plex-mono), monospace;
+  letter-spacing: 0.02em;
   color: var(--hp-ink);
 }
 .inquiryCardOn .inquiryLabel {
@@ -1286,7 +1327,7 @@
 .inquiryForm {
   margin-top: 6px;
   border: 1px solid var(--hp-line);
-  background: var(--hp-paper-alpha);
+  background: transparent;
   padding: 26px 28px 30px;
   box-shadow: var(--hp-shadow-quiet);
 }
@@ -1347,7 +1388,7 @@ textarea.input {
 .sentPanel {
   margin-top: 6px;
   border: 1px solid var(--hp-line);
-  background: var(--hp-paper-alpha);
+  background: transparent;
   padding: 30px 32px 34px;
   box-shadow: var(--hp-shadow-quiet);
 }
@@ -1384,6 +1425,23 @@ textarea.input {
 }
 .inquiryDirect a:hover {
   color: var(--hp-cu);
+}
+/* The founder route: one quiet handwritten line — the same Caveat voice as
+   the page headings, no card, no form. Bewusste Ausnahme vom Mono-Register:
+   Display-Größe (24–32 px), trägt kein Ausfüllen/Wählen — die Funktion liegt
+   im Link, nicht in der Schrift. */
+.inquiryFounder {
+  margin: 30px 0 0;
+  font: 600 clamp(24px, 2.4vw, 32px) / 1.25 var(--font-caveat), cursive;
+  color: var(--hp-ink);
+}
+.inquiryFounder a {
+  color: var(--hp-cu);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.inquiryFounder a:hover {
+  color: var(--hp-ink);
 }
 @media (max-width: 1100px) {
   .inquiryGrid {
@@ -1597,33 +1655,55 @@ textarea.input {
 .foldStage {
   position: fixed;
   inset: 0;
+  /* Explizite Anzeigegröße: ein Canvas mit nur inset:0 nimmt seine Bitmap-
+     Kantenlänge als CSS-Größe — auf Retina war das Blatt doppelt so groß
+     wie der Viewport und die Cursor-Falte lag bei ~2× der Mausposition. */
+  width: 100%;
+  height: 100%;
   z-index: 0;
   pointer-events: none;
 }
 
-/* Karten-Tinte: viewport-feste Ebene wie die Canvas-Bühne. Die Drucke tragen
-   ihre Dokument-Position selbst im Transform (translate = docY − scrollY,
-   A2) und der Culling-/Stift-Code rechnet in Viewport-Koordinaten — ohne
-   diesen fixen Rahmen läge die Tinte um −scrollY daneben und der Stift
-   zeichnete neben die Linie. */
+/* Karten-Tinte: dokumentverankerte Ebene. Die Drucke tragen ihre
+   Dokument-Position selbst im Transform (translate = docX/docY, A2) — der
+   Browser scrollt die Schicht nativ im Kompositor, die Tinte hinkt dem
+   Scroll nicht um einen Frame hinterher. Culling-/Pen-Code rechnet die
+   Viewport-Lage als docY − scrollY selbst nach. */
 .mapInkLayer {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
 }
 
 /* Karten-Druck: Wrapper wird per translate3d dokumentverankert — left/top
-   bleiben 0, die Platzierung schreibt ausschließlich transform (A2). */
+   bleiben 0, die Platzierung schreibt ausschließlich transform (A2), und
+   zwar nur bei Relayout (nie pro Frame). */
 .mapPrint {
   position: absolute;
   left: 0;
   top: 0;
   width: max-content;
+  /* max-content darf den Sichtbereich nie sprengen (das handschriftliche
+     Label kann breiter als der Stich sein) — sonst zoomt der Mobilbrowser
+     heraus, um den Überlauf zu zeigen, und innerWidth bleibt dauerhaft
+     vergiftet. Das Label bricht innerhalb der Kappe um. */
+  max-width: calc(100vw - 28px);
   z-index: 0;
   pointer-events: none;
   contain: layout style;
-  will-change: transform;
+  /* will-change zieht in applyPrint um (Aktivfenster: Reveal-Band oder
+     Strich-Scrub, sonst auto) — 14 permanente GPU-Layer im Ruhezustand
+     waren Budget ohne aktive Animation (qa-home-scroll-Gate). */
+}
+
+/* Reveal-Scale (0.96→1.0 beim Band-Öffnen) liegt auf einem eigenen inneren
+   Element: der Positions-Transform des Wraps bleibt dadurch statisch, das
+   Skalieren kostet keinen Layout-Bezug und wirft die Tinte nicht aus der
+   nativen Kompositor-Scrollspur. */
+.mapPrintIn {
+  display: block;
+  transform-origin: 50% 50%;
 }
 .mapFig {
   display: block;
@@ -1670,6 +1750,9 @@ textarea.input {
 .foldStampBig svg {
   color: var(--hp-cu);
   opacity: 0;
+  /* Lichtregie: der Stempel liegt auf dem Blatt und wirft seinen kleinen
+     Kontakt-Schatten nach unten rechts (Quelle links oben). */
+  filter: drop-shadow(0.7px 0.8px 0.5px rgb(45 32 18 / 0.28));
   transform: scale(1.18) rotate(-6deg);
   transition:
     opacity 480ms cubic-bezier(0.2, 0.72, 0.2, 1),
@@ -1704,5 +1787,91 @@ textarea.input {
   .foldStamp,
   .foldStampBig {
     display: none;
+  }
+}
+
+/* ---------------- Freihand-Zeichnen ---------------- */
+/* Die Einladung nach Stillstand: eine Randnotiz in Handschrift, in Cursor-
+   Nähe gesetzt vom Skript. Kein pointer-events, kein Layout-Anspruch — sie
+   ist Teil des Blatts, nicht der Oberfläche. Lichtregie: ein weicher Licht-
+   pool liegt hinter der Notiz, die Schrift trägt einen hellen Hof — die
+   Einladung liest sich wie von einer Lampe angestrahlt, auf hellem und
+   dunklem Papier. */
+.inkInvite {
+  position: fixed;
+  z-index: 40;
+  font-family: var(--font-caveat), cursive;
+  font-size: 26px;
+  line-height: 1.12;
+  color: var(--hp-ink);
+  opacity: 0;
+  transform: translateY(5px) rotate(-1.6deg);
+  transition: opacity 480ms cubic-bezier(0.22, 0.68, 0.24, 1), transform 480ms cubic-bezier(0.22, 0.68, 0.24, 1);
+  pointer-events: none;
+  /* Der Satz nennt jetzt auch das Wie und ist auf dem Handy zweizeilig —
+     die Position misst die echte Breite (Skript), hier nur die Kante. */
+  white-space: normal;
+  max-width: min(86vw, 540px);
+}
+.inkInvite::before {
+  content: "";
+  position: absolute;
+  inset: -16px -24px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 250 234 / 0.9), rgb(255 250 234 / 0));
+  z-index: -1;
+}
+.inkInvite[data-on] {
+  opacity: 0.94;
+  transform: translateY(0) rotate(-1.6deg);
+  text-shadow:
+    0 0 8px rgb(255 252 240 / 0.95),
+    0 0 20px rgb(255 240 200 / 0.55),
+    0 1px 0 rgb(255 255 252 / 0.6);
+}
+@media (prefers-color-scheme: dark) {
+  /* Dunkles Papier: der Lichtpool schrumpft auf einen Hauch (ein heller
+     Blob wäre ein Fleck), der Hof trägt warm statt weiß. */
+  .inkInvite::before {
+    background: radial-gradient(closest-side, rgb(255 240 200 / 0.22), rgb(255 240 200 / 0));
+  }
+  .inkInvite[data-on] {
+    text-shadow:
+      0 0 8px rgb(255 236 190 / 0.5),
+      0 0 22px rgb(255 220 150 / 0.3);
+  }
+}
+/* Während gezeichnet wird: keine Textauswahl, Fadenkreuz statt Pfeil. */
+:global(html[data-inking]),
+:global(html[data-inking] *) {
+  user-select: none;
+  -webkit-user-select: none;
+}
+:global(html[data-inking]) {
+  cursor: crosshair;
+}
+/* D10: Reduced Motion — die Einladung erscheint ohne Übergang oder gar
+   nicht (das Skript schaltet sie ab); hier nur der harte Schalter. */
+@media (prefers-reduced-motion: reduce) {
+  .inkInvite {
+    transition: none;
+  }
+}
+
+/* ---------------- Akzent-Buchstaben (das rote Ø) ---------------- */
+/* Der erste „o“-Buchstabe großer Überschriften dreht beim Vorbeiscrollen
+   in die Marken-Rot-Farbe des Wortmarks (EPHEMØRA). Der Zustand hängt rein
+   am Scroll (data-acc-on, gesetzt vom Skript); die Transition glättet nur
+   den Farbwechsel. Große Schrift — der Kontrast braucht hier 3:1, das Rot
+   trägt 4,39:1 auf dem Papier. */
+.writtenAcc {
+  transition: color 560ms cubic-bezier(0.22, 0.68, 0.24, 1);
+}
+.writtenAcc[data-acc-on] {
+  color: var(--hp-mark);
+}
+@media (prefers-reduced-motion: reduce) {
+  .writtenAcc {
+    transition: none;
   }
 }

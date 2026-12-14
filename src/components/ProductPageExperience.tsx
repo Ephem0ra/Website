@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { productById, products, type ProductId } from "@/lib/products";
 import { publicAssetPath } from "@/lib/site";
 import SkylineShowcase from "@/components/home/SkylineShowcase";
@@ -8,6 +9,7 @@ import ProductSketch from "@/components/home/ProductSketch";
 import PortalLink from "@/components/home/PortalLink";
 import RegionStrip from "@/components/home/RegionStrip";
 import styles from "@/components/home/product-pages.module.css";
+import touch from "@/components/product-page-touch.module.css";
 
 type PublicProductId = "skyline" | "cell" | "quburn" | "enterprise" | "compute";
 type Intent = "design" | "technology" | "evaluation" | "pilot" | "strategic" | "community";
@@ -22,6 +24,11 @@ const stories: Record<PublicProductId, {
   nextTitle: string;
   nextCopy: string;
   evidenceNote?: string;
+  /* Why-now margin note, set in the page's own hand (Caveat). Prose, not a
+     citation card: it names this month's events in one breath and ties them
+     to the product. Inline links point at the primary statements themselves
+     (agency pages, official advisories); every href is checked live. */
+  whyNow?: ReactNode;
   intent: Intent;
   primary: { label: string; href: string; external?: boolean };
   secondary?: { label: string; href: string; external?: boolean };
@@ -60,6 +67,11 @@ const stories: Record<PublicProductId, {
     ],
     nextTitle: "Available on PyPI.",
     nextCopy: "Cell 1.1.0 is available on PyPI. An independent security evaluation is still pending.",
+    whyNow: (
+      <>
+        In October 2026, <a href="https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-897f-g5gm-fmxm" target="_blank" rel="noopener noreferrer">Wasmtime</a>, the WebAssembly runtime many teams treat as the safe default, patched two critical sandbox escapes, each rated 9.9 out of 10. A sandbox is where execution safety starts, not where it ends. Cell keeps that boundary and adds what a runtime cannot supply on its own. It sets limits before the run and keeps a record a reviewer can read after it.
+      </>
+    ),
     intent: "evaluation",
     primary: { label: "View Cell on PyPI", href: "https://pypi.org/project/ephemora-cell/", external: true },
     secondary: { label: "Request a technical evaluation", href: "/?product=cell&intent=evaluation#contact" },
@@ -80,11 +92,18 @@ const stories: Record<PublicProductId, {
     nextTitle: "A private prototype.",
     nextCopy: "QuBurn is not publicly available or ready for production use. The groundwork for an external pilot and an independent security and release review are still open.",
     evidenceNote: "Its result records come from QuBurn itself. They do not independently confirm which quantum processor ran a job.",
+    whyNow: (
+      <>
+        In December 2026, researchers at <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/" target="_blank" rel="noopener noreferrer">OpenAI and Anthropic</a> disclosed weaknesses they had found in some of the cryptography protecting the internet. The <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener noreferrer">NSA, the White House cyber office and CISA</a> answered with a joint call to move to post-quantum encryption; <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" target="_blank" rel="noopener noreferrer">Britain’s NCSC</a> kept its 2031 target for migrating high-priority systems; <a href="https://x.com/Cloudflare/status/2128465067951665343" target="_blank" rel="noopener noreferrer">Cloudflare</a> pulled its full post-quantum deadline from 2029 to 2027; and <a href="https://www.ibm.com/think/news/ibm-advances-quantum-safe-security-nsa-post-quantum-cryptography" target="_blank" rel="noopener noreferrer">IBM</a> laid out how businesses should upgrade their cryptographic defenses as US officials called for faster action. The migration has become a schedule rather than a research agenda. QuBurn is built for the record side of that schedule. Every quantum job is tied to an approval ticket, the returned result is kept beside it, and a reviewer can check both later.
+      </>
+    ),
     intent: "pilot",
     primary: { label: "Discuss a potential quantum pilot", href: "/?product=quburn&intent=pilot#contact" },
   },
   enterprise: {
-    eyebrow: "Private product · evaluation by arrangement",
+    /* Eyebrow beschreibt die Funktion (Muster wie cell/quburn), nicht den
+       Status — die Status-Pill darüber zeigt ihn bereits wortgleich. */
+    eyebrow: "Untrusted code · defined limits",
     headline: "Explore a controlled code run for your workload.",
     intro: "Enterprise is a private offer for organizations evaluating how untrusted code can run with defined access and resource limits. A non-production evaluation is discussed individually; there is no public package or benchmark.",
     sectionTitle: "How an evaluation takes shape",
@@ -97,11 +116,16 @@ const stories: Record<PublicProductId, {
     ],
     nextTitle: "Evaluation by arrangement.",
     nextCopy: "There is no public package or benchmark. Productive use requires a separate commercial license, and pilot terms are still being prepared.",
+    whyNow: (
+      <>
+        Since September 2026, the <a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act" target="_blank" rel="noopener noreferrer">Cyber Resilience Act</a> requires manufacturers to report an actively exploited vulnerability within 24 hours, and its main obligations apply from December 2027. The teams that will meet that date calmly are the ones that can already show what their software did, under which code, within which limits. Enterprise is built to make that demonstration the default. It runs untrusted code under controlled limits and keeps a record a reviewer or a regulator can read.
+      </>
+    ),
     intent: "evaluation",
     primary: { label: "Discuss an Enterprise evaluation", href: "/?product=enterprise&intent=evaluation#contact" },
   },
   compute: {
-    eyebrow: "In development · Design partners wanted",
+    eyebrow: "Describe a job · plan the run",
     headline: "Describe the work, not the machine.",
     intro: "Compute is being developed around a simple idea: describe a job and what it needs, then plan how it should run. We are looking for design partners with concrete workloads to help shape those early decisions.",
     sectionTitle: "What we want to make easier",
@@ -120,13 +144,16 @@ const stories: Record<PublicProductId, {
   },
 };
 
-const buildOptions: Array<{ label: string; copy: string; intent: Intent }> = [
-  { label: "Become a Design Partner", copy: "Help shape an early product around real work.", intent: "design" },
-  { label: "Explore a Technology Partnership", copy: "Discuss how our products could fit with your work.", intent: "technology" },
-  { label: "Request a Technical Evaluation", copy: "Talk through a specific product and requirement.", intent: "evaluation" },
-  { label: "Discuss a Pilot Project", copy: "Scope a focused first project together.", intent: "pilot" },
-  { label: "Investment & Strategic Opportunities", copy: "Discuss the company and longer-term opportunities.", intent: "strategic" },
-];
+/* Closing section of every product page: exactly two ways onward — one
+   conversation (the inquiry carries the product) and the next product. The
+   full contact menu stays on the homepage contact section. */
+const nextProductId: Record<PublicProductId, PublicProductId> = {
+  skyline: "cell",
+  cell: "quburn",
+  quburn: "enterprise",
+  enterprise: "compute",
+  compute: "skyline",
+};
 
 function contactHref(product: PublicProductId, intent: Intent) {
   return `/?product=${product}&intent=${intent}#contact`;
@@ -175,7 +202,9 @@ export function ProductPageExperience({ id }: { id: PublicProductId }) {
             <div className={styles.heroCopy}>
               <p className={styles.status}><i aria-hidden="true" />{product.status}</p>
               <p className={styles.productName}>{product.name}</p>
-              <h1 id="product-title">{story.headline}</h1>
+              {/* Fokus-Ziel nach Welt-Übergang (focusWorldTarget): der Titel
+                  statt main — Screenreader kündigt den Produktnamen. */}
+              <h1 id="product-title" tabIndex={-1} data-world-focus="">{story.headline}</h1>
               <p className={styles.lead}>{story.intro}</p>
               <div className={styles.heroActions}>
                 <a className={styles.primaryButton} href={story.primary.href} target={story.primary.external ? "_blank" : undefined} rel={story.primary.external ? "noopener noreferrer" : undefined}>
@@ -188,10 +217,10 @@ export function ProductPageExperience({ id }: { id: PublicProductId }) {
               <div className={styles.plateFrame}>
                 <ProductSketch id={id} label={`Pencil drawing of how ${product.name} works`} />
               </div>
-              <figcaption className={styles.plateCaption}>Pencil drawing — not a product screenshot</figcaption>
+              <figcaption className={styles.plateCaption}>Pencil drawing, not a product screenshot</figcaption>
             </figure>
           </div>
-          <a className={styles.scrollCue} href="#overview">{product.scrollCue}</a>
+          <a className={`${styles.scrollCue} ${touch.cue}`} href="#overview">{product.scrollCue}</a>
         </section>
 
         <ProductScrollStory id={id} title={story.sectionTitle} lead={story.sectionLead} beats={story.sections} />
@@ -213,6 +242,7 @@ export function ProductPageExperience({ id }: { id: PublicProductId }) {
             <p className={styles.sectionIndex}>CURRENT STAGE</p>
             <h2 id="status-heading">{story.nextTitle}</h2>
             <p>{story.nextCopy}</p>
+            {story.whyNow && <p className={styles.whyNow}>{story.whyNow}</p>}
             {story.evidenceNote && <p className={styles.evidenceNote}>{story.evidenceNote}</p>}
           </div>
         {id === "skyline" ? (
@@ -240,23 +270,18 @@ export function ProductPageExperience({ id }: { id: PublicProductId }) {
           <div className={styles.buildIntro}>
             <p className={styles.sectionIndex}>WORK WITH US</p>
             <h2 id="build-heading">Build with EPHEMØRA.</h2>
-            <p>Pick the kind of conversation that fits. We’ll include {product.name} in the inquiry so you don’t have to start from scratch.</p>
+            <p>One conversation is enough. We’ll include {product.name} in the inquiry so you don’t have to start from scratch.</p>
           </div>
-          <div className={styles.buildGrid}>
-            {buildOptions.map((option, optionIndex) => (
-              <Link className={styles.buildOption} href={contactHref(id, option.intent)} key={option.intent}>
-                <span>{String(optionIndex + 1).padStart(2, "0")}</span>
-                <strong>{option.label}</strong>
-                <p>{option.copy}</p>
-                <i aria-hidden="true">↗</i>
-              </Link>
-            ))}
-            <a className={styles.buildOption} href="https://github.com/MichaelS1011/Ephemora-Skyline" target="_blank" rel="noopener noreferrer">
-              <span>06</span>
-              <strong>Join the Community</strong>
-              <p>Meet the open-source project through Skyline on GitHub.</p>
-              <i aria-hidden="true">↗</i>
-            </a>
+          <div className={styles.closingRow}>
+            <Link className={styles.primaryButton} href={contactHref(id, story.intent)}>
+              Start the conversation <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className={styles.nextProduct} href={`/world/${nextProductId[id]}`}>
+              <span>Next product</span>
+              <strong>{productById[nextProductId[id]].name}</strong>
+              <p>{productById[nextProductId[id]].tagline}</p>
+              <i aria-hidden="true">→</i>
+            </Link>
           </div>
         </section>
       </main>
@@ -264,7 +289,7 @@ export function ProductPageExperience({ id }: { id: PublicProductId }) {
       <footer className={styles.footer}>
         <Link href="/" className={styles.wordmark}>EPHEM<span>Ø</span>RA</Link>
         <span>Company in formation · {product.name}</span>
-        <nav aria-label="Legal links"><Link href="/licenses">Licenses</Link><Link href="/privacy">Privacy</Link><Link href="/">All products</Link></nav>
+        <nav aria-label="Legal links"><Link href="/licenses" className={touch.footLink}>Licenses</Link><Link href="/privacy" className={touch.footLink}>Privacy</Link><Link href="/" className={touch.footLink}>All products</Link></nav>
       </footer>
     </div>
   );

@@ -96,7 +96,8 @@
 }
 
 .printCaption {
-  font: 500 10.5px/1.4 var(--font-mono), ui-monospace, monospace;
+  /* Funktions-Text-Boden 11 px (wie storyCaption auf den Produktseiten). */
+  font: 500 11px/1.4 var(--font-mono), ui-monospace, monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgb(37 33 26 / 0.72);
@@ -109,17 +110,28 @@
     flex-direction: column;
   }
   .mapExcerpt {
-    /* 3 Zeilen Answer + Name + Padding müssen unter die Pin-Höhe passen. */
-    min-height: 136px;
+    /* 3 Zeilen Answer + Name + Padding müssen unter die Pin-Höhe passen.
+       Kompakter als auf dem Desktop, damit der Hero (Status, Headline, CTA)
+       oben schnell kommt — der Streifen frisst sonst die erste Sekunde. */
+    min-height: 112px;
   }
   .print {
+    /* Druck als kompakte Zeile (Figur links, Marginalie rechts) statt
+       vollbremt unter der Karte — spart ~110 px bis zum Hero. */
+    grid-template-columns: 116px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
     width: 100%;
     border-left: 0;
     border-top: 1px dashed rgb(37 33 26 / 0.3);
-    padding: 10px 16px 12px;
+    padding: 10px 16px 11px;
   }
   .printSvg {
-    max-width: 240px;
+    width: 116px;
+    max-width: none;
+  }
+  .printCaption {
+    text-align: left;
   }
   .mapLabel {
     left: 8px;
@@ -132,4 +144,28 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+}
+
+/* Dunkles Papier: dieselbe Platte in der Nacht-Palette der Produktseiten
+   (product-pages Dark: Papier #201e19, Tinte #ede5d2, Kupfer aufgeheitert) —
+   vorher blieb der Streifen als helles Band auf der dunklen Seite stehen,
+   während die eigene Hero-Platte (ProductSketch) sich mit-adaptierte. */
+@media (prefers-color-scheme: dark) {
+  .strip {
+    background: #201e19;
+    color: #ede5d2;
+    border-color: rgb(237 229 210 / 0.3);
+    box-shadow: 0 1px 0 rgb(237 229 210 / 0.1), 0 10px 26px rgb(0 0 0 / 0.45);
+  }
+  .pin { background: #c9a284; }
+  .pinDot { border-color: #c9a284; background: #201e19; }
+  .mapLabel {
+    background: rgb(32 30 25 / 0.93);
+    border-left-color: #c9a284;
+  }
+  .mapLabelName { color: #ede5d2; }
+  .mapLabelNote { color: #b5ab92; }
+  .print { border-color: rgb(237 229 210 / 0.3); }
+  .printSvg { color: #ede5d2; }
+  .printCaption { color: rgb(237 229 210 / 0.66); }
 }

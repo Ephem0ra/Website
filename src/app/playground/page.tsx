@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { products } from "@/lib/products";
-import { productUrl, publicAssetPath, siteUrl } from "@/lib/site";
+import { productUrl, siteUrl } from "@/lib/site";
+import Diorama from "@/components/diorama/Diorama";
 import styles from "./playground.module.css";
 
-const TITLE = "EPHEMØRA Playground — Paper Pass.";
+const TITLE = "EPHEMØRA Playground · The Evolution of Artificial Intelligence.";
 const DESCRIPTION =
-  "An optional 3D paper world with free drive, a pass-hunt mode and a knowledge route of 13 stations on AI and quantum. The world is supplementary: every product keeps its status, evidence limits and canonical page on the regular website.";
+  "A cinematic, fully interactive 3D diorama: an artificial intelligence grows on one floating platform — from empty site and infrastructure to a glowing data center, a forming neural network, data ingestion, training, evaluation and deployment. A 60-second time-lapse you scrub and play yourself, with a full 360-degree camera. Purely procedural, built entirely in code.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
         url: siteUrl("og/opengraph-image"),
         width: 1200,
         height: 630,
-        alt: "EPHEMØRA Playground — Paper Pass, an optional 3D paper world.",
+        alt: "EPHEMØRA Playground · The Evolution of Artificial Intelligence, an interactive 3D diorama.",
       },
     ],
   },
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
         url: siteUrl("og/opengraph-image"),
         width: 1200,
         height: 630,
-        alt: "EPHEMØRA Playground — Paper Pass, an optional 3D paper world.",
+        alt: "EPHEMØRA Playground · The Evolution of Artificial Intelligence, an interactive 3D diorama.",
       },
     ],
   },
@@ -58,31 +59,36 @@ export default function PlaygroundPage() {
         </Link>
       </div>
 
-      <div className={styles.stage}>
-        <iframe
-          src={publicAssetPath("playground/playground.html")}
-          title="Paper Pass — the optional EPHEMØRA 3D playground"
-          allow="fullscreen"
-        />
+      {/* <main>-Landmark: der Fokus-Fallback der Übergänge (focusWithFallback)
+          sucht main — ohne sie fällt der Fokus auf BODY. */}
+      <main className={styles.stage}>
+        <Diorama />
+        {/* Crawlers and screen readers get the route's subject in text; the
+            diorama itself is a canvas and carries no readable content. */}
         <div className={styles.readable}>
           <h2>About this playground</h2>
           <p>
-            Paper Pass is an optional 3D paper world: free drive and a pass-hunt mode across a mountain,
-            a quarry and a forest — starting on the Ephem0ra campus. A knowledge route lines the world
-            with 13 stations of simple, funny facts on AI and quantum, and a drone camera follows your
-            drive. It is a supplement to the website, not a product page. The world runs in your browser
-            and keeps its progress in local storage on your device.
+            The Evolution of Artificial Intelligence is a cinematic, fully interactive 3D diorama.
+            On one floating cutaway platform, an AI campus comes into existence over a simulated
+            180 days — infrastructure and cooling first, then the data center, hundreds of GPU
+            racks installed rack by rack, a neural network forming in the air above, data pouring
+            in, training waves, evaluation screens, and finally deployment to the terminals on the
+            platform edge. The 60-second time-lapse never runs on its own: you scrub the timeline
+            or press play. A full 360-degree camera lets you orbit, zoom and pan freely, with
+            preset views for the data center, the neural network and the complete overview. The
+            world is built entirely procedurally in code: no external models, textures or footage.
+            It is a supplement to the website, not a product page.
           </p>
-          <p>The canonical product records, with their exact status and evidence limits:</p>
+          <p>The canonical product records, with their exact status and evidence limits.</p>
           <ul>
             {products.map((product) => (
               <li key={product.id}>
-                <Link href={productUrl(product.id)}>{product.name}</Link> — {product.status}
+                <Link href={productUrl(product.id)}>{product.name}</Link> · {product.status}
               </li>
             ))}
           </ul>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

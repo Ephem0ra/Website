@@ -101,7 +101,18 @@ void main() {
   gl_FragColor = vec4(col * alpha, alpha);
 }`;
 
-const CLAIMS = ["Unbreakable.", "100 % secure.", "Trustless.", "Unhackable.", "Revolutionary."];
+/* The refusal sheet (copy review 2026-12): industry hype promises without
+   records — deliberately free of security absolutes ("unbreakable",
+   "100 % secure", "trustless", …). The brand must not prime those words,
+   even to burn them; each line is a trust claim EPHEMØRA refuses because
+   it ships no record. */
+const CLAIMS = [
+  "Autonomous by default.",
+  "Trusted by design.",
+  "Self-verifying.",
+  "Zero risk.",
+  "No records needed.",
+];
 
 function compile(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
   const sh = gl.createShader(type);
@@ -213,7 +224,7 @@ function drawSheet(
   ctx.fillStyle = palette.mut;
   ctx.font = `400 ${notePx}px ${bodyFamily}`;
   y += claimPx * 1.25;
-  ctx.fillText("Ephemora — Trust Begins at Execution.", bx + claimPx * 0.5, y);
+  ctx.fillText("Ephemora · Trust Begins at Execution.", bx + claimPx * 0.5, y);
 
   /* The boundary rule: where the sheet catches fire. */
   y += Math.max(28, H * 0.05);

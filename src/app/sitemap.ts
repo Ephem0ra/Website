@@ -2,13 +2,18 @@
    products.ts; kein lastModified (erfundene Daten verboten, research.md). */
 import type { MetadataRoute } from "next";
 import { products } from "@/lib/products";
-import { siteUrl } from "@/lib/site";
+import { productUrl, siteUrl } from "@/lib/site";
+
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteUrl(), changeFrequency: "monthly", priority: 1 },
+    { url: siteUrl("playground/"), changeFrequency: "monthly", priority: 0.7 },
+    { url: siteUrl("licenses/"), changeFrequency: "yearly", priority: 0.4 },
+    { url: siteUrl("privacy/"), changeFrequency: "yearly", priority: 0.4 },
     ...products.map((p) => ({
-      url: siteUrl(`world/${p.id}`),
+      url: productUrl(p.id),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

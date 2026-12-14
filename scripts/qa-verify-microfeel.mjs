@@ -6,7 +6,8 @@
    4) family card lift on hover
    Writes into ./.qa-browser. Usage: node scripts/qa-verify-microfeel.mjs */
 import { chromium } from "/Users/mimiai/ephemora-site-v2-atlas/node_modules/playwright-core/index.mjs";
-const BASE = "http://127.0.0.1:3001";
+const BASE = (process.env.QA_BASE || "http://127.0.0.1:4411/Website").replace(/\/+$/, "");
+const U = (p) => BASE + (p === "/" ? "/" : p) + "/";
 const SHELL = "/Users/mimiai/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell";
 const OUT = new URL("../.qa-browser/", import.meta.url).pathname;
 const browser = await chromium.launch({ executablePath: SHELL, args: ["--no-sandbox", "--use-gl=swiftshader", "--enable-unsafe-swiftshader"] });
@@ -55,7 +56,7 @@ const tip = await dp.evaluate(() => {
 console.log("seal tooltip on focus:", JSON.stringify(tip));
 await dp.screenshot({ path: OUT + "after-focus-seal-tooltip.png" });
 // family card hover lift on home
-await dp.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: 30000 });
+await dp.goto(U("/"), { waitUntil: "domcontentloaded", timeout: 30000 });
 await dp.waitForTimeout(1200);
 // dismiss cover if present
 const coverBtn = dp.locator("#paper-cover button:not([disabled])").first();

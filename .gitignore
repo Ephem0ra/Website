@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# qoder session scratch (probes, shots, per-run builds)
+/.qoder-shots/
+/.qoder-probe/
+/.qoder-serve*/
+/out-prev/
+/.qoder-scratch/

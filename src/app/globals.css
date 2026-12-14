@@ -25,8 +25,10 @@
   /* Pencil offset shadows — the shared plate vocabulary for every page
      (homepage .site tokens alias these; product/record sheets use them directly).
      Buttons press hardest, sheets/cards carry the plate shadow, small panels stay quiet. */
-  --hp-shadow-btn: 1.2px 1.1px 0 -0.35px rgb(74 69 59 / 0.36), -0.6px -0.35px 0 -0.2px rgb(74 69 59 / 0.18);
-  --hp-shadow-plate: 1.1px 1px 0 -0.4px rgb(74 69 59 / 0.24), -0.55px -0.4px 0 -0.2px rgb(74 69 59 / 0.12);
+  /* Lichtregie: Quelle links oben — dunkle Kante unten rechts, Lichtkante
+     (Papier wirft eine helle Böschungskante zurück) oben links. */
+  --hp-shadow-btn: 1.2px 1.1px 0 -0.35px rgb(74 69 59 / 0.36), -0.6px -0.35px 0 -0.2px rgb(255 253 246 / 0.5);
+  --hp-shadow-plate: 1.1px 1px 0 -0.4px rgb(74 69 59 / 0.24), -0.55px -0.4px 0 -0.2px rgb(255 253 246 / 0.45);
   --hp-shadow-quiet: 1px 1px 0 -0.35px rgb(74 69 59 / 0.2);
   /* C3 · Shared paper-grain registry — the one place the site's grain lives.
      --paper-grain is the CANONICAL sheet texture: src/app/paper-grain.svg, a
@@ -36,7 +38,6 @@
      would re-rasterize on every repaint. External file over data-URI so every
      page shares one cached request. Consumers (add yours here):
        · globals.css [data-route-sheet] — the route transition sheet
-       · home.module.css --paper-texture (aliased, every home wedge/sheet)
        · record-page.module.css .page — licenses/privacy record sheets
      The homepage is a documented EXCEPTION: its paper field uses a finer,
      warmer bespoke 220px tile, and its fixed figure is masked by a bespoke
@@ -93,13 +94,22 @@
    homepage theme — every page whose paper flips (home, product pages) gets
    coherent controls automatically. Pages whose palette does NOT flip pin
    their scheme locally (record-page.module.css .page stays light). */
-html { color-scheme: light dark; }
+html {
+  color-scheme: light dark;
+  /* Quer-Overflow wird an der Wurzel beschnitten, nicht versteckt: hidden
+     lässt den scrollbaren Überlauf weiter in scrollWidth einfließen, und
+     genau der löst auf Handys das shrink-to-fit aus (Seite rendert 0.63×
+     zu klein, innerWidth lügt). clip kappt die Overflow-Fläche selbst —
+     kein Zoom-out, keine Klebe-Effekte auf sticky/fixed. */
+  overflow-x: clip;
+}
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 ::selection { background: var(--c-red-ink); color: var(--c-paper); }
 @media (prefers-reduced-motion: reduce) {
@@ -370,18 +380,12 @@ canvas[data-canvas-look]:focus-visible { outline-offset: -4px; }
   pointer-events: auto;
 }
 
-[data-world-phase="cover"] [data-route-sheet],
-[data-world-phase="reveal"] [data-route-sheet] {
+/* Arbitrierung: solange die World-Transition-Bühne läuft, bleibt das
+   Route-Sheet abseits (Geschwister-Selektor — das Sheet hängt neben dem
+   data-world-phase-Wrapper, nicht in ihm). */
+[data-world-phase="cover"] ~ [data-route-sheet],
+[data-world-phase="reveal"] ~ [data-route-sheet] {
   display: none !important;
-}
-
-.world-transition__panel {
-  position: absolute;
-  top: -8%;
-  width: 51%;
-  height: 116%;
-  background: var(--c-paper);
-  will-change: transform;
 }
 
 .world-transition__panel--left {
@@ -496,7 +500,6 @@ canvas[data-canvas-look]:focus-visible { outline-offset: -4px; }
   width: 51%;
   height: 116%;
   background: var(--c-paper);
-  will-change: transform;
   backface-visibility: hidden;
 }
 .world-transition__panel--left {
@@ -603,7 +606,6 @@ canvas[data-canvas-look]:focus-visible { outline-offset: -4px; }
   background-repeat: repeat;
   clip-path: polygon(0 0, 100% 0, 100% 96%, 88% 100%, 72% 95%, 54% 100%, 36% 95%, 18% 100%, 0 96%);
   transform-origin: top center;
-  will-change: transform, opacity;
   backface-visibility: hidden;
 }
 .world-transition__route-mark {
@@ -667,21 +669,18 @@ canvas[data-canvas-look]:focus-visible { outline-offset: -4px; }
   inset: 0;
   background: rgb(37 33 26 / 0.22);
   opacity: 0;
-  will-change: opacity;
 }
 .world-transition__ring {
   position: absolute;
   inset: 0;
   background: #8a4f2e;
   clip-path: circle(0px at 50% 50%);
-  will-change: clip-path;
 }
 .world-transition__disc {
   position: absolute;
   inset: 0;
   background: #f1ead8;
   clip-path: circle(0px at 50% 50%);
-  will-change: clip-path;
 }
 /* Papier-Ecken-Fold: gegenüberliegende Dog-ears, transform-only (P1). */
 .world-transition__foldC {
@@ -692,7 +691,6 @@ canvas[data-canvas-look]:focus-visible { outline-offset: -4px; }
   clip-path: polygon(0 0, 100% 0, 100% 100%);
   box-shadow: -6px 6px 14px rgb(37 33 26 / 0.16);
   opacity: 0;
-  will-change: transform, opacity;
 }
 .world-transition__foldC--tr {
   top: 0;
@@ -721,7 +719,6 @@ canvas[data-canvas-look]:focus-visible { outline-offset: -4px; }
   transform: translate(-50%, -50%);
   text-align: center;
   opacity: 0;
-  will-change: transform, opacity;
   max-width: min(80vw, 560px);
 }
 .world-transition__slipName {
@@ -749,5 +746,32 @@ canvas[data-canvas-look]:focus-visible { outline-offset: -4px; }
   inset: 0;
   background: #f1ead8;
   opacity: 0;
+}
+
+/* will-change nur während der aktiven Phase — Haus-Standard (vgl.
+   home-trust.module.css: Deklaration nach der Animation ab­bauen), keine
+   Permanent-Layer im Ruhestand. data-phase fällt nach der Transition auf
+   "idle" und gibt die Layer frei; Cover/Reveal — auch rückwärts — setzt
+   sie beim Start frisch. */
+.world-transition[data-phase="cover"] .world-transition__panel,
+.world-transition[data-phase="reveal"] .world-transition__panel {
+  will-change: transform;
+}
+.world-transition[data-phase="cover"] .world-transition__wash,
+.world-transition[data-phase="reveal"] .world-transition__wash,
+.world-transition[data-phase="cover"] .world-transition__flat,
+.world-transition[data-phase="reveal"] .world-transition__flat {
   will-change: opacity;
+}
+.world-transition[data-phase="cover"] .world-transition__ring,
+.world-transition[data-phase="reveal"] .world-transition__ring,
+.world-transition[data-phase="cover"] .world-transition__disc,
+.world-transition[data-phase="reveal"] .world-transition__disc {
+  will-change: clip-path;
+}
+.world-transition[data-phase="cover"] .world-transition__foldC,
+.world-transition[data-phase="reveal"] .world-transition__foldC,
+.world-transition[data-phase="cover"] .world-transition__slip,
+.world-transition[data-phase="reveal"] .world-transition__slip {
+  will-change: transform, opacity;
 }

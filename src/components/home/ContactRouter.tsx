@@ -271,7 +271,7 @@ export default function ContactRouter() {
       </fieldset>
 
       <div aria-live="polite" className={styles.inquiryHint}>
-        {cat && !handoff ? `${cat.label} selected — choose or change the product below.` : communitySelected ? "Skyline’s GitHub project opens directly; this option does not create a membership or email subscription." : ""}
+        {cat && !handoff ? `${cat.label} selected. Choose or change the product below.` : communitySelected ? "Skyline’s GitHub project opens directly; this option does not create a membership or email subscription." : ""}
       </div>
 
       {cat && !handoff && (
@@ -344,6 +344,18 @@ export default function ContactRouter() {
           {copied ? "Copied" : "Copy"}
         </button>
         <span role="status" className={styles.copyStatus}>{copied ? "Address copied to the clipboard" : ""}</span>
+      </p>
+
+      <p className={styles.inquiryFounder}>
+        Talk with the founder,{" "}
+        <a
+          href="https://www.linkedin.com/in/michael-soppa/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Talk with the founder, Michael Soppa on LinkedIn. This link opens LinkedIn in a new tab."
+        >
+          Michael Soppa on LinkedIn ↗
+        </a>
       </p>
     </div>
   );

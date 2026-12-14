@@ -1,2242 +1,3152 @@
 {
   "meta": {
-    "BASE": "http://127.0.0.1:3001",
-    "at": "2026-11-23T00:29:47.154Z"
+    "base": "http://127.0.0.1:3000",
+    "generatedAt": "2026-12-10T10:17:17.370Z",
+    "viewports": {
+      "mobile": {
+        "width": 366,
+        "height": 844
+      },
+      "narrow": {
+        "width": 320,
+        "height": 700
+      },
+      "landscape": {
+        "width": 844,
+        "height": 390
+      }
+    },
+    "targetSizeMinimumPx": 24,
+    "limitations": [
+      "No performance or frame-rate claim is made; the playground FPS readout is observed, not judged.",
+      "The playground 3D app is exercised through its own HUD readouts, not pixel-measured.",
+      "Playground content inside the iframe is checked for boot, controls and keyboard drive only."
+    ]
   },
   "pages": {
+    "intro": {
+      "fresh": {
+        "introLive": true,
+        "overflow": "hidden",
+        "skipButton": true,
+        "canvasCount": 1
+      },
+      "skipped": {
+        "action": "clicked",
+        "introLive": false,
+        "overflow": "hidden auto",
+        "seen": "1"
+      },
+      "revisit": {
+        "introLive": false,
+        "overflow": "hidden auto"
+      },
+      "bypass": {
+        "introLive": false,
+        "overflow": "hidden auto",
+        "h1": "Make digital work easier to understand."
+      },
+      "consoleErrors": 0
+    },
     "/": {
-      "consoleErrors": 0,
-      "scroll": {
-        "H": 10373,
-        "vh": 900,
-        "reveals": 9,
-        "maxVisible": 1,
-        "maxProgress": 0,
-        "zones": [
-          "01 · HERO",
-          "02 · VISION",
-          "03 · CELL",
-          "04 · EPHE",
-          "05 · OMEGA",
-          "06 · SKYLINE",
-          "07 · PROOFGATE",
-          "08 · ENTERPRISE",
-          "09 · THREAD"
-        ]
+      "status": 200,
+      "heading": "Make digital work easier to understand.",
+      "skipLink": {
+        "focused": true,
+        "mainVisible": true,
+        "nextFocusInsideMain": true
       },
-      "clickables": [
-        {
-          "tag": "a",
-          "text": "EPHEMØRA",
-          "href": "#top",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 40,
-          "y": 20,
-          "w": 93,
-          "h": 28,
+      "anchors": {
+        "products": {
+          "before": 0,
+          "after": 803,
+          "hash": "#products",
+          "visible": true,
+          "heading": "Five tools for better computing work."
+        },
+        "philosophy": {
+          "before": 0,
+          "after": 2861,
+          "hash": "#philosophy",
+          "visible": true,
+          "heading": "Different products. A clearer view of computing."
+        },
+        "how": {
+          "before": 0,
+          "after": 3616,
+          "hash": "#how",
+          "visible": true,
+          "heading": "How Cell handles a run."
+        },
+        "why": {
+          "before": 0,
+          "after": 4547,
+          "hash": "#why",
+          "visible": true,
+          "heading": "The Next Generation of Computing Needs More Than Performance"
+        },
+        "markets": {
+          "before": 0,
+          "after": 5353,
+          "hash": "#markets",
+          "visible": true,
+          "heading": "Designed for Environments Where Trust Matters."
+        },
+        "contact": {
+          "before": 0,
+          "after": 6087,
+          "hash": "#contact",
+          "visible": true,
+          "heading": "Build Trust Into the Execution Layer."
+        }
+      },
+      "deepLinks": {
+        "products": {
+          "hash": "#products",
           "visible": true
         },
-        {
-          "tag": "a",
-          "text": "VISION",
-          "href": "#vision",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1082,
-          "y": 26,
-          "w": 50,
-          "h": 17,
+        "philosophy": {
+          "hash": "#philosophy",
           "visible": true
         },
-        {
-          "tag": "a",
-          "text": "PRODUCTS",
-          "href": "#products",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1160,
-          "y": 26,
-          "w": 67,
-          "h": 17,
+        "how": {
+          "hash": "#how",
           "visible": true
         },
-        {
-          "tag": "a",
-          "text": "COMPANY",
-          "href": "#company",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1255,
-          "y": 26,
-          "w": 59,
-          "h": 17,
+        "why": {
+          "hash": "#why",
           "visible": true
         },
-        {
-          "tag": "a",
-          "text": "CONTACT",
-          "href": "#contact",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1341,
-          "y": 26,
-          "w": 59,
-          "h": 17,
+        "markets": {
+          "hash": "#markets",
           "visible": true
         },
-        {
-          "tag": "a",
-          "text": "Skip to content",
-          "href": "#top",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": -1,
-          "y": -1,
-          "w": 1,
-          "h": 1,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Cell AVAILABLE A sealed room for untrusted code.",
-          "href": "/world/cell",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 208,
-          "y": 8278,
-          "w": 333,
-          "h": 161,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "EPHE IN DEVELOPMENT An AI assistant that keeps t",
-          "href": "/world/ephe",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 553,
-          "y": 8278,
-          "w": 333,
-          "h": 161,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ØMEGA OPEN SOURCE A method that makes AI agents ",
-          "href": "/world/omega",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 899,
-          "y": 8278,
-          "w": 333,
-          "h": 161,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Skyline OPEN SOURCE A codebase you can walk like",
-          "href": "/world/skyline",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 208,
-          "y": 8450,
-          "w": 333,
-          "h": 161,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ProofGate TESTNET PROTOTYPE An agent gets paid o",
-          "href": "/world/proofgate",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 553,
-          "y": 8450,
-          "w": 333,
-          "h": 161,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Ephemora Enterprise NOT RELEASED One governed pi",
-          "href": "/world/enterprise",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 899,
-          "y": 8450,
-          "w": 333,
-          "h": 161,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "START THE CONVERSATION →",
-          "href": "mailto:ephem0ra@proton.me?subject=Investor%20%E2%80%94%20the%20ephemeral%20era",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 237,
-          "y": 9954,
-          "w": 208,
-          "h": 33,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "BECOME A DESIGN PARTNER →",
-          "href": "mailto:ephem0ra@proton.me?subject=Design%20partner",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 586,
-          "y": 9954,
-          "w": 217,
-          "h": 33,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "TELL US YOUR USE CASE →",
-          "href": "mailto:ephem0ra@proton.me?subject=Builder%20%E2%80%94%20use%20case",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 936,
-          "y": 9913,
-          "w": 200,
-          "h": 33,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "GET CELL",
-          "href": "https://pypi.org/project/ephemora-cell/",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 936,
-          "y": 9954,
-          "w": 67,
-          "h": 33,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ephem0ra@proton.me",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 918,
-          "y": 10104,
-          "w": 314,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "GITHUB",
-          "href": "https://github.com/MichaelS1011",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 564,
-          "y": 10292,
-          "w": 50,
-          "h": 33,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "VISION",
-          "href": "#vision",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 638,
-          "y": 10292,
-          "w": 50,
-          "h": 33,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "CONTACT",
-          "href": "#contact",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 712,
-          "y": 10292,
-          "w": 59,
-          "h": 33,
+        "contact": {
+          "hash": "#contact",
           "visible": true
         }
+      },
+      "productLinks": [
+        "/world/cell",
+        "/world/compute",
+        "/world/enterprise",
+        "/world/quburn",
+        "/world/skyline"
       ],
-      "nav_Vision": {
-        "from": 0,
-        "to": 900,
-        "moved": true
-      },
-      "nav_Products": {
-        "from": 0,
-        "to": 1800,
-        "moved": true
-      },
-      "nav_Company": {
-        "from": 0,
-        "to": 8595,
-        "moved": true
-      },
-      "nav_Contact": {
-        "from": 0,
-        "to": 9170,
-        "moved": true
-      },
-      "familyLink": {
-        "ok": false
-      },
-      "links": {
-        "ext": [
-          {
-            "href": "https://pypi.org/project/ephemora-cell/",
-            "rel": "noopener noreferrer"
-          }
+      "labelledBy": [],
+      "contactHandoff": {
+        "checked": [
+          "evaluation"
         ],
-        "mailCount": 5,
-        "mailSample": [
-          "mailto:ephem0ra@proton.me",
-          "mailto:ephem0ra@proton.me?subject=Investor%20%E2%80%94%20the",
-          "mailto:ephem0ra@proton.me?subject=Design%20partner"
+        "formLabel": "Request a Technical Evaluation inquiry",
+        "productValue": "cell",
+        "contactInView": true
+      },
+      "external": [
+        {
+          "href": "https://www.cisa.gov/news-events/news/cisa-us-and-international-partners-release-guide-secure-adoption-agentic-ai",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://files.gao.gov/reports/GAO-26-107759/index.html",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://csrc.nist.gov/pubs/ir/8587/final",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://github.com/MichaelS1011/Ephemora-Skyline",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://github.com/MichaelS1011",
+          "rel": "noopener noreferrer"
+        }
+      ],
+      "scrollInput": {
+        "wheelBefore": 0,
+        "wheelAfter": 650,
+        "pageDownBefore": 0,
+        "pageDownAfter": 57
+      },
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 803,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 3478,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 6955,
+          "offenders": []
+        }
+      ],
+      "smallTargets": {
+        "minimum": 24,
+        "measured": 42,
+        "violations": [],
+        "exempt": [
+          {
+            "tag": "a",
+            "text": "Source: CISA + international partners · Agentic AI guidance (May 2026)",
+            "width": 349,
+            "height": 18,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Source: U.S. GAO · Quantum strategy review (March 2026)",
+            "width": 280,
+            "height": 18,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Source: NIST IR 8587 · Token & assertion security (September 2026)",
+            "width": 334,
+            "height": 18,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "ephem0ra@proton.me",
+            "width": 109,
+            "height": 19,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "button",
+            "text": "Copy",
+            "width": 55,
+            "height": 23,
+            "exemptBy": "spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Products",
+            "width": 43,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Platform",
+            "width": 44,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "How It Works",
+            "width": 69,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Why Now",
+            "width": 47,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Markets",
+            "width": 42,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "ephem0ra@proton.me",
+            "width": 105,
+            "height": 21,
+            "exemptBy": "spacing"
+          },
+          {
+            "tag": "a",
+            "text": "GitHub",
+            "width": 35,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Playground",
+            "width": 54,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Licenses",
+            "width": 40,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Privacy",
+            "width": 36,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          }
         ]
       },
-      "sheetPhase": "running",
-      "sheetHandoff": {
-        "ok": true,
-        "url": "http://127.0.0.1:3001/world/cell"
-      }
+      "consoleErrors": 0
     },
-    "/world/cell": {
-      "consoleErrors": 0,
-      "scroll": {
-        "H": 5495,
-        "vh": 900,
-        "reveals": 9,
-        "maxVisible": 9,
-        "maxProgress": 0,
-        "zones": []
+    "history": {
+      "fragmentBack": {
+        "hash": "#products",
+        "sameDocument": true
       },
-      "clickables": [
-        {
-          "tag": "a",
-          "text": "← THE PAPER WORLD",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 40,
-          "y": 26,
-          "w": 150,
-          "h": 17,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "EPHEMØRA",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1307,
-          "y": 20,
-          "w": 93,
-          "h": 28,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Install from PyPI →",
-          "href": "https://pypi.org/project/ephemora-cell/",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 508,
-          "w": 179,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Read the source →",
-          "href": "https://github.com/MichaelS1011/ephemora-cell",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 255,
-          "y": 508,
-          "w": 182,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "button",
-          "text": "a polite job",
-          "href": null,
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 2344,
-          "w": 105,
-          "h": 31,
-          "visible": true
-        },
-        {
-          "tag": "button",
-          "text": "a greedy job",
-          "href": null,
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 214,
-          "y": 2344,
-          "w": 105,
-          "h": 31,
-          "visible": true
-        },
-        {
-          "tag": "button",
-          "text": "Run",
-          "href": null,
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 2633,
-          "w": 66,
-          "h": 42,
-          "visible": true
-        },
-        {
-          "tag": "button",
-          "text": "Reset",
-          "href": null,
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 179,
-          "y": 2633,
-          "w": 80,
-          "h": 42,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Install from PyPI →",
-          "href": "https://pypi.org/project/ephemora-cell/",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 4722,
-          "w": 179,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Read the source →",
-          "href": "https://github.com/MichaelS1011/ephemora-cell",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 255,
-          "y": 4722,
-          "w": 182,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "← BACK TO THE PAPER WORLD",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 64,
-          "y": 4800,
-          "w": 217,
-          "h": 17,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "PREVIOUS ← Ephemora Enterprise",
-          "href": "/world/enterprise",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 5099,
-          "w": 173,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "NEXT EPHE →",
-          "href": "/world/ephe",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 542,
-          "y": 5099,
-          "w": 61,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Cell",
-          "href": "/world/cell",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 5184,
-          "w": 45,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "EPHE",
-          "href": "/world/ephe",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 166,
-          "y": 5184,
-          "w": 45,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ØMEGA",
-          "href": "/world/omega",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 231,
-          "y": 5184,
-          "w": 52,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Skyline",
-          "href": "/world/skyline",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 303,
-          "y": 5184,
-          "w": 66,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ProofGate",
-          "href": "/world/proofgate",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 389,
-          "y": 5184,
-          "w": 81,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Ephemora Enterprise",
-          "href": "/world/enterprise",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 5236,
-          "w": 153,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ephem0ra@proton.me",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 603,
-          "y": 5435,
-          "w": 119,
-          "h": 17,
-          "visible": true
-        },
-        {
-          "tag": "button",
-          "text": "Ø Open evidence inspector PROOF",
-          "href": null,
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1356,
-          "y": 812,
-          "w": 64,
-          "h": 64,
-          "visible": true
-        }
-      ],
-      "ctas": [
-        {
-          "tag": "a",
-          "text": "Install from PyPI →",
-          "href": "https://pypi.org/project/ephemora-cell/",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 508,
-          "w": 179,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Read the source →",
-          "href": "https://github.com/MichaelS1011/ephemora-cell",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 255,
-          "y": 508,
-          "w": 182,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Install from PyPI →",
-          "href": "https://pypi.org/project/ephemora-cell/",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 4722,
-          "w": 179,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Read the source →",
-          "href": "https://github.com/MichaelS1011/ephemora-cell",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 255,
-          "y": 4722,
-          "w": 182,
-          "h": 46,
-          "visible": true
-        }
-      ],
-      "evidence": {
-        "open": true,
-        "focusIn": {
-          "tag": "BUTTON",
-          "inDialog": true
-        },
-        "closed": true,
-        "focusBack": "Evidence for cell: 8 of 8 attack vectors blocked — and every run leaves a signed receipt"
+      "playgroundRoute": {
+        "url": "http://127.0.0.1:3000/playground/",
+        "title": "EPHEMØRA Playground — Paper Pass."
       },
-      "nav": {
-        "back": "/",
-        "family": [
-          "/world/enterprise",
-          "/world/ephe",
-          "/world/cell",
-          "/world/omega",
-          "/world/skyline",
-          "/world/proofgate"
-        ]
+      "backToHome": {
+        "url": "http://127.0.0.1:3000/?intro=0#products",
+        "heading": "Make digital work easier to understand."
       },
-      "nextNav": {
-        "ok": true,
-        "url": "http://127.0.0.1:3001/world/cell"
-      },
-      "cellRunDemo": {
-        "reachedFinal": true,
-        "waxLink": 1
-      }
+      "consoleErrors": 1
     },
-    "/world/ephe": {
-      "consoleErrors": 0,
-      "scroll": {
-        "H": 4902,
-        "vh": 900,
-        "reveals": 8,
-        "maxVisible": 8,
-        "maxProgress": 0,
-        "zones": []
-      },
-      "clickables": [
-        {
-          "tag": "a",
-          "text": "← THE PAPER WORLD",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 40,
-          "y": 26,
-          "w": 150,
-          "h": 17,
-          "visible": true
+    "home-mobile-menu": {
+      "closed": {
+        "expanded": "false",
+        "display": "none",
+        "box": {
+          "width": 44,
+          "height": 44
         },
-        {
-          "tag": "a",
-          "text": "EPHEMØRA",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1307,
-          "y": 20,
-          "w": 93,
-          "h": 28,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "View source →",
-          "href": "https://github.com/bemlerlabs/ephe",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 508,
-          "w": 154,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Talk to us →",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 230,
-          "y": 508,
-          "w": 137,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "View source →",
-          "href": "https://github.com/bemlerlabs/ephe",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 4129,
-          "w": 154,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Talk to us →",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 230,
-          "y": 4129,
-          "w": 137,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "← BACK TO THE PAPER WORLD",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 64,
-          "y": 4207,
-          "w": 217,
-          "h": 17,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "PREVIOUS ← Cell",
-          "href": "/world/cell",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 4507,
-          "w": 61,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "NEXT ØMEGA →",
-          "href": "/world/omega",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 525,
-          "y": 4507,
-          "w": 78,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Cell",
-          "href": "/world/cell",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 4592,
-          "w": 45,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "EPHE",
-          "href": "/world/ephe",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 166,
-          "y": 4592,
-          "w": 45,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ØMEGA",
-          "href": "/world/omega",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 231,
-          "y": 4592,
-          "w": 52,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Skyline",
-          "href": "/world/skyline",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 303,
-          "y": 4592,
-          "w": 66,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ProofGate",
-          "href": "/world/proofgate",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 389,
-          "y": 4592,
-          "w": 81,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Ephemora Enterprise",
-          "href": "/world/enterprise",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 4644,
-          "w": 153,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ephem0ra@proton.me",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 603,
-          "y": 4841,
-          "w": 119,
-          "h": 17,
-          "visible": true
-        },
-        {
-          "tag": "button",
-          "text": "Ø Open evidence inspector PROOF",
-          "href": null,
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1356,
-          "y": 812,
-          "w": 64,
-          "h": 64,
-          "visible": true
-        }
-      ],
-      "ctas": [
-        {
-          "tag": "a",
-          "text": "View source →",
-          "href": "https://github.com/bemlerlabs/ephe",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 508,
-          "w": 154,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "View source →",
-          "href": "https://github.com/bemlerlabs/ephe",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 4129,
-          "w": 154,
-          "h": 46,
-          "visible": true
-        }
-      ],
-      "evidence": {
-        "open": true,
-        "focusIn": {
-          "tag": "BUTTON",
-          "inDialog": true
-        },
-        "closed": true,
-        "focusBack": "Evidence for ephe: In development — no public run evidence yet"
-      },
-      "nav": {
-        "back": "/",
-        "family": [
-          "/world/cell",
-          "/world/omega",
-          "/world/ephe",
-          "/world/skyline",
-          "/world/proofgate",
-          "/world/enterprise"
+        "links": [
+          "#products",
+          "#philosophy",
+          "#how",
+          "#why",
+          "#markets",
+          "/playground/",
+          "#contact"
         ]
       },
-      "nextNav": {
-        "ok": true,
-        "url": "http://127.0.0.1:3001/world/ephe"
-      }
+      "open": {
+        "expanded": "true",
+        "display": "flex",
+        "visibleLinks": 7
+      },
+      "afterAnchor": {
+        "hash": "#contact",
+        "expanded": "false",
+        "contactVisible": true
+      },
+      "consoleErrors": 0
     },
-    "/world/omega": {
-      "consoleErrors": 0,
-      "scroll": {
-        "H": 4902,
-        "vh": 900,
-        "reveals": 8,
-        "maxVisible": 8,
-        "maxProgress": 0,
-        "zones": []
-      },
-      "clickables": [
+    "home-mobile": {
+      "overflow": [
         {
-          "tag": "a",
-          "text": "← THE PAPER WORLD",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 40,
-          "y": 26,
-          "w": 150,
-          "h": 17,
-          "visible": true
+          "point": "top",
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
         },
         {
-          "tag": "a",
-          "text": "EPHEMØRA",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1307,
-          "y": 20,
-          "w": 93,
-          "h": 28,
-          "visible": true
+          "point": 0.5,
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 4640,
+          "offenders": []
         },
         {
-          "tag": "a",
-          "text": "View on GitHub →",
-          "href": "https://github.com/MichaelS1011/0mega-Modus",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 493,
-          "w": 175,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "View on GitHub →",
-          "href": "https://github.com/MichaelS1011/0mega-Modus",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 4123,
-          "w": 175,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "← BACK TO THE PAPER WORLD",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 64,
-          "y": 4199,
-          "w": 217,
-          "h": 17,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "PREVIOUS ← EPHE",
-          "href": "/world/ephe",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 4499,
-          "w": 61,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "NEXT Skyline →",
-          "href": "/world/skyline",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 529,
-          "y": 4499,
-          "w": 74,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Cell",
-          "href": "/world/cell",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 4584,
-          "w": 45,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "EPHE",
-          "href": "/world/ephe",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 166,
-          "y": 4584,
-          "w": 45,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ØMEGA",
-          "href": "/world/omega",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 231,
-          "y": 4584,
-          "w": 52,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Skyline",
-          "href": "/world/skyline",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 303,
-          "y": 4584,
-          "w": 66,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ProofGate",
-          "href": "/world/proofgate",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 389,
-          "y": 4584,
-          "w": 81,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Ephemora Enterprise",
-          "href": "/world/enterprise",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 4636,
-          "w": 153,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ephem0ra@proton.me",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 603,
-          "y": 4841,
-          "w": 119,
-          "h": 17,
-          "visible": true
-        },
-        {
-          "tag": "button",
-          "text": "Ø Open evidence inspector PROOF",
-          "href": null,
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1356,
-          "y": 812,
-          "w": 64,
-          "h": 64,
-          "visible": true
+          "point": 1,
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 9280,
+          "offenders": []
         }
       ],
-      "ctas": [
-        {
-          "tag": "a",
-          "text": "View on GitHub →",
-          "href": "https://github.com/MichaelS1011/0mega-Modus",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 493,
-          "w": 175,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "View on GitHub →",
-          "href": "https://github.com/MichaelS1011/0mega-Modus",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 4123,
-          "w": 175,
-          "h": 44,
-          "visible": true
-        }
-      ],
-      "evidence": {
-        "open": true,
-        "focusIn": {
-          "tag": "BUTTON",
-          "inDialog": true
-        },
-        "closed": true,
-        "focusBack": "Evidence for omega: Seven functions, one rule: never claim what you did not verify"
-      },
-      "nav": {
-        "back": "/",
-        "family": [
-          "/world/ephe",
-          "/world/skyline",
-          "/world/cell",
-          "/world/omega",
-          "/world/proofgate",
-          "/world/enterprise"
+      "smallTargets": {
+        "minimum": 24,
+        "measured": 37,
+        "violations": [],
+        "exempt": [
+          {
+            "tag": "a",
+            "text": "Playground",
+            "width": 67,
+            "height": 18,
+            "exemptBy": "spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Source: U.S. GAO · Quantum strategy review (March 2026)",
+            "width": 280,
+            "height": 18,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "ephem0ra@proton.me",
+            "width": 109,
+            "height": 19,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "button",
+            "text": "Copy",
+            "width": 55,
+            "height": 23,
+            "exemptBy": "spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Products",
+            "width": 43,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Platform",
+            "width": 44,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "How It Works",
+            "width": 69,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Why Now",
+            "width": 47,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Markets",
+            "width": 42,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "ephem0ra@proton.me",
+            "width": 105,
+            "height": 21,
+            "exemptBy": "spacing"
+          },
+          {
+            "tag": "a",
+            "text": "GitHub",
+            "width": 35,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Playground",
+            "width": 54,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Licenses",
+            "width": 40,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Privacy",
+            "width": 36,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          }
         ]
       },
-      "nextNav": {
-        "ok": true,
-        "url": "http://127.0.0.1:3001/world/omega"
-      }
+      "consoleErrors": 0
+    },
+    "home-narrow": {
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "overflow": 0,
+          "scrollY": 4970,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 320,
+          "innerWidth": 320,
+          "overflow": 0,
+          "scrollY": 9939,
+          "offenders": []
+        }
+      ],
+      "smallTargets": {
+        "minimum": 24,
+        "measured": 37,
+        "violations": [],
+        "exempt": [
+          {
+            "tag": "a",
+            "text": "Playground",
+            "width": 67,
+            "height": 18,
+            "exemptBy": "spacing"
+          },
+          {
+            "tag": "a",
+            "text": "ephem0ra@proton.me",
+            "width": 109,
+            "height": 19,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "button",
+            "text": "Copy",
+            "width": 55,
+            "height": 23,
+            "exemptBy": "spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Products",
+            "width": 43,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Platform",
+            "width": 44,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "How It Works",
+            "width": 69,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Why Now",
+            "width": 47,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Markets",
+            "width": 42,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "ephem0ra@proton.me",
+            "width": 105,
+            "height": 21,
+            "exemptBy": "spacing"
+          },
+          {
+            "tag": "a",
+            "text": "GitHub",
+            "width": 35,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Playground",
+            "width": 54,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Licenses",
+            "width": 40,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Privacy",
+            "width": 36,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          }
+        ]
+      },
+      "consoleErrors": 0
+    },
+    "home-landscape": {
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 844,
+          "innerWidth": 844,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 844,
+          "innerWidth": 844,
+          "overflow": 0,
+          "scrollY": 4003,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 844,
+          "innerWidth": 844,
+          "overflow": 0,
+          "scrollY": 8006,
+          "offenders": []
+        }
+      ],
+      "smallTargets": {
+        "minimum": 24,
+        "measured": 37,
+        "violations": [],
+        "exempt": [
+          {
+            "tag": "a",
+            "text": "Playground",
+            "width": 67,
+            "height": 18,
+            "exemptBy": "spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Source: CISA + international partners · Agentic AI guidance (May 2026)",
+            "width": 349,
+            "height": 18,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Source: U.S. GAO · Quantum strategy review (March 2026)",
+            "width": 280,
+            "height": 18,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Source: NIST IR 8587 · Token & assertion security (September 2026)",
+            "width": 334,
+            "height": 18,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "ephem0ra@proton.me",
+            "width": 109,
+            "height": 19,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "button",
+            "text": "Copy",
+            "width": 55,
+            "height": 23,
+            "exemptBy": "spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Products",
+            "width": 43,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Platform",
+            "width": 44,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "How It Works",
+            "width": 69,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Why Now",
+            "width": 47,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Markets",
+            "width": 42,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "ephem0ra@proton.me",
+            "width": 105,
+            "height": 21,
+            "exemptBy": "spacing"
+          },
+          {
+            "tag": "a",
+            "text": "GitHub",
+            "width": 35,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Playground",
+            "width": 54,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Licenses",
+            "width": 40,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          },
+          {
+            "tag": "a",
+            "text": "Privacy",
+            "width": 36,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          }
+        ]
+      },
+      "consoleErrors": 0
+    },
+    "home-reduced": {
+      "media": true,
+      "sections": {
+        "products": {
+          "opacity": 1,
+          "visibility": "visible",
+          "width": 673.1875,
+          "height": 130.53125
+        },
+        "philosophy": {
+          "opacity": 1,
+          "visibility": "visible",
+          "width": 673.1875,
+          "height": 130.53125
+        },
+        "how": {
+          "opacity": 1,
+          "visibility": "visible",
+          "width": 673.1875,
+          "height": 65.265625
+        },
+        "why": {
+          "opacity": 1,
+          "visibility": "visible",
+          "width": 673.1875,
+          "height": 195.796875
+        },
+        "markets": {
+          "opacity": 1,
+          "visibility": "visible",
+          "width": 673.1875,
+          "height": 130.53125
+        },
+        "contact": {
+          "opacity": 1,
+          "visibility": "visible",
+          "width": 558.59375,
+          "height": 130.53125
+        }
+      },
+      "consoleErrors": 0
     },
     "/world/skyline": {
-      "consoleErrors": 0,
-      "scroll": {
-        "H": 4902,
-        "vh": 900,
-        "reveals": 8,
-        "maxVisible": 8,
-        "maxProgress": 0,
-        "zones": []
+      "status": 200,
+      "heading": "See your codebase as a city.",
+      "heroName": {
+        "text": "01 / 05Explore · Learn · BuildReleased — open source, Apache-2.0SkylineSee your codebase as a city.Skyline turns a project folder into a 3D city you can explore. Select a marked file to see where a rule matched and read its suggested fix. Forge is a separate workspace for building and testing small apps.Explore the example↗View Skyline on GitHubExplore Skyline ↓",
+        "hasName": true
       },
-      "clickables": [
+      "beats": [
         {
-          "tag": "a",
-          "text": "← THE PAPER WORLD",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 40,
-          "y": 26,
-          "w": 150,
-          "h": 17,
+          "heading": "Start with a project",
+          "copy": 192,
           "visible": true
         },
         {
-          "tag": "a",
-          "text": "EPHEMØRA",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1307,
-          "y": 20,
-          "w": 93,
-          "h": 28,
+          "heading": "Find your way around",
+          "copy": 184,
           "visible": true
         },
         {
-          "tag": "a",
-          "text": "View source →",
-          "href": "https://github.com/MichaelS1011/ephemora-skyline",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 508,
-          "w": 154,
-          "h": 46,
+          "heading": "Review a file",
+          "copy": 193,
           "visible": true
         },
         {
-          "tag": "a",
-          "text": "Talk to us →",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 230,
-          "y": 508,
-          "w": 137,
-          "h": 46,
+          "heading": "Learn by exploring",
+          "copy": 202,
           "visible": true
         },
         {
-          "tag": "a",
-          "text": "View source →",
-          "href": "https://github.com/MichaelS1011/ephemora-skyline",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 4123,
-          "w": 154,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Talk to us →",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 230,
-          "y": 4123,
-          "w": 137,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "← BACK TO THE PAPER WORLD",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 64,
-          "y": 4201,
-          "w": 217,
-          "h": 17,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "PREVIOUS ← ØMEGA",
-          "href": "/world/omega",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 4500,
-          "w": 78,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "NEXT ProofGate →",
-          "href": "/world/proofgate",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 508,
-          "y": 4500,
-          "w": 95,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Cell",
-          "href": "/world/cell",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 4585,
-          "w": 45,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "EPHE",
-          "href": "/world/ephe",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 166,
-          "y": 4585,
-          "w": 45,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ØMEGA",
-          "href": "/world/omega",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 231,
-          "y": 4585,
-          "w": 52,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Skyline",
-          "href": "/world/skyline",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 303,
-          "y": 4585,
-          "w": 66,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ProofGate",
-          "href": "/world/proofgate",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 389,
-          "y": 4585,
-          "w": 81,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Ephemora Enterprise",
-          "href": "/world/enterprise",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 4637,
-          "w": 153,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ephem0ra@proton.me",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 603,
-          "y": 4841,
-          "w": 119,
-          "h": 17,
-          "visible": true
-        },
-        {
-          "tag": "button",
-          "text": "Ø Open evidence inspector PROOF",
-          "href": null,
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1356,
-          "y": 812,
-          "w": 64,
-          "h": 64,
+          "heading": "Build in Forge",
+          "copy": 208,
           "visible": true
         }
       ],
-      "ctas": [
+      "labelledBy": [],
+      "skip": {
+        "text": "Skip to content",
+        "target": true
+      },
+      "nav": [
         {
-          "tag": "a",
-          "text": "View source →",
-          "href": "https://github.com/MichaelS1011/ephemora-skyline",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 508,
-          "w": 154,
-          "h": 46,
-          "visible": true
+          "text": "Products",
+          "href": "/#products"
         },
         {
-          "tag": "a",
-          "text": "View source →",
-          "href": "https://github.com/MichaelS1011/ephemora-skyline",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 4123,
-          "w": 154,
-          "h": 46,
-          "visible": true
+          "text": "What connects them",
+          "href": "/#philosophy"
+        },
+        {
+          "text": "Build with EPHEMØRA ↗",
+          "href": "/?product=skyline&intent=community#contact"
         }
       ],
-      "evidence": {
-        "open": true,
-        "focusIn": {
-          "tag": "BUTTON",
-          "inDialog": true
+      "productLinks": [
+        "/world/skyline"
+      ],
+      "external": [
+        {
+          "href": "https://github.com/MichaelS1011/Ephemora-Skyline",
+          "rel": "noopener noreferrer"
         },
-        "closed": true,
-        "focusBack": "Evidence for skyline: A real 3D city rendered by the app — and a classroom mode that ships with it"
-      },
-      "nav": {
-        "back": "/",
-        "family": [
-          "/world/omega",
-          "/world/proofgate",
-          "/world/cell",
-          "/world/ephe",
-          "/world/skyline",
-          "/world/enterprise"
+        {
+          "href": "https://github.com/MichaelS1011/Ephemora-Skyline",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://github.com/MichaelS1011/Ephemora-Skyline/releases/latest",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://github.com/MichaelS1011/Ephemora-Skyline",
+          "rel": "noopener noreferrer"
+        }
+      ],
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 2597,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 5193,
+          "offenders": []
+        }
+      ],
+      "smallTargets": {
+        "minimum": 24,
+        "measured": 22,
+        "violations": [],
+        "exempt": [
+          {
+            "tag": "a",
+            "text": "Explore Skyline ↓",
+            "width": 80,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          }
         ]
       },
-      "nextNav": {
-        "ok": true,
-        "url": "http://127.0.0.1:3001/world/skyline"
-      }
+      "ctaHandoff": {
+        "url": "http://127.0.0.1:3000/?product=skyline&intent=community#contact",
+        "productValue": null,
+        "formLabel": null
+      },
+      "consoleErrors": 1
     },
-    "/world/proofgate": {
-      "consoleErrors": 0,
-      "scroll": {
-        "H": 4902,
-        "vh": 900,
-        "reveals": 8,
-        "maxVisible": 8,
-        "maxProgress": 0,
-        "zones": []
+    "/world/cell": {
+      "status": 200,
+      "heading": "Run WebAssembly with clear limits.",
+      "heroName": {
+        "text": "02 / 05Controlled software executionAvailable on PyPI — version 1.1.0CellRun WebAssembly with clear limits.Cell runs small programs packaged with WebAssembly, a format that helps software work across systems. You set what a program can access, how long it can run, and how many resources it can use. Save an optional record for review.View Cell on PyPI↗Request a technical evaluationInspect the execution boundary ↓",
+        "hasName": true
       },
-      "clickables": [
+      "beats": [
         {
-          "tag": "a",
-          "text": "← THE PAPER WORLD",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 40,
-          "y": 26,
-          "w": 150,
-          "h": 17,
+          "heading": "Start with a packaged program",
+          "copy": 195,
           "visible": true
         },
         {
-          "tag": "a",
-          "text": "EPHEMØRA",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1307,
-          "y": 20,
-          "w": 93,
-          "h": 28,
+          "heading": "Choose its access",
+          "copy": 198,
           "visible": true
         },
         {
-          "tag": "a",
-          "text": "View source →",
-          "href": "https://github.com/MichaelS1011/ephemora-proofgate",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 508,
-          "w": 154,
-          "h": 46,
+          "heading": "Set run limits",
+          "copy": 181,
           "visible": true
         },
         {
-          "tag": "a",
-          "text": "Talk to us →",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 230,
-          "y": 508,
-          "w": 137,
-          "h": 46,
+          "heading": "Run within those choices",
+          "copy": 197,
           "visible": true
         },
         {
-          "tag": "a",
-          "text": "View source →",
-          "href": "https://github.com/MichaelS1011/ephemora-proofgate",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 4123,
-          "w": 154,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Talk to us →",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 230,
-          "y": 4123,
-          "w": 137,
-          "h": 46,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "← BACK TO THE PAPER WORLD",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 64,
-          "y": 4201,
-          "w": 217,
-          "h": 17,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "PREVIOUS ← Skyline",
-          "href": "/world/skyline",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 4500,
-          "w": 74,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "NEXT Ephemora Enterprise →",
-          "href": "/world/enterprise",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 430,
-          "y": 4500,
-          "w": 173,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Cell",
-          "href": "/world/cell",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 4585,
-          "w": 45,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "EPHE",
-          "href": "/world/ephe",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 166,
-          "y": 4585,
-          "w": 45,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ØMEGA",
-          "href": "/world/omega",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 231,
-          "y": 4585,
-          "w": 52,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Skyline",
-          "href": "/world/skyline",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 303,
-          "y": 4585,
-          "w": 66,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ProofGate",
-          "href": "/world/proofgate",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 389,
-          "y": 4585,
-          "w": 81,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Ephemora Enterprise",
-          "href": "/world/enterprise",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 4637,
-          "w": 153,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ephem0ra@proton.me",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 603,
-          "y": 4841,
-          "w": 119,
-          "h": 17,
-          "visible": true
-        },
-        {
-          "tag": "button",
-          "text": "Ø Open evidence inspector PROOF",
-          "href": null,
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1356,
-          "y": 812,
-          "w": 64,
-          "h": 64,
+          "heading": "Keep a run record",
+          "copy": 233,
           "visible": true
         }
       ],
-      "ctas": [
+      "labelledBy": [],
+      "skip": {
+        "text": "Skip to content",
+        "target": true
+      },
+      "nav": [
         {
-          "tag": "a",
-          "text": "View source →",
-          "href": "https://github.com/MichaelS1011/ephemora-proofgate",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 508,
-          "w": 154,
-          "h": 46,
-          "visible": true
+          "text": "Products",
+          "href": "/#products"
         },
         {
-          "tag": "a",
-          "text": "View source →",
-          "href": "https://github.com/MichaelS1011/ephemora-proofgate",
-          "target": "_blank",
-          "rel": "noopener noreferrer",
-          "disabled": false,
-          "x": 64,
-          "y": 4123,
-          "w": 154,
-          "h": 46,
-          "visible": true
+          "text": "What connects them",
+          "href": "/#philosophy"
+        },
+        {
+          "text": "Build with EPHEMØRA ↗",
+          "href": "/?product=cell&intent=evaluation#contact"
         }
       ],
-      "evidence": {
-        "open": true,
-        "focusIn": {
-          "tag": "BUTTON",
-          "inDialog": true
+      "productLinks": [
+        "/world/cell"
+      ],
+      "external": [
+        {
+          "href": "https://pypi.org/project/ephemora-cell/",
+          "rel": "noopener noreferrer"
         },
-        "closed": true,
-        "focusBack": "Evidence for proofgate: Testnet prototype — you can re-run every check yourself"
-      },
-      "nav": {
-        "back": "/",
-        "family": [
-          "/world/skyline",
-          "/world/enterprise",
-          "/world/cell",
-          "/world/ephe",
-          "/world/omega",
-          "/world/proofgate"
+        {
+          "href": "https://github.com/MichaelS1011/Ephemora-Skyline",
+          "rel": "noopener noreferrer"
+        }
+      ],
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 1946,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 3891,
+          "offenders": []
+        }
+      ],
+      "smallTargets": {
+        "minimum": 24,
+        "measured": 18,
+        "violations": [],
+        "exempt": [
+          {
+            "tag": "a",
+            "text": "Inspect the execution boundary ↓",
+            "width": 143,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          }
         ]
       },
-      "nextNav": {
-        "ok": true,
-        "url": "http://127.0.0.1:3001/world/proofgate"
-      }
+      "ctaHandoff": {
+        "url": "http://127.0.0.1:3000/?product=cell&intent=evaluation#contact",
+        "productValue": "cell",
+        "formLabel": "Request a Technical Evaluation inquiry"
+      },
+      "consoleErrors": 1
+    },
+    "/world/quburn": {
+      "status": 200,
+      "heading": "Approve a quantum job before it runs.",
+      "heroName": {
+        "text": "03 / 05Quantum job handoffPrivate prototype — pilot conversations on requestQuBurnApprove a quantum job before it runs.QuBurn links a quantum job to an approval ticket, the run accepted under that ticket, and the result returned. It is a private prototype for teams exploring how to handle delegated quantum jobs.Discuss a potential quantum pilot↗See how QuBurn fits ↓",
+        "hasName": true
+      },
+      "beats": [
+        {
+          "heading": "Define the handoff",
+          "copy": 183,
+          "visible": true
+        },
+        {
+          "heading": "Approve the handoff",
+          "copy": 144,
+          "visible": true
+        },
+        {
+          "heading": "Accept the ticket once",
+          "copy": 181,
+          "visible": true
+        },
+        {
+          "heading": "Return the result",
+          "copy": 164,
+          "visible": true
+        },
+        {
+          "heading": "What the record shows",
+          "copy": 171,
+          "visible": true
+        }
+      ],
+      "labelledBy": [],
+      "skip": {
+        "text": "Skip to content",
+        "target": true
+      },
+      "nav": [
+        {
+          "text": "Products",
+          "href": "/#products"
+        },
+        {
+          "text": "What connects them",
+          "href": "/#philosophy"
+        },
+        {
+          "text": "Build with EPHEMØRA ↗",
+          "href": "/?product=quburn&intent=pilot#contact"
+        }
+      ],
+      "productLinks": [
+        "/world/quburn"
+      ],
+      "external": [
+        {
+          "href": "https://github.com/MichaelS1011/Ephemora-Skyline",
+          "rel": "noopener noreferrer"
+        }
+      ],
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 1951,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 3901,
+          "offenders": []
+        }
+      ],
+      "smallTargets": {
+        "minimum": 24,
+        "measured": 17,
+        "violations": [],
+        "exempt": [
+          {
+            "tag": "a",
+            "text": "See how QuBurn fits ↓",
+            "width": 101,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          }
+        ]
+      },
+      "ctaHandoff": {
+        "url": "http://127.0.0.1:3000/?product=quburn&intent=pilot#contact",
+        "productValue": "quburn",
+        "formLabel": "Discuss a Pilot Project inquiry"
+      },
+      "consoleErrors": 1
     },
     "/world/enterprise": {
-      "consoleErrors": 0,
-      "scroll": {
-        "H": 4362,
-        "vh": 900,
-        "reveals": 7,
-        "maxVisible": 7,
-        "maxProgress": 0,
-        "zones": []
+      "status": 200,
+      "heading": "Explore a controlled code run for your workload.",
+      "heroName": {
+        "text": "04 / 05Private product · evaluation by arrangementPrivate product · evaluation by arrangementEphemora EnterpriseExplore a controlled code run for your workload.Enterprise is a private offer for organizations evaluating how untrusted code can run with defined access and resource limits. A non-production evaluation is discussed individually; there is no public package or benchmark.Discuss an Enterprise evaluation↗Read the commercial boundary ↓",
+        "hasName": true
       },
-      "clickables": [
+      "beats": [
         {
-          "tag": "a",
-          "text": "← THE PAPER WORLD",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 40,
-          "y": 26,
-          "w": 150,
-          "h": 17,
+          "heading": "Start with one workload",
+          "copy": 170,
           "visible": true
         },
         {
-          "tag": "a",
-          "text": "EPHEMØRA",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1307,
-          "y": 20,
-          "w": 93,
-          "h": 28,
+          "heading": "Map today's setup",
+          "copy": 155,
           "visible": true
         },
         {
-          "tag": "a",
-          "text": "Talk to us →",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 64,
-          "y": 545,
-          "w": 135,
-          "h": 44,
+          "heading": "Agree an evaluation",
+          "copy": 197,
           "visible": true
         },
         {
-          "tag": "a",
-          "text": "Talk to us →",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 64,
-          "y": 3585,
-          "w": 135,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "← BACK TO THE PAPER WORLD",
-          "href": "/",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 64,
-          "y": 3661,
-          "w": 217,
-          "h": 17,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "PREVIOUS ← ProofGate",
-          "href": "/world/proofgate",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 3961,
-          "w": 95,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "NEXT Cell →",
-          "href": "/world/cell",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 554,
-          "y": 3961,
-          "w": 49,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Cell",
-          "href": "/world/cell",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 4046,
-          "w": 45,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "EPHE",
-          "href": "/world/ephe",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 166,
-          "y": 4046,
-          "w": 45,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ØMEGA",
-          "href": "/world/omega",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 231,
-          "y": 4046,
-          "w": 52,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Skyline",
-          "href": "/world/skyline",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 303,
-          "y": 4046,
-          "w": 66,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ProofGate",
-          "href": "/world/proofgate",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 389,
-          "y": 4046,
-          "w": 81,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "Ephemora Enterprise",
-          "href": "/world/enterprise",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 101,
-          "y": 4098,
-          "w": 153,
-          "h": 44,
-          "visible": true
-        },
-        {
-          "tag": "a",
-          "text": "ephem0ra@proton.me",
-          "href": "mailto:ephem0ra@proton.me",
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 603,
-          "y": 4301,
-          "w": 119,
-          "h": 17,
-          "visible": true
-        },
-        {
-          "tag": "button",
-          "text": "Ø Open evidence inspector PROOF",
-          "href": null,
-          "target": null,
-          "rel": null,
-          "disabled": false,
-          "x": 1356,
-          "y": 812,
-          "w": 64,
-          "h": 64,
+          "heading": "Review what it answers",
+          "copy": 210,
           "visible": true
         }
       ],
-      "ctas": [],
-      "evidence": {
-        "open": true,
-        "focusIn": {
-          "tag": "BUTTON",
-          "inDialog": true
-        },
-        "closed": true,
-        "focusBack": "Evidence for enterprise: Not released — nothing to install or buy"
+      "labelledBy": [],
+      "skip": {
+        "text": "Skip to content",
+        "target": true
       },
-      "nav": {
-        "back": "/",
-        "family": [
-          "/world/proofgate",
-          "/world/cell",
-          "/world/ephe",
-          "/world/omega",
-          "/world/skyline",
-          "/world/enterprise"
+      "nav": [
+        {
+          "text": "Products",
+          "href": "/#products"
+        },
+        {
+          "text": "What connects them",
+          "href": "/#philosophy"
+        },
+        {
+          "text": "Build with EPHEMØRA ↗",
+          "href": "/?product=enterprise&intent=evaluation#contact"
+        }
+      ],
+      "productLinks": [
+        "/world/enterprise"
+      ],
+      "external": [
+        {
+          "href": "https://github.com/MichaelS1011/Ephemora-Skyline",
+          "rel": "noopener noreferrer"
+        }
+      ],
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 1807,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 3614,
+          "offenders": []
+        }
+      ],
+      "smallTargets": {
+        "minimum": 24,
+        "measured": 17,
+        "violations": [],
+        "exempt": [
+          {
+            "tag": "a",
+            "text": "Read the commercial boundary ↓",
+            "width": 140,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          }
         ]
       },
-      "nextNav": {
-        "ok": true,
-        "url": "http://127.0.0.1:3001/world/enterprise"
-      }
-    },
-    "mobile-320": {
-      "homeOverflow": {
-        "top": {
-          "scrollW": 320,
-          "innerW": 320,
-          "over": 0
-        },
-        "mid": {
-          "scrollW": 320,
-          "innerW": 320,
-          "over": 0
-        }
+      "ctaHandoff": {
+        "url": "http://127.0.0.1:3000/?product=enterprise&intent=evaluation#contact",
+        "productValue": "enterprise",
+        "formLabel": "Request a Technical Evaluation inquiry"
       },
-      "subOverflow": {
-        "scrollW": 320,
-        "innerW": 320,
-        "over": 0
-      }
+      "consoleErrors": 1
     },
-    "mobile-390": {
-      "homeOverflow": {
-        "top": {
-          "scrollW": 390,
-          "innerW": 390,
-          "over": 0
-        },
-        "mid": {
-          "scrollW": 390,
-          "innerW": 390,
-          "over": 0
-        }
+    "/world/compute": {
+      "status": 200,
+      "heading": "Describe the work, not the machine.",
+      "heroName": {
+        "text": "05 / 05In development · Design partners wantedIn development — seeking design partnersComputeDescribe the work, not the machine.Compute is being developed around a simple idea: describe a job and what it needs, then plan how it should run. We are looking for design partners with concrete workloads to help shape those early decisions.Become a Compute design partner↗Shape Compute with us ↓",
+        "hasName": true
       },
-      "subOverflow": {
-        "scrollW": 390,
-        "innerW": 390,
-        "over": 0
-      }
+      "beats": [
+        {
+          "heading": "Bring a real job",
+          "copy": 198,
+          "visible": true
+        },
+        {
+          "heading": "Name the constraints",
+          "copy": 177,
+          "visible": true
+        },
+        {
+          "heading": "Compare the trade-offs",
+          "copy": 168,
+          "visible": true
+        },
+        {
+          "heading": "Choose what to see",
+          "copy": 202,
+          "visible": true
+        },
+        {
+          "heading": "Shape the first useful model",
+          "copy": 180,
+          "visible": true
+        }
+      ],
+      "labelledBy": [],
+      "skip": {
+        "text": "Skip to content",
+        "target": true
+      },
+      "nav": [
+        {
+          "text": "Products",
+          "href": "/#products"
+        },
+        {
+          "text": "What connects them",
+          "href": "/#philosophy"
+        },
+        {
+          "text": "Build with EPHEMØRA ↗",
+          "href": "/?product=compute&intent=design#contact"
+        }
+      ],
+      "productLinks": [
+        "/world/compute"
+      ],
+      "external": [
+        {
+          "href": "https://github.com/MichaelS1011/Ephemora-Skyline",
+          "rel": "noopener noreferrer"
+        }
+      ],
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 1923,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 3845,
+          "offenders": []
+        }
+      ],
+      "smallTargets": {
+        "minimum": 24,
+        "measured": 17,
+        "violations": [],
+        "exempt": [
+          {
+            "tag": "a",
+            "text": "Shape Compute with us ↓",
+            "width": 111,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          }
+        ]
+      },
+      "ctaHandoff": {
+        "url": "http://127.0.0.1:3000/?product=compute&intent=design#contact",
+        "productValue": "compute",
+        "formLabel": "Become a Design Partner inquiry"
+      },
+      "consoleErrors": 1
     },
-    "reduced": {
-      "hiddenReveals": 0,
-      "wordsHidden": 0
+    "/world/skyline-mobile": {
+      "status": 200,
+      "headingVisible": true,
+      "copy": {
+        "fontSize": 19,
+        "lineHeight": 24.7,
+        "width": 334,
+        "scrollWidth": 334,
+        "clientWidth": 334,
+        "opacity": 1
+      },
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 2599,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 5198,
+          "offenders": []
+        }
+      ],
+      "smallTargets": {
+        "minimum": 24,
+        "measured": 20,
+        "violations": [],
+        "exempt": [
+          {
+            "tag": "a",
+            "text": "Explore Skyline ↓",
+            "width": 80,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          }
+        ]
+      },
+      "consoleErrors": 0
+    },
+    "/world/cell-mobile": {
+      "status": 200,
+      "headingVisible": true,
+      "copy": {
+        "fontSize": 19,
+        "lineHeight": 24.7,
+        "width": 334,
+        "scrollWidth": 334,
+        "clientWidth": 334,
+        "opacity": 1
+      },
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 2227,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 4454,
+          "offenders": []
+        }
+      ],
+      "smallTargets": {
+        "minimum": 24,
+        "measured": 16,
+        "violations": [],
+        "exempt": [
+          {
+            "tag": "a",
+            "text": "Inspect the execution boundary ↓",
+            "width": 143,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          }
+        ]
+      },
+      "consoleErrors": 0
+    },
+    "/world/quburn-mobile": {
+      "status": 200,
+      "headingVisible": true,
+      "copy": {
+        "fontSize": 19,
+        "lineHeight": 24.7,
+        "width": 334,
+        "scrollWidth": 334,
+        "clientWidth": 334,
+        "opacity": 1
+      },
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 2267,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 4534,
+          "offenders": []
+        }
+      ],
+      "smallTargets": {
+        "minimum": 24,
+        "measured": 15,
+        "violations": [],
+        "exempt": [
+          {
+            "tag": "a",
+            "text": "See how QuBurn fits ↓",
+            "width": 101,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          }
+        ]
+      },
+      "consoleErrors": 0
+    },
+    "/world/enterprise-mobile": {
+      "status": 200,
+      "headingVisible": true,
+      "copy": {
+        "fontSize": 19,
+        "lineHeight": 24.7,
+        "width": 334,
+        "scrollWidth": 334,
+        "clientWidth": 334,
+        "opacity": 1
+      },
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 2047,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 4093,
+          "offenders": []
+        }
+      ],
+      "smallTargets": {
+        "minimum": 24,
+        "measured": 15,
+        "violations": [],
+        "exempt": [
+          {
+            "tag": "a",
+            "text": "Read the commercial boundary ↓",
+            "width": 140,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          }
+        ]
+      },
+      "consoleErrors": 0
+    },
+    "/world/compute-mobile": {
+      "status": 200,
+      "headingVisible": true,
+      "copy": {
+        "fontSize": 19,
+        "lineHeight": 24.7,
+        "width": 334,
+        "scrollWidth": 334,
+        "clientWidth": 334,
+        "opacity": 1
+      },
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 2213,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 4425,
+          "offenders": []
+        }
+      ],
+      "smallTargets": {
+        "minimum": 24,
+        "measured": 15,
+        "violations": [],
+        "exempt": [
+          {
+            "tag": "a",
+            "text": "Shape Compute with us ↓",
+            "width": 111,
+            "height": 21,
+            "exemptBy": "inline+spacing"
+          }
+        ]
+      },
+      "consoleErrors": 0
+    },
+    "/playground": {
+      "status": 200,
+      "host": {
+        "title": "EPHEMØRA Playground — Paper Pass.",
+        "iframeSrc": "/playground/playground.html",
+        "iframeTitle": "Paper Pass — the optional EPHEMØRA 3D playground",
+        "exitHref": [
+          "/",
+          "/",
+          "https://ephem0ra.github.io/Website/world/skyline/",
+          "https://ephem0ra.github.io/Website/world/cell/",
+          "https://ephem0ra.github.io/Website/world/quburn/",
+          "https://ephem0ra.github.io/Website/world/enterprise/",
+          "https://ephem0ra.github.io/Website/world/compute/"
+        ],
+        "h1": null
+      },
+      "boot": {
+        "title": "Paper Pass — Mountain World & Offroad",
+        "canvas": {
+          "display": "block",
+          "opacity": 1,
+          "width": 1440,
+          "height": 856,
+          "text": ""
+        },
+        "hud": {
+          "display": "flex",
+          "opacity": 1,
+          "width": 353,
+          "height": 249,
+          "text": "0 km/h N leftSteeringright Alt. 388 mGrade 0 % Elevation map Compass0 / 0"
+        },
+        "gate": {
+          "display": "flex",
+          "opacity": 1,
+          "width": 1440,
+          "height": 856,
+          "text": "Paper Pass A mountain world straight out of a sketchbook: contour lines on paper, pine forest, gravel passes — and an off-road jeep you steer yourself over the crests and through the bends. Drawing complete. Language Deutsch English Start driving W/S throttle & brake · A/D steer · Space handbrake · Shift boost · L hornC camera · R reset · P pause · H cinema · M sound · F1 guide"
+        },
+        "intro": {
+          "display": "none",
+          "opacity": 1,
+          "width": 0,
+          "height": 0,
+          "text": "How it drives1 / 5 W A S D Throttle · Steer · Brake Drive with WASD Hold the keys, do not tap — the jeep reacts instantly, even on a slope. WGive it gas SBrake, then reverse A / DSteer — the gauge shows your input Drive padbelow: the same keys for mouse and touch Space Drift! Go sideways The handbrake breaks the rear loose — throttle keeps the drift alive. Spacepull in a bend: the rear steps out Wkeep the gas on — otherwise the drift ends A / Dcountersteer to catch it Shiftboost for long hairpins +100 Combo ×1 → ×9 Collect ink rings The hand-drawn rings lie on the gravel tracks. Free Driveexplore at your own pace Pass Chaseeight gates, measured mountain course, best time Comboquick gates in a row = up to ×9 Rocksbreak the combo — trees do not all changes live The workshop On the right (bottom on mobile) — every group folds out. Drivingengine, grip, body lean, handbrake force Jeeppaint, body, ride height, lights Mountain worldheight, forest, track width, time, weather Scenesmoods, randomize, save image Drag = orbit · Wheel = zoom Camera & cinema Four cameras, mouse and keys. CChase → Cockpit → Flyover → Free Dragorbit freely around the jeep Wheelzoom / distance Hcinema: hide everything, keep the world don't show again BackNext"
+        },
+        "fatal": {
+          "display": "none",
+          "opacity": 1,
+          "width": 0,
+          "height": 0,
+          "text": "Paper torn Try again"
+        },
+        "fatalMsg": "",
+        "fps": {
+          "display": "block",
+          "opacity": 1,
+          "width": 80,
+          "height": 51,
+          "text": "20 FPS365 draw calls236k triangles"
+        },
+        "camTxt": "Chase",
+        "pauseLabel": "Resume"
+      },
+      "started": {
+        "title": "Paper Pass — Mountain World & Offroad",
+        "canvas": {
+          "display": "block",
+          "opacity": 1,
+          "width": 1440,
+          "height": 856,
+          "text": ""
+        },
+        "hud": {
+          "display": "flex",
+          "opacity": 1,
+          "width": 353,
+          "height": 249,
+          "text": "0 km/h N leftSteeringright Alt. 388 mGrade 0 % Elevation map Compass0 / 0"
+        },
+        "gate": {
+          "display": "none",
+          "opacity": 1,
+          "width": 0,
+          "height": 0,
+          "text": "Paper Pass A mountain world straight out of a sketchbook: contour lines on paper, pine forest, gravel passes — and an off-road jeep you steer yourself over the crests and through the bends. Drawing complete. Language Deutsch English Start driving W/S throttle & brake · A/D steer · Space handbrake · Shift boost · L hornC camera · R reset · P pause · H cinema · M sound · F1 guide"
+        },
+        "intro": {
+          "display": "flex",
+          "opacity": 1,
+          "width": 1440,
+          "height": 856,
+          "text": "How it drives1 / 5 W A S D Throttle · Steer · Brake Drive with WASD Hold the keys, do not tap — the jeep reacts instantly, even on a slope. WGive it gas SBrake, then reverse A / DSteer — the gauge shows your input Drive padbelow: the same keys for mouse and touch Space Drift! Go sideways The handbrake breaks the rear loose — throttle keeps the drift alive. Spacepull in a bend: the rear steps out Wkeep the gas on — otherwise the drift ends A / Dcountersteer to catch it Shiftboost for long hairpins +100 Combo ×1 → ×9 Collect ink rings The hand-drawn rings lie on the gravel tracks. Free Driveexplore at your own pace Pass Chaseeight gates, measured mountain course, best time Comboquick gates in a row = up to ×9 Rocksbreak the combo — trees do not all changes live The workshop On the right (bottom on mobile) — every group folds out. Drivingengine, grip, body lean, handbrake force Jeeppaint, body, ride height, lights Mountain worldheight, forest, track width, time, weather Scenesmoods, randomize, save image Drag = orbit · Wheel = zoom Camera & cinema Four cameras, mouse and keys. CChase → Cockpit → Flyover → Free Dragorbit freely around the jeep Wheelzoom / distance Hcinema: hide everything, keep the world don't show again BackNext"
+        },
+        "fatal": {
+          "display": "none",
+          "opacity": 1,
+          "width": 0,
+          "height": 0,
+          "text": "Paper torn Try again"
+        },
+        "fatalMsg": "",
+        "fps": {
+          "display": "block",
+          "opacity": 1,
+          "width": 80,
+          "height": 51,
+          "text": "20 FPS365 draw calls236k triangles"
+        },
+        "camTxt": "Chase",
+        "pauseLabel": "Resume"
+      },
+      "tutorialClosed": true,
+      "speedBefore": 0,
+      "speedThrottle": 10,
+      "camera": {
+        "before": "Free",
+        "after": "Chase"
+      },
+      "pause": {
+        "before": "Pause",
+        "after": "Resume"
+      },
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        }
+      ],
+      "consoleErrors": 0
+    },
+    "playground-narrow": {
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 333,
+          "innerWidth": 320,
+          "overflow": 13,
+          "scrollY": 0,
+          "offenders": [
+            {
+              "tag": "a",
+              "class": "playground-module__ijOPva__exit",
+              "left": 232,
+              "right": 333
+            }
+          ]
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 333,
+          "innerWidth": 320,
+          "overflow": 13,
+          "scrollY": 0,
+          "offenders": [
+            {
+              "tag": "a",
+              "class": "playground-module__ijOPva__exit",
+              "left": 232,
+              "right": 333
+            }
+          ]
+        },
+        {
+          "point": 1,
+          "scrollWidth": 333,
+          "innerWidth": 320,
+          "overflow": 13,
+          "scrollY": 0,
+          "offenders": [
+            {
+              "tag": "a",
+              "class": "playground-module__ijOPva__exit",
+              "left": 232,
+              "right": 333
+            }
+          ]
+        }
+      ],
+      "frameBox": {
+        "x": 0,
+        "y": 44,
+        "width": 320,
+        "height": 656
+      },
+      "consoleErrors": 0
+    },
+    "playground-mobile": {
+      "overflow": [
+        {
+          "point": "top",
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 0.5,
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        },
+        {
+          "point": 1,
+          "scrollWidth": 366,
+          "innerWidth": 366,
+          "overflow": 0,
+          "scrollY": 0,
+          "offenders": []
+        }
+      ],
+      "frameBox": {
+        "x": 0,
+        "y": 44,
+        "width": 366,
+        "height": 800
+      },
+      "consoleErrors": 0
+    },
+    "no-webgl": {
+      "playground": {
+        "fatalShown": true,
+        "fatalMsg": "Dieser Browser stellt kein WebGL bereit. Bitte einen aktuellen Browser verwenden."
+      },
+      "consoleErrors": 0
     }
   },
+  "checks": [
+    {
+      "name": "no-JS HTTP /",
+      "ok": true,
+      "detail": "status 200",
+      "level": "error"
+    },
+    {
+      "name": "no-JS h1 /",
+      "ok": true,
+      "detail": "main h1 is not visible",
+      "level": "error"
+    },
+    {
+      "name": "no-JS home main",
+      "ok": true,
+      "detail": "main#main missing",
+      "level": "error"
+    },
+    {
+      "name": "no-JS native home anchors",
+      "ok": true,
+      "detail": "{\"products\":true,\"philosophy\":true,\"how\":true,\"why\":true,\"markets\":true,\"contact\":true}",
+      "level": "error"
+    },
+    {
+      "name": "no-JS home product links",
+      "ok": true,
+      "detail": "[\"/world/cell\",\"/world/compute\",\"/world/enterprise\",\"/world/quburn\",\"/world/skyline\"]",
+      "level": "error"
+    },
+    {
+      "name": "no-JS native anchor navigation",
+      "ok": true,
+      "detail": "#products not visible after native click",
+      "level": "error"
+    },
+    {
+      "name": "no-JS HTTP /world/skyline",
+      "ok": true,
+      "detail": "status 200",
+      "level": "error"
+    },
+    {
+      "name": "no-JS h1 /world/skyline",
+      "ok": true,
+      "detail": "main h1 is not visible",
+      "level": "error"
+    },
+    {
+      "name": "no-JS HTTP /world/cell",
+      "ok": true,
+      "detail": "status 200",
+      "level": "error"
+    },
+    {
+      "name": "no-JS h1 /world/cell",
+      "ok": true,
+      "detail": "main h1 is not visible",
+      "level": "error"
+    },
+    {
+      "name": "no-JS HTTP /world/quburn",
+      "ok": true,
+      "detail": "status 200",
+      "level": "error"
+    },
+    {
+      "name": "no-JS h1 /world/quburn",
+      "ok": true,
+      "detail": "main h1 is not visible",
+      "level": "error"
+    },
+    {
+      "name": "no-JS HTTP /world/enterprise",
+      "ok": true,
+      "detail": "status 200",
+      "level": "error"
+    },
+    {
+      "name": "no-JS h1 /world/enterprise",
+      "ok": true,
+      "detail": "main h1 is not visible",
+      "level": "error"
+    },
+    {
+      "name": "no-JS HTTP /world/compute",
+      "ok": true,
+      "detail": "status 200",
+      "level": "error"
+    },
+    {
+      "name": "no-JS h1 /world/compute",
+      "ok": true,
+      "detail": "main h1 is not visible",
+      "level": "error"
+    },
+    {
+      "name": "no-JS HTTP /playground",
+      "ok": true,
+      "detail": "status 200",
+      "level": "error"
+    },
+    {
+      "name": "no-JS playground iframe present",
+      "ok": true,
+      "detail": "count 1",
+      "level": "error"
+    },
+    {
+      "name": "no-JS playground exit link",
+      "ok": true,
+      "detail": "exit link missing",
+      "level": "error"
+    },
+    {
+      "name": "intro plays on a fresh session",
+      "ok": true,
+      "detail": "{\"introLive\":true,\"overflow\":\"hidden\",\"skipButton\":true,\"canvasCount\":1}",
+      "level": "error"
+    },
+    {
+      "name": "intro locks scroll while live",
+      "ok": true,
+      "detail": "{\"introLive\":true,\"overflow\":\"hidden\",\"skipButton\":true,\"canvasCount\":1}",
+      "level": "error"
+    },
+    {
+      "name": "intro Skip intro releases the page",
+      "ok": true,
+      "detail": "{\"action\":\"clicked\",\"introLive\":false,\"overflow\":\"hidden auto\",\"seen\":\"1\"}",
+      "level": "error"
+    },
+    {
+      "name": "intro does not replay in the same session",
+      "ok": true,
+      "detail": "{\"introLive\":false,\"overflow\":\"hidden auto\"}",
+      "level": "error"
+    },
+    {
+      "name": "intro=0 bypass never blocks",
+      "ok": true,
+      "detail": "{\"introLive\":false,\"overflow\":\"hidden auto\",\"h1\":\"Make digital work easier to understand.\"}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /?intro=0",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/?intro=0",
+      "level": "error"
+    },
+    {
+      "name": "home SSR h1",
+      "ok": true,
+      "detail": "Make digital work easier to understand.",
+      "level": "error"
+    },
+    {
+      "name": "home skip link first focus",
+      "ok": true,
+      "detail": "active: <a href=\"#main\" class=\"home-trust-module___IJTFW__skipLink\">Skip to content</a>",
+      "level": "error"
+    },
+    {
+      "name": "home skip link visible on focus",
+      "ok": true,
+      "detail": "{\"x\":8,\"y\":8,\"width\":106.796875,\"height\":41.875}",
+      "level": "error"
+    },
+    {
+      "name": "home skip link lands in content",
+      "ok": true,
+      "detail": "{\"focused\":true,\"mainVisible\":true,\"nextFocusInsideMain\":true}",
+      "level": "error"
+    },
+    {
+      "name": "home anchor products",
+      "ok": true,
+      "detail": "{\"before\":0,\"after\":803,\"hash\":\"#products\",\"visible\":true,\"heading\":\"Five tools for better computing work.\"}",
+      "level": "error"
+    },
+    {
+      "name": "home anchor philosophy",
+      "ok": true,
+      "detail": "{\"before\":0,\"after\":2861,\"hash\":\"#philosophy\",\"visible\":true,\"heading\":\"Different products. A clearer view of computing.\"}",
+      "level": "error"
+    },
+    {
+      "name": "home anchor how",
+      "ok": true,
+      "detail": "{\"before\":0,\"after\":3616,\"hash\":\"#how\",\"visible\":true,\"heading\":\"How Cell handles a run.\"}",
+      "level": "error"
+    },
+    {
+      "name": "home anchor why",
+      "ok": true,
+      "detail": "{\"before\":0,\"after\":4547,\"hash\":\"#why\",\"visible\":true,\"heading\":\"The Next Generation of Computing Needs More Than Performance\"}",
+      "level": "error"
+    },
+    {
+      "name": "home anchor markets",
+      "ok": true,
+      "detail": "{\"before\":0,\"after\":5353,\"hash\":\"#markets\",\"visible\":true,\"heading\":\"Designed for Environments Where Trust Matters.\"}",
+      "level": "error"
+    },
+    {
+      "name": "home anchor contact",
+      "ok": true,
+      "detail": "{\"before\":0,\"after\":6087,\"hash\":\"#contact\",\"visible\":true,\"heading\":\"Build Trust Into the Execution Layer.\"}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /#products",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/#products",
+      "level": "error"
+    },
+    {
+      "name": "home deep link products",
+      "ok": true,
+      "detail": "{\"hash\":\"#products\",\"visible\":true}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /#philosophy",
+      "ok": true,
+      "detail": "status 200 (same-document); http://127.0.0.1:3000/#philosophy",
+      "level": "error"
+    },
+    {
+      "name": "home deep link philosophy",
+      "ok": true,
+      "detail": "{\"hash\":\"#philosophy\",\"visible\":true}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /#how",
+      "ok": true,
+      "detail": "status 200 (same-document); http://127.0.0.1:3000/#how",
+      "level": "error"
+    },
+    {
+      "name": "home deep link how",
+      "ok": true,
+      "detail": "{\"hash\":\"#how\",\"visible\":true}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /#why",
+      "ok": true,
+      "detail": "status 200 (same-document); http://127.0.0.1:3000/#why",
+      "level": "error"
+    },
+    {
+      "name": "home deep link why",
+      "ok": true,
+      "detail": "{\"hash\":\"#why\",\"visible\":true}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /#markets",
+      "ok": true,
+      "detail": "status 200 (same-document); http://127.0.0.1:3000/#markets",
+      "level": "error"
+    },
+    {
+      "name": "home deep link markets",
+      "ok": true,
+      "detail": "{\"hash\":\"#markets\",\"visible\":true}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /#contact",
+      "ok": true,
+      "detail": "status 200 (same-document); http://127.0.0.1:3000/#contact",
+      "level": "error"
+    },
+    {
+      "name": "home deep link contact",
+      "ok": true,
+      "detail": "{\"hash\":\"#contact\",\"visible\":true}",
+      "level": "error"
+    },
+    {
+      "name": "home five public product routes",
+      "ok": true,
+      "detail": "[\"/world/cell\",\"/world/compute\",\"/world/enterprise\",\"/world/quburn\",\"/world/skyline\"]",
+      "level": "error"
+    },
+    {
+      "name": "home no non-public product routes",
+      "ok": true,
+      "detail": "[\"/world/cell\",\"/world/compute\",\"/world/enterprise\",\"/world/quburn\",\"/world/skyline\"]",
+      "level": "error"
+    },
+    {
+      "name": "home aria references resolve",
+      "ok": true,
+      "detail": "[]",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /?product=cell&intent=evaluation#contact",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/?product=cell&intent=evaluation#contact",
+      "level": "error"
+    },
+    {
+      "name": "home contact handoff prefill",
+      "ok": true,
+      "detail": "{\"checked\":[\"evaluation\"],\"formLabel\":\"Request a Technical Evaluation inquiry\",\"productValue\":\"cell\",\"contactInView\":true}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/",
+      "level": "error"
+    },
+    {
+      "name": "home external rel=noopener",
+      "ok": true,
+      "detail": "[]",
+      "level": "error"
+    },
+    {
+      "name": "home has external links",
+      "ok": true,
+      "detail": "[\"https://www.cisa.gov/news-events/news/cisa-us-and-international-partners-release-guide-secure-adoption-agentic-ai\",\"https://files.gao.gov/reports/GAO-26-107759/index.html\",\"https://csrc.nist.gov/pubs/ir/8587/final\",\"https://github.com/MichaelS1011/Ephemora-Skyline\",\"https://github.com/MichaelS1011\"]",
+      "level": "error"
+    },
+    {
+      "name": "home wheel/PageDown scroll",
+      "ok": true,
+      "detail": "{\"wheelBefore\":0,\"wheelAfter\":650,\"pageDownBefore\":0,\"pageDownAfter\":57}",
+      "level": "error"
+    },
+    {
+      "name": "overflow home @1440",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "target size home @1440",
+      "ok": true,
+      "detail": "42 targets, 15 exempt (WCAG 2.5.8 inline/spacing), 0 violations: []",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser history",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/?intro=0",
+      "level": "error"
+    },
+    {
+      "name": "history fragment Back stays in document",
+      "ok": true,
+      "detail": "{\"hash\":\"#products\",\"sameDocument\":true}",
+      "level": "error"
+    },
+    {
+      "name": "history mobile menu reaches playground",
+      "ok": true,
+      "detail": "{\"url\":\"http://127.0.0.1:3000/playground/\",\"title\":\"EPHEMØRA Playground — Paper Pass.\"}",
+      "level": "error"
+    },
+    {
+      "name": "history playground Back restores home",
+      "ok": true,
+      "detail": "{\"url\":\"http://127.0.0.1:3000/?intro=0#products\",\"heading\":\"Make digital work easier to understand.\"}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser home-mobile-menu",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/?intro=0",
+      "level": "error"
+    },
+    {
+      "name": "home mobile menu closed by default",
+      "ok": true,
+      "detail": "{\"expanded\":\"false\",\"display\":\"none\",\"box\":{\"width\":44,\"height\":44},\"links\":[\"#products\",\"#philosophy\",\"#how\",\"#why\",\"#markets\",\"/playground/\",\"#contact\"]}",
+      "level": "error"
+    },
+    {
+      "name": "home mobile menu links",
+      "ok": true,
+      "detail": "[\"#products\",\"#philosophy\",\"#how\",\"#why\",\"#markets\",\"/playground/\",\"#contact\"]",
+      "level": "error"
+    },
+    {
+      "name": "home mobile menu opens",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"display\":\"flex\",\"visibleLinks\":7}",
+      "level": "error"
+    },
+    {
+      "name": "home mobile menu anchor closes menu and scrolls",
+      "ok": true,
+      "detail": "{\"hash\":\"#contact\",\"expanded\":\"false\",\"contactVisible\":true}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser home-mobile",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/?intro=0",
+      "level": "error"
+    },
+    {
+      "name": "overflow home @366x844",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "target size home @366x844",
+      "ok": true,
+      "detail": "37 targets, 14 exempt (WCAG 2.5.8 inline/spacing), 0 violations: []",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser home-narrow",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/?intro=0",
+      "level": "error"
+    },
+    {
+      "name": "overflow home @320x700",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "target size home @320x700",
+      "ok": true,
+      "detail": "37 targets, 13 exempt (WCAG 2.5.8 inline/spacing), 0 violations: []",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser home-landscape",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/?intro=0",
+      "level": "error"
+    },
+    {
+      "name": "overflow home @844x390",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "target size home @844x390",
+      "ok": true,
+      "detail": "37 targets, 16 exempt (WCAG 2.5.8 inline/spacing), 0 violations: []",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser home-reduced",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/?intro=0",
+      "level": "error"
+    },
+    {
+      "name": "home reduced-motion media",
+      "ok": true,
+      "detail": "matches=true",
+      "level": "error"
+    },
+    {
+      "name": "home reduced-motion section headings",
+      "ok": true,
+      "detail": "{\"sections\":{\"products\":{\"opacity\":1,\"visibility\":\"visible\",\"width\":673.1875,\"height\":130.53125},\"philosophy\":{\"opacity\":1,\"visibility\":\"visible\",\"width\":673.1875,\"height\":130.53125},\"how\":{\"opacity\":1,\"visibility\":\"visible\",\"width\":673.1875,\"height\":65.265625},\"why\":{\"opacity\":1,\"visibility\":\"visible\",\"width\":673.1875,\"height\":195.796875},\"markets\":{\"opacity\":1,\"visibility\":\"visible\",\"width\":673.1875,\"height\":130.53125},\"contact\":{\"opacity\":1,\"visibility\":\"visible\",\"width\":558.59375,\"height\":130.53125}},\"hidden\":[]}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /world/skyline",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/world/skyline/",
+      "level": "error"
+    },
+    {
+      "name": "product heading /world/skyline",
+      "ok": true,
+      "detail": "See your codebase as a city.",
+      "level": "error"
+    },
+    {
+      "name": "product hero names /world/skyline",
+      "ok": true,
+      "detail": "01 / 05Explore · Learn · BuildReleased — open source, Apache-2.0SkylineSee your codebase as a city.Skyline turns a proje",
+      "level": "error"
+    },
+    {
+      "name": "product story beats /world/skyline",
+      "ok": true,
+      "detail": "[[\"Start with a project\",192,true],[\"Find your way around\",184,true],[\"Review a file\",193,true],[\"Learn by exploring\",202,true],[\"Build in Forge\",208,true]]",
+      "level": "error"
+    },
+    {
+      "name": "product aria references resolve /world/skyline",
+      "ok": true,
+      "detail": "[]",
+      "level": "error"
+    },
+    {
+      "name": "product skip link /world/skyline",
+      "ok": true,
+      "detail": "{\"text\":\"Skip to content\",\"target\":true}",
+      "level": "error"
+    },
+    {
+      "name": "product nav links /world/skyline",
+      "ok": true,
+      "detail": "[{\"text\":\"Products\",\"href\":\"/#products\"},{\"text\":\"What connects them\",\"href\":\"/#philosophy\"},{\"text\":\"Build with EPHEMØRA ↗\",\"href\":\"/?product=skyline&intent=community#contact\"}]",
+      "level": "error"
+    },
+    {
+      "name": "product no non-public routes /world/skyline",
+      "ok": true,
+      "detail": "[\"/world/skyline\"]",
+      "level": "error"
+    },
+    {
+      "name": "product external rel=noopener /world/skyline",
+      "ok": true,
+      "detail": "[]",
+      "level": "error"
+    },
+    {
+      "name": "overflow /world/skyline @1440",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "target size /world/skyline @1440",
+      "ok": true,
+      "detail": "22 targets, 1 exempt (WCAG 2.5.8 inline/spacing), 0 violations: []",
+      "level": "error"
+    },
+    {
+      "name": "product CTA handoff /world/skyline",
+      "ok": false,
+      "detail": "{\"url\":\"http://127.0.0.1:3000/?product=skyline&intent=community#contact\",\"productValue\":null,\"formLabel\":null}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /world/cell",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/world/cell/",
+      "level": "error"
+    },
+    {
+      "name": "product heading /world/cell",
+      "ok": true,
+      "detail": "Run WebAssembly with clear limits.",
+      "level": "error"
+    },
+    {
+      "name": "product hero names /world/cell",
+      "ok": true,
+      "detail": "02 / 05Controlled software executionAvailable on PyPI — version 1.1.0CellRun WebAssembly with clear limits.Cell runs sma",
+      "level": "error"
+    },
+    {
+      "name": "product story beats /world/cell",
+      "ok": true,
+      "detail": "[[\"Start with a packaged program\",195,true],[\"Choose its access\",198,true],[\"Set run limits\",181,true],[\"Run within those choices\",197,true],[\"Keep a run record\",233,true]]",
+      "level": "error"
+    },
+    {
+      "name": "product aria references resolve /world/cell",
+      "ok": true,
+      "detail": "[]",
+      "level": "error"
+    },
+    {
+      "name": "product skip link /world/cell",
+      "ok": true,
+      "detail": "{\"text\":\"Skip to content\",\"target\":true}",
+      "level": "error"
+    },
+    {
+      "name": "product nav links /world/cell",
+      "ok": true,
+      "detail": "[{\"text\":\"Products\",\"href\":\"/#products\"},{\"text\":\"What connects them\",\"href\":\"/#philosophy\"},{\"text\":\"Build with EPHEMØRA ↗\",\"href\":\"/?product=cell&intent=evaluation#contact\"}]",
+      "level": "error"
+    },
+    {
+      "name": "product no non-public routes /world/cell",
+      "ok": true,
+      "detail": "[\"/world/cell\"]",
+      "level": "error"
+    },
+    {
+      "name": "product external rel=noopener /world/cell",
+      "ok": true,
+      "detail": "[]",
+      "level": "error"
+    },
+    {
+      "name": "overflow /world/cell @1440",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "target size /world/cell @1440",
+      "ok": true,
+      "detail": "18 targets, 1 exempt (WCAG 2.5.8 inline/spacing), 0 violations: []",
+      "level": "error"
+    },
+    {
+      "name": "product CTA handoff /world/cell",
+      "ok": true,
+      "detail": "{\"url\":\"http://127.0.0.1:3000/?product=cell&intent=evaluation#contact\",\"productValue\":\"cell\",\"formLabel\":\"Request a Technical Evaluation inquiry\"}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /world/quburn",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/world/quburn/",
+      "level": "error"
+    },
+    {
+      "name": "product heading /world/quburn",
+      "ok": true,
+      "detail": "Approve a quantum job before it runs.",
+      "level": "error"
+    },
+    {
+      "name": "product hero names /world/quburn",
+      "ok": true,
+      "detail": "03 / 05Quantum job handoffPrivate prototype — pilot conversations on requestQuBurnApprove a quantum job before it runs.Q",
+      "level": "error"
+    },
+    {
+      "name": "product story beats /world/quburn",
+      "ok": true,
+      "detail": "[[\"Define the handoff\",183,true],[\"Approve the handoff\",144,true],[\"Accept the ticket once\",181,true],[\"Return the result\",164,true],[\"What the record shows\",171,true]]",
+      "level": "error"
+    },
+    {
+      "name": "product aria references resolve /world/quburn",
+      "ok": true,
+      "detail": "[]",
+      "level": "error"
+    },
+    {
+      "name": "product skip link /world/quburn",
+      "ok": true,
+      "detail": "{\"text\":\"Skip to content\",\"target\":true}",
+      "level": "error"
+    },
+    {
+      "name": "product nav links /world/quburn",
+      "ok": true,
+      "detail": "[{\"text\":\"Products\",\"href\":\"/#products\"},{\"text\":\"What connects them\",\"href\":\"/#philosophy\"},{\"text\":\"Build with EPHEMØRA ↗\",\"href\":\"/?product=quburn&intent=pilot#contact\"}]",
+      "level": "error"
+    },
+    {
+      "name": "product no non-public routes /world/quburn",
+      "ok": true,
+      "detail": "[\"/world/quburn\"]",
+      "level": "error"
+    },
+    {
+      "name": "product external rel=noopener /world/quburn",
+      "ok": true,
+      "detail": "[]",
+      "level": "error"
+    },
+    {
+      "name": "overflow /world/quburn @1440",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "target size /world/quburn @1440",
+      "ok": true,
+      "detail": "17 targets, 1 exempt (WCAG 2.5.8 inline/spacing), 0 violations: []",
+      "level": "error"
+    },
+    {
+      "name": "product CTA handoff /world/quburn",
+      "ok": true,
+      "detail": "{\"url\":\"http://127.0.0.1:3000/?product=quburn&intent=pilot#contact\",\"productValue\":\"quburn\",\"formLabel\":\"Discuss a Pilot Project inquiry\"}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /world/enterprise",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/world/enterprise/",
+      "level": "error"
+    },
+    {
+      "name": "product heading /world/enterprise",
+      "ok": true,
+      "detail": "Explore a controlled code run for your workload.",
+      "level": "error"
+    },
+    {
+      "name": "product hero names /world/enterprise",
+      "ok": true,
+      "detail": "04 / 05Private product · evaluation by arrangementPrivate product · evaluation by arrangementEphemora EnterpriseExplore ",
+      "level": "error"
+    },
+    {
+      "name": "product story beats /world/enterprise",
+      "ok": true,
+      "detail": "[[\"Start with one workload\",170,true],[\"Map today's setup\",155,true],[\"Agree an evaluation\",197,true],[\"Review what it answers\",210,true]]",
+      "level": "error"
+    },
+    {
+      "name": "product aria references resolve /world/enterprise",
+      "ok": true,
+      "detail": "[]",
+      "level": "error"
+    },
+    {
+      "name": "product skip link /world/enterprise",
+      "ok": true,
+      "detail": "{\"text\":\"Skip to content\",\"target\":true}",
+      "level": "error"
+    },
+    {
+      "name": "product nav links /world/enterprise",
+      "ok": true,
+      "detail": "[{\"text\":\"Products\",\"href\":\"/#products\"},{\"text\":\"What connects them\",\"href\":\"/#philosophy\"},{\"text\":\"Build with EPHEMØRA ↗\",\"href\":\"/?product=enterprise&intent=evaluation#contact\"}]",
+      "level": "error"
+    },
+    {
+      "name": "product no non-public routes /world/enterprise",
+      "ok": true,
+      "detail": "[\"/world/enterprise\"]",
+      "level": "error"
+    },
+    {
+      "name": "product external rel=noopener /world/enterprise",
+      "ok": true,
+      "detail": "[]",
+      "level": "error"
+    },
+    {
+      "name": "overflow /world/enterprise @1440",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "target size /world/enterprise @1440",
+      "ok": true,
+      "detail": "17 targets, 1 exempt (WCAG 2.5.8 inline/spacing), 0 violations: []",
+      "level": "error"
+    },
+    {
+      "name": "product CTA handoff /world/enterprise",
+      "ok": true,
+      "detail": "{\"url\":\"http://127.0.0.1:3000/?product=enterprise&intent=evaluation#contact\",\"productValue\":\"enterprise\",\"formLabel\":\"Request a Technical Evaluation inquiry\"}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /world/compute",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/world/compute/",
+      "level": "error"
+    },
+    {
+      "name": "product heading /world/compute",
+      "ok": true,
+      "detail": "Describe the work, not the machine.",
+      "level": "error"
+    },
+    {
+      "name": "product hero names /world/compute",
+      "ok": true,
+      "detail": "05 / 05In development · Design partners wantedIn development — seeking design partnersComputeDescribe the work, not the ",
+      "level": "error"
+    },
+    {
+      "name": "product story beats /world/compute",
+      "ok": true,
+      "detail": "[[\"Bring a real job\",198,true],[\"Name the constraints\",177,true],[\"Compare the trade-offs\",168,true],[\"Choose what to see\",202,true],[\"Shape the first useful model\",180,true]]",
+      "level": "error"
+    },
+    {
+      "name": "product aria references resolve /world/compute",
+      "ok": true,
+      "detail": "[]",
+      "level": "error"
+    },
+    {
+      "name": "product skip link /world/compute",
+      "ok": true,
+      "detail": "{\"text\":\"Skip to content\",\"target\":true}",
+      "level": "error"
+    },
+    {
+      "name": "product nav links /world/compute",
+      "ok": true,
+      "detail": "[{\"text\":\"Products\",\"href\":\"/#products\"},{\"text\":\"What connects them\",\"href\":\"/#philosophy\"},{\"text\":\"Build with EPHEMØRA ↗\",\"href\":\"/?product=compute&intent=design#contact\"}]",
+      "level": "error"
+    },
+    {
+      "name": "product no non-public routes /world/compute",
+      "ok": true,
+      "detail": "[\"/world/compute\"]",
+      "level": "error"
+    },
+    {
+      "name": "product external rel=noopener /world/compute",
+      "ok": true,
+      "detail": "[]",
+      "level": "error"
+    },
+    {
+      "name": "overflow /world/compute @1440",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "target size /world/compute @1440",
+      "ok": true,
+      "detail": "17 targets, 1 exempt (WCAG 2.5.8 inline/spacing), 0 violations: []",
+      "level": "error"
+    },
+    {
+      "name": "product CTA handoff /world/compute",
+      "ok": true,
+      "detail": "{\"url\":\"http://127.0.0.1:3000/?product=compute&intent=design#contact\",\"productValue\":\"compute\",\"formLabel\":\"Become a Design Partner inquiry\"}",
+      "level": "error"
+    },
+    {
+      "name": "product headings are unique",
+      "ok": true,
+      "detail": "[[\"skyline\",\"See your codebase as a city.\"],[\"cell\",\"Run WebAssembly with clear limits.\"],[\"quburn\",\"Approve a quantum job before it runs.\"],[\"enterprise\",\"Explore a controlled code run for your workload.\"],[\"compute\",\"Describe the work, not the machine.\"]]",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /world/skyline-mobile",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/world/skyline/",
+      "level": "error"
+    },
+    {
+      "name": "product mobile readable /world/skyline",
+      "ok": true,
+      "detail": "{\"fontSize\":19,\"lineHeight\":24.7,\"width\":334,\"scrollWidth\":334,\"clientWidth\":334,\"opacity\":1}",
+      "level": "error"
+    },
+    {
+      "name": "overflow /world/skyline @366",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "target size /world/skyline @366",
+      "ok": true,
+      "detail": "20 targets, 1 exempt (WCAG 2.5.8 inline/spacing), 0 violations: []",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /world/cell-mobile",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/world/cell/",
+      "level": "error"
+    },
+    {
+      "name": "product mobile readable /world/cell",
+      "ok": true,
+      "detail": "{\"fontSize\":19,\"lineHeight\":24.7,\"width\":334,\"scrollWidth\":334,\"clientWidth\":334,\"opacity\":1}",
+      "level": "error"
+    },
+    {
+      "name": "overflow /world/cell @366",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "target size /world/cell @366",
+      "ok": true,
+      "detail": "16 targets, 1 exempt (WCAG 2.5.8 inline/spacing), 0 violations: []",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /world/quburn-mobile",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/world/quburn/",
+      "level": "error"
+    },
+    {
+      "name": "product mobile readable /world/quburn",
+      "ok": true,
+      "detail": "{\"fontSize\":19,\"lineHeight\":24.7,\"width\":334,\"scrollWidth\":334,\"clientWidth\":334,\"opacity\":1}",
+      "level": "error"
+    },
+    {
+      "name": "overflow /world/quburn @366",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "target size /world/quburn @366",
+      "ok": true,
+      "detail": "15 targets, 1 exempt (WCAG 2.5.8 inline/spacing), 0 violations: []",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /world/enterprise-mobile",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/world/enterprise/",
+      "level": "error"
+    },
+    {
+      "name": "product mobile readable /world/enterprise",
+      "ok": true,
+      "detail": "{\"fontSize\":19,\"lineHeight\":24.7,\"width\":334,\"scrollWidth\":334,\"clientWidth\":334,\"opacity\":1}",
+      "level": "error"
+    },
+    {
+      "name": "overflow /world/enterprise @366",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "target size /world/enterprise @366",
+      "ok": true,
+      "detail": "15 targets, 1 exempt (WCAG 2.5.8 inline/spacing), 0 violations: []",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /world/compute-mobile",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/world/compute/",
+      "level": "error"
+    },
+    {
+      "name": "product mobile readable /world/compute",
+      "ok": true,
+      "detail": "{\"fontSize\":19,\"lineHeight\":24.7,\"width\":334,\"scrollWidth\":334,\"clientWidth\":334,\"opacity\":1}",
+      "level": "error"
+    },
+    {
+      "name": "overflow /world/compute @366",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "target size /world/compute @366",
+      "ok": true,
+      "detail": "15 targets, 1 exempt (WCAG 2.5.8 inline/spacing), 0 violations: []",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser /playground",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/playground/",
+      "level": "error"
+    },
+    {
+      "name": "playground host route",
+      "ok": true,
+      "detail": "{\"title\":\"EPHEMØRA Playground — Paper Pass.\",\"iframeSrc\":\"/playground/playground.html\",\"iframeTitle\":\"Paper Pass — the optional EPHEMØRA 3D playground\",\"exitHref\":[\"/\",\"/\",\"https://ephem0ra.github.io/Website/world/skyline/\",\"https://ephem0ra.github.io/Website/world/cell/\",\"https://ephem0ra.github.io/Website/world/quburn/\",\"https://ephem0ra.github.io/Website/world/enterprise/\",\"https://ephem0ra.github.io/Website/world/compute/\"],\"h1\":null}",
+      "level": "error"
+    },
+    {
+      "name": "playground host exit link",
+      "ok": true,
+      "detail": "[\"/\",\"/\",\"https://ephem0ra.github.io/Website/world/skyline/\",\"https://ephem0ra.github.io/Website/world/cell/\",\"https://ephem0ra.github.io/Website/world/quburn/\",\"https://ephem0ra.github.io/Website/world/enterprise/\",\"https://ephem0ra.github.io/Website/world/compute/\"]",
+      "level": "error"
+    },
+    {
+      "name": "playground frame boots",
+      "ok": true,
+      "detail": "{\"canvas\":{\"display\":\"block\",\"opacity\":1,\"width\":1440,\"height\":856,\"text\":\"\"},\"fatal\":{\"display\":\"none\",\"opacity\":1,\"width\":0,\"height\":0,\"text\":\"Paper torn Try again\"},\"fatalMsg\":\"\"}",
+      "level": "error"
+    },
+    {
+      "name": "playground start gate shown first",
+      "ok": true,
+      "detail": "{\"display\":\"flex\",\"opacity\":1,\"width\":1440,\"height\":856,\"text\":\"Paper Pass A mountain world straight out of a sketchbook: contour lines on paper, pine forest, gravel passes — and an off-road jeep you steer yourself over the crests and through the bends. Drawing complete. Language Deutsch English Start driving W/S throttle & brake · A/D steer · Space handbrake · Shift boost · L hornC camera · R reset · P pause · H cinema · M sound · F1 guide\"}",
+      "level": "error"
+    },
+    {
+      "name": "playground Start dismisses the gate",
+      "ok": true,
+      "detail": "{\"display\":\"none\",\"opacity\":1,\"width\":0,\"height\":0,\"text\":\"Paper Pass A mountain world straight out of a sketchbook: contour lines on paper, pine forest, gravel passes — and an off-road jeep you steer yourself over the crests and through the bends. Drawing complete. Language Deutsch English Start driving W/S throttle & brake · A/D steer · Space handbrake · Shift boost · L hornC camera · R reset · P pause · H cinema · M sound · F1 guide\"}",
+      "level": "error"
+    },
+    {
+      "name": "playground render loop reports frame stats",
+      "ok": true,
+      "detail": "{\"display\":\"block\",\"opacity\":1,\"width\":80,\"height\":51,\"text\":\"20 FPS365 draw calls236k triangles\"}",
+      "level": "error"
+    },
+    {
+      "name": "playground tutorial can be stepped through",
+      "ok": true,
+      "detail": "{\"tutorialClosed\":true}",
+      "level": "error"
+    },
+    {
+      "name": "playground keyboard throttle moves the car",
+      "ok": true,
+      "detail": "{\"before\":0,\"throttle\":10}",
+      "level": "error"
+    },
+    {
+      "name": "playground camera control switches view",
+      "ok": true,
+      "detail": "{\"before\":\"Free\",\"after\":\"Chase\"}",
+      "level": "error"
+    },
+    {
+      "name": "playground pause control toggles",
+      "ok": true,
+      "detail": "{\"before\":\"Pause\",\"after\":\"Resume\"}",
+      "level": "error"
+    },
+    {
+      "name": "overflow playground host @1440",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser playground-narrow",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/playground/",
+      "level": "error"
+    },
+    {
+      "name": "overflow playground host @320",
+      "ok": false,
+      "detail": "worst 13px; [{\"point\":\"top\",\"scrollWidth\":333,\"innerWidth\":320,\"overflow\":13,\"scrollY\":0,\"offenders\":[{\"tag\":\"a\",\"class\":\"playground-module__ijOPva__exit\",\"left\":232,\"right\":333}]},{\"point\":0.5,\"scrollWidth\":333,\"innerWidth\":320,\"overflow\":13,\"scrollY\":0,\"offenders\":[{\"tag\":\"a\",\"class\":\"playground-module__ijOPva__exit\",\"left\":232,\"right\":333}]},{\"point\":1,\"scrollWidth\":333,\"innerWidth\":320,\"overflow\":13,\"scrollY\":0,\"offenders\":[{\"tag\":\"a\",\"class\":\"playground-module__ijOPva__exit\",\"left\":232,\"right\":333}]}]",
+      "level": "error"
+    },
+    {
+      "name": "playground iframe fits @320",
+      "ok": true,
+      "detail": "{\"x\":0,\"y\":44,\"width\":320,\"height\":656}",
+      "level": "error"
+    },
+    {
+      "name": "HTTP/browser playground-mobile",
+      "ok": true,
+      "detail": "status 200; http://127.0.0.1:3000/playground/",
+      "level": "error"
+    },
+    {
+      "name": "overflow playground host @366",
+      "ok": true,
+      "detail": "worst 0px; []",
+      "level": "error"
+    },
+    {
+      "name": "playground iframe fits @366",
+      "ok": true,
+      "detail": "{\"x\":0,\"y\":44,\"width\":366,\"height\":800}",
+      "level": "error"
+    },
+    {
+      "name": "no-WebGL / renders",
+      "ok": true,
+      "detail": "{\"introLive\":false,\"overflow\":\"hidden auto\",\"h1\":\"Make digital work easier to understand.\"}",
+      "level": "error"
+    },
+    {
+      "name": "no-WebGL /world/skyline renders",
+      "ok": true,
+      "detail": "{\"introLive\":false,\"overflow\":\"hidden auto\",\"h1\":\"See your codebase as a city.\"}",
+      "level": "error"
+    },
+    {
+      "name": "no-WebGL /world/cell renders",
+      "ok": true,
+      "detail": "{\"introLive\":false,\"overflow\":\"hidden auto\",\"h1\":\"Run WebAssembly with clear limits.\"}",
+      "level": "error"
+    },
+    {
+      "name": "no-WebGL /world/quburn renders",
+      "ok": true,
+      "detail": "{\"introLive\":false,\"overflow\":\"hidden auto\",\"h1\":\"Approve a quantum job before it runs.\"}",
+      "level": "error"
+    },
+    {
+      "name": "no-WebGL /world/enterprise renders",
+      "ok": true,
+      "detail": "{\"introLive\":false,\"overflow\":\"hidden auto\",\"h1\":\"Explore a controlled code run for your workload.\"}",
+      "level": "error"
+    },
+    {
+      "name": "no-WebGL /world/compute renders",
+      "ok": true,
+      "detail": "{\"introLive\":false,\"overflow\":\"hidden auto\",\"h1\":\"Describe the work, not the machine.\"}",
+      "level": "error"
+    },
+    {
+      "name": "no-WebGL playground shows its fallback",
+      "ok": true,
+      "detail": "{\"fatalShown\":true,\"fatalMsg\":\"Dieser Browser stellt kein WebGL bereit. Bitte einen aktuellen Browser verwenden.\"}",
+      "level": "error"
+    }
+  ],
   "issues": [
     {
-      "where": "home",
-      "level": "touch",
-      "msg": "13 clickable(s) under 44px: EPHEMØRA 93x28, VISION 50x17, PRODUCTS 67x17, COMPANY 59x17, CONTACT 59x17, Skip to content 1x1"
+      "where": "/playground",
+      "level": "info",
+      "message": "not measured: the 3D app inside the iframe requires JavaScript; only the host route is checked without JS"
     },
     {
-      "where": "home",
-      "level": "click",
-      "msg": "family 'Enter the world of Cell' nav failed: page.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('a[aria-label=\"Ente"
-    },
-    {
-      "where": "/world/cell",
-      "level": "touch",
-      "msg": "8 clickable(s) under 44px: ← THE PAPER WORLD 150x17, EPHEMØRA 93x28, a polite job 105x31, a greedy job 105x31, Run 66x42, Reset 80x42"
-    },
-    {
-      "where": "/world/cell",
-      "level": "net-fail",
-      "msg": "http://127.0.0.1:3001/world/enterprise?_rsc=9uEsk4Bch153P6lQ"
-    },
-    {
-      "where": "/world/ephe",
-      "level": "touch",
-      "msg": "4 clickable(s) under 44px: ← THE PAPER WORLD 150x17, EPHEMØRA 93x28, ← BACK TO THE PAPER WORLD 217x17, ephem0ra@proton.me 119x17"
-    },
-    {
-      "where": "/world/omega",
-      "level": "touch",
-      "msg": "4 clickable(s) under 44px: ← THE PAPER WORLD 150x17, EPHEMØRA 93x28, ← BACK TO THE PAPER WORLD 217x17, ephem0ra@proton.me 119x17"
+      "where": "/",
+      "level": "error",
+      "message": "console: Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web"
     },
     {
       "where": "/world/skyline",
-      "level": "touch",
-      "msg": "4 clickable(s) under 44px: ← THE PAPER WORLD 150x17, EPHEMØRA 93x28, ← BACK TO THE PAPER WORLD 217x17, ephem0ra@proton.me 119x17"
+      "level": "error",
+      "message": "console: Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web"
     },
     {
-      "where": "/world/proofgate",
-      "level": "touch",
-      "msg": "4 clickable(s) under 44px: ← THE PAPER WORLD 150x17, EPHEMØRA 93x28, ← BACK TO THE PAPER WORLD 217x17, ephem0ra@proton.me 119x17"
+      "where": "product CTA handoff /world/skyline",
+      "level": "error",
+      "message": "{\"url\":\"http://127.0.0.1:3000/?product=skyline&intent=community#contact\",\"productValue\":null,\"formLabel\":null}"
+    },
+    {
+      "where": "/world/cell",
+      "level": "error",
+      "message": "console: Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web"
+    },
+    {
+      "where": "/world/quburn",
+      "level": "error",
+      "message": "console: Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web"
     },
     {
       "where": "/world/enterprise",
-      "level": "touch",
-      "msg": "4 clickable(s) under 44px: ← THE PAPER WORLD 150x17, EPHEMØRA 93x28, ← BACK TO THE PAPER WORLD 217x17, ephem0ra@proton.me 119x17"
+      "level": "error",
+      "message": "console: Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web"
+    },
+    {
+      "where": "/world/compute",
+      "level": "error",
+      "message": "console: Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web"
+    },
+    {
+      "where": "overflow playground host @320",
+      "level": "error",
+      "message": "worst 13px; [{\"point\":\"top\",\"scrollWidth\":333,\"innerWidth\":320,\"overflow\":13,\"scrollY\":0,\"offenders\":[{\"tag\":\"a\",\"class\":\"playground-module__ijOPva__exit\",\"left\":232,\"right\":333}]},{\"point\":0.5,\"scrollWidth\":333,\"innerWidth\":320,\"overflow\":13,\"scrollY\":0,\"offenders\":[{\"tag\":\"a\",\"class\":\"playground-module__ijOPva__exit\",\"left\":232,\"right\":333}]},{\"point\":1,\"scrollWidth\":333,\"innerWidth\":320,\"overflow\":13,\"scrollY\":0,\"offenders\":[{\"tag\":\"a\",\"class\":\"playground-module__ijOPva__exit\",\"left\":232,\"right\":333}]}]"
+    }
+  ],
+  "notMeasured": [
+    {
+      "where": "/playground",
+      "reason": "the 3D app inside the iframe requires JavaScript; only the host route is checked without JS"
     }
   ],
   "shots": [
-    "home-00-cover.png",
-    "home-01-entered.png",
-    "home-scroll-00.png",
-    "home-scroll-01.png",
-    "home-scroll-02.png",
-    "home-scroll-03.png",
-    "home-scroll-04.png",
-    "home-scroll-05.png",
-    "home-scroll-06.png",
-    "home-scroll-07.png",
-    "home-scroll-08.png",
-    "home-scroll-09.png",
-    "home-scroll-10.png",
-    "home-02-after-nav.png",
-    "home-03-sheet-running.png",
-    "sub-cell-00-hero.png",
-    "sub-cell-scroll-00.png",
-    "sub-cell-scroll-01.png",
-    "sub-cell-scroll-02.png",
-    "sub-cell-scroll-03.png",
-    "sub-cell-scroll-04.png",
-    "sub-cell-scroll-05.png",
-    "sub-cell-scroll-06.png",
-    "sub-cell-scroll-07.png",
-    "sub-cell-scroll-08.png",
-    "sub-cell-scroll-09.png",
-    "sub-cell-scroll-10.png",
-    "sub-cell-01-evidence-open.png",
-    "sub-cell-run-final.png",
-    "sub-ephe-00-hero.png",
-    "sub-ephe-scroll-00.png",
-    "sub-ephe-scroll-01.png",
-    "sub-ephe-scroll-02.png",
-    "sub-ephe-scroll-03.png",
-    "sub-ephe-scroll-04.png",
-    "sub-ephe-scroll-05.png",
-    "sub-ephe-scroll-06.png",
-    "sub-ephe-scroll-07.png",
-    "sub-ephe-scroll-08.png",
-    "sub-ephe-scroll-09.png",
-    "sub-ephe-scroll-10.png",
-    "sub-ephe-01-evidence-open.png",
-    "sub-omega-00-hero.png",
-    "sub-omega-scroll-00.png",
-    "sub-omega-scroll-01.png",
-    "sub-omega-scroll-02.png",
-    "sub-omega-scroll-03.png",
-    "sub-omega-scroll-04.png",
-    "sub-omega-scroll-05.png",
-    "sub-omega-scroll-06.png",
-    "sub-omega-scroll-07.png",
-    "sub-omega-scroll-08.png",
-    "sub-omega-scroll-09.png",
-    "sub-omega-scroll-10.png",
-    "sub-omega-01-evidence-open.png",
-    "sub-skyline-00-hero.png",
-    "sub-skyline-scroll-00.png",
-    "sub-skyline-scroll-01.png",
-    "sub-skyline-scroll-02.png",
-    "sub-skyline-scroll-03.png",
-    "sub-skyline-scroll-04.png",
-    "sub-skyline-scroll-05.png",
-    "sub-skyline-scroll-06.png",
-    "sub-skyline-scroll-07.png",
-    "sub-skyline-scroll-08.png",
-    "sub-skyline-scroll-09.png",
-    "sub-skyline-scroll-10.png",
-    "sub-skyline-01-evidence-open.png",
-    "sub-proofgate-00-hero.png",
-    "sub-proofgate-scroll-00.png",
-    "sub-proofgate-scroll-01.png",
-    "sub-proofgate-scroll-02.png",
-    "sub-proofgate-scroll-03.png",
-    "sub-proofgate-scroll-04.png",
-    "sub-proofgate-scroll-05.png",
-    "sub-proofgate-scroll-06.png",
-    "sub-proofgate-scroll-07.png",
-    "sub-proofgate-scroll-08.png",
-    "sub-proofgate-scroll-09.png",
-    "sub-proofgate-scroll-10.png",
-    "sub-proofgate-01-evidence-open.png",
-    "sub-enterprise-00-hero.png",
-    "sub-enterprise-scroll-00.png",
-    "sub-enterprise-scroll-01.png",
-    "sub-enterprise-scroll-02.png",
-    "sub-enterprise-scroll-03.png",
-    "sub-enterprise-scroll-04.png",
-    "sub-enterprise-scroll-05.png",
-    "sub-enterprise-scroll-06.png",
-    "sub-enterprise-scroll-07.png",
-    "sub-enterprise-scroll-08.png",
-    "sub-enterprise-scroll-09.png",
-    "sub-enterprise-scroll-10.png",
-    "sub-enterprise-01-evidence-open.png",
-    "mobile-320-home-mid.png",
-    "mobile-320-cell.png",
-    "mobile-390-home-mid.png",
-    "mobile-390-cell.png",
-    "reduced-bottom.png"
-  ]
+    {
+      "file": "intro-after-skip.png",
+      "fullPage": false
+    },
+    {
+      "file": "home-00-top.png",
+      "fullPage": false
+    },
+    {
+      "file": "home-01-after-scroll-input.png",
+      "fullPage": false
+    },
+    {
+      "file": "home-mobile-menu.png",
+      "fullPage": false
+    },
+    {
+      "file": "home-mobile-top.png",
+      "fullPage": false
+    },
+    {
+      "file": "home-narrow-top.png",
+      "fullPage": false
+    },
+    {
+      "file": "home-landscape-top.png",
+      "fullPage": false
+    },
+    {
+      "file": "home-reduced-contact.png",
+      "fullPage": false
+    },
+    {
+      "file": "product-skyline-00-hero.png",
+      "fullPage": false
+    },
+    {
+      "file": "product-cell-00-hero.png",
+      "fullPage": false
+    },
+    {
+      "file": "product-quburn-00-hero.png",
+      "fullPage": false
+    },
+    {
+      "file": "product-enterprise-00-hero.png",
+      "fullPage": false
+    },
+    {
+      "file": "product-compute-00-hero.png",
+      "fullPage": false
+    },
+    {
+      "file": "product-skyline-mobile-hero.png",
+      "fullPage": false
+    },
+    {
+      "file": "product-cell-mobile-hero.png",
+      "fullPage": false
+    },
+    {
+      "file": "product-quburn-mobile-hero.png",
+      "fullPage": false
+    },
+    {
+      "file": "product-enterprise-mobile-hero.png",
+      "fullPage": false
+    },
+    {
+      "file": "product-compute-mobile-hero.png",
+      "fullPage": false
+    },
+    {
+      "file": "playground-00-gate.png",
+      "fullPage": false
+    },
+    {
+      "file": "playground-01-driving.png",
+      "fullPage": false
+    },
+    {
+      "file": "playground-narrow.png",
+      "fullPage": false
+    },
+    {
+      "file": "playground-mobile.png",
+      "fullPage": false
+    },
+    {
+      "file": "no-webgl-playground.png",
+      "fullPage": false
+    }
+  ],
+  "summary": {
+    "checks": 185,
+    "failedChecks": 2,
+    "blockingIssues": 8,
+    "issueCounts": {
+      "info": 1,
+      "error": 8
+    },
+    "notMeasured": 1,
+    "screenshots": 23,
+    "status": "completed-with-blocking-issues"
+  }
 }

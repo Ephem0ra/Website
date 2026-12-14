@@ -46,7 +46,7 @@ export const productTruth: ProductTruth[] = [
     answer:
       "Skyline turns a software project into a 3D city you can explore, then gives learners a place to build and test small apps.",
     audience: "For software teams, educators, and people learning how projects are put together.",
-    status: "Released — open source, Apache-2.0",
+    status: "Released · open source, Apache-2.0",
     license: "Apache-2.0 open-source software.",
     licenseId: "Apache-2.0",
     access: "open-source",
@@ -56,7 +56,7 @@ export const productTruth: ProductTruth[] = [
     },
     downloadUrl: "https://github.com/MichaelS1011/Ephemora-Skyline/releases",
     cta: {
-      label: "Explore the Skyline project",
+      label: "View the Skyline project",
       href: "https://github.com/MichaelS1011/Ephemora-Skyline",
     },
     proofBoundary:
@@ -86,7 +86,7 @@ export const productTruth: ProductTruth[] = [
     answer:
       "Cell lets teams run WASM code with clear limits on what it can access and how much it can use.",
     audience: "For teams that need to run third-party or generated WASM code with defined limits.",
-    status: "Available on PyPI — version 1.1.0",
+    status: "Available on PyPI · version 1.1.0",
     license:
       "BUSL-1.1. The PyPI source distribution contains the source and license for review; this is not an open-source license.",
     licenseId: "BUSL-1.1",
@@ -122,7 +122,7 @@ ephemora-cell --help`,
     answer:
       "EPHE is an assistant design in development. It would check proposed actions against customer-defined boundaries, record permitted actions and then let them proceed. There is no public repository, installer or run evidence yet.",
     audience: "For teams working with engineering partner Bemlerlabs to define where an assistant may act.",
-    status: "In development — no public run evidence yet",
+    status: "In development · no public run evidence yet",
     license:
       "BUSL-1.1. Partners can read and review the source; this is not open source.",
     licenseId: "BUSL-1.1",
@@ -156,7 +156,7 @@ ephemora-cell --help`,
     answer:
       "ProofGate is a BUSL-1.1 NEAR Testnet prototype. In its flow, an external verifier checks an agent's submitted evidence before instructing escrow to release payment.",
     audience: "For teams studying how to release NEAR Testnet escrow after an external verifier checks an agent's evidence.",
-    status: "Testnet prototype — no Mainnet transaction or real funds",
+    status: "Testnet prototype · no Mainnet transaction or real funds",
     license:
       "BUSL-1.1. The source is available to read and review; this is not an open-source license.",
     licenseId: "BUSL-1.1",
@@ -224,7 +224,7 @@ ephemora-cell --help`,
     answer:
       "QuBurn gives a quantum-computing job an approval ticket and keeps a record of the accepted run.",
     audience: "For quantum-computing teams exploring how to approve and track delegated jobs.",
-    status: "Private prototype — pilot conversations on request",
+    status: "Private prototype · pilot conversations on request",
     license:
       "Private prototype. Distribution terms are being confirmed; access is by arrangement.",
     access: "private-commercial",
@@ -263,7 +263,7 @@ ephemora-cell --help`,
     answer:
       "Compute is being developed to help teams request computing resources for a job without planning every machine themselves.",
     audience: "For AI, data, and platform teams with real workloads to bring into early product design.",
-    status: "In development — seeking design partners",
+    status: "In development · seeking design partners",
     license: "In development. Access and distribution terms have not been set.",
     access: "private-commercial",
     primarySource: {
@@ -317,7 +317,7 @@ export const productCategoryOrder: ProductCategory[] = [
 export const productCategoryLabels: Record<ProductCategory, string> = {
   "open-source": "Open source",
   "source-available": "Source-available (BUSL-1.1)",
-  "private-commercial": "Private — engagement on request",
+  "private-commercial": "Private · engagement on request",
 };
 
 export function productCategory(product: Pick<ProductTruth, "access">): ProductCategory {
@@ -340,10 +340,10 @@ export const productById = Object.fromEntries(
 ) as Record<ProductId, ProductTruth>;
 
 export const coverCopy = {
-  kicker: "EPHEMØRA — IN FORMATION",
+  kicker: "EPHEMØRA · IN FORMATION",
   title: "Verify, not claim.",
   value:
-    "EPHEMØRA builds tools that help teams understand, shape and run software and computing work.",
-  sub: "Five products at different stages — from an open-source learning environment to products in development.",
+    "EPHEMØRA builds infrastructure for trusted software execution. Defined boundaries for every run. Checkable records for every outcome.",
+  sub: "Five products at different stages, from an open-source learning environment to products in development.",
   enter: "Enter the paper world",
 };

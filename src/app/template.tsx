@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
-import { WorldTransitionProvider, worldTransitionRecent, beginScrollCalmWindow, labelForPath } from "@/components/WorldTransition";
+import { WorldTransitionProvider, worldTransitionRecent, beginScrollCalmWindow, labelForPath, recordNavPush, markPushScrollPending, consumePushScrollPending, journalScrollNow, resolvePopLanding, hashPopScrollTarget } from "@/components/WorldTransition";
 
 /* Module state survives template remounts (client navigation re-instantiates
    the template but keeps this module alive). It carries the cover→reveal
@@ -54,6 +54,7 @@ function basePathFor(currentPath: string): string {
 export default function Template({ children }: { children: React.ReactNode }) {
   const sheet = useRef<HTMLDivElement>(null);
   const initialBoot = useRef<boolean | null>(null);
+  const lastRevealPath = useRef<string | null>(null);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -106,6 +107,10 @@ export default function Template({ children }: { children: React.ReactNode }) {
       direction = dest === "/" ? "back" : "forward";
       destinationLabel = labelForPath(dest);
       routeFocusPending = true;
+      recordNavPush(target);
+      /* Ankerloses Vorwärtsziel beginnt oben; mit Hash scrollt der Commit zum
+         Ankerelement (Link-Verhalten). */
+      markPushScrollPending(!url.hash);
 
       event.preventDefault();
       covering = true;
@@ -127,6 +132,9 @@ export default function Template({ children }: { children: React.ReactNode }) {
       if (label) label.textContent = destinationLabel;
       el.style.display = "block";
       el.style.pointerEvents = "auto";
+      /* will-change nur solange das Sheet sichtbar ist (Haus-Standard:
+         keine Permanent-Layer). */
+      el.style.willChange = "transform, opacity";
       sheetTimeline?.kill();
 
       gsap.set(el, {
@@ -174,6 +182,9 @@ export default function Template({ children }: { children: React.ReactNode }) {
       event.preventDefault();
       const oldURL = window.location.href;
       if (url.hash !== window.location.hash) {
+        /* Auch Hash-Einträge wandern in die Navigations-Spur — sonst läfe ihr
+           Zurück ins leere Scroll-Journal. */
+        recordNavPush(`${url.pathname}${url.search}`);
         window.history.pushState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
       }
       target.scrollIntoView({ block: "start", behavior: "auto" });
@@ -188,13 +199,43 @@ export default function Template({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    /* Scroll-Vertrag (Jury-Anforderung):
+       - Neuladen beginnt immer oben — der Browser stellt sonst die alte
+         Position wieder her (scrollRestoration auto), was auf der
+         Startseite wie den Produktseiten mitten im Inhalt landet.
+       - Vorwärts-Wechsel (Startseite → Produkt, Produkt → Produkt) beginnen
+         oben (Push-Flag, angewandt im Reveal-Effekt unten).
+       - Browser zurück/vor kehrt an die Position des Eintrags zurück; die
+         Position journaled die Navigations-Spur in WorldTransition (das
+         history.state überlebt Nexts eigene State-Pflege nicht), angewandt
+         nach dem Commit im Reveal-Effekt. */
+    window.history.scrollRestoration = "manual";
+    let queued = false;
+    const onScroll = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          journalScrollNow();
+        });
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    journalScrollNow();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
     const onPop = () => {
-      direction = "back";
-      /* The browser starts restoring the previous scroll position for the
-         popped entry right after this handler returns. With the global
-         smooth-scroll rule live, that restoration is an animated, seconds-long
-         glide — pin it to instant scrolling before it fires. */
-      beginScrollCalmWindow();
+      /* Routenwechselnde Pops löst der Reveal-Effekt auf (resolvePopLanding) —
+         Next rendert die Zielseite in dieser Version, BEVOR Anwendungs-
+         popstates feuern, dort ist der Zeitpunkt verlässlich. Übrig bleiben
+         reine Hash-Pops: derselbe Pfad, kein Reveal — hier direkt anwenden. */
+      const y = hashPopScrollTarget(window.location.pathname);
+      if (y !== null) {
+        beginScrollCalmWindow();
+        window.scrollTo({ top: y, behavior: "instant" });
+      }
     };
     const onRouteSheetCover = (event: Event) => {
       const detail = (event as CustomEvent<{ direction?: "forward" | "back"; label?: string }>).detail;
@@ -218,10 +259,42 @@ export default function Template({ children }: { children: React.ReactNode }) {
     const el = sheet.current;
     if (!el) return;
 
+    /* Pop-Auflösung VOR dem Seed: bei Pops rendert Next die Zielseite, bevor
+       Anwendungspopstates feuern — Richtung und Zielposition müssen hier am
+       Commit gezogen werden. null = Push-Landing (Spur-Kopf stimmt schon). */
+    const popLanding = resolvePopLanding(pathname);
+    if (popLanding) direction = popLanding.direction;
+
+    /* Erste Navigation INNERHALB derselben Template-Instanz (z. B. Welt → Welt:
+       gleiche Root-Segment-Ebene, kein Remount) — das Boot-Gate gilt nur für
+       den allerersten Paint, sonst bleibt das Sheet beim Commit hart stehen
+       und die Ankunft poppt ohne Reveal herein. */
+    if (lastRevealPath.current !== null && lastRevealPath.current !== pathname) {
+      initialBoot.current = false;
+    }
+    /* Seed der Pop-Spur: der erste Pfad der Sitzung ist der linke Anker,
+       damit ein späterer Forward-Pop (nach Back) seinen Nachbarn findet.
+       recordNavPush ist idempotent — ein bereits registrierter Spur-Kopf
+       (Push-Landing) wird nicht dupliziert. */
+    if (lastRevealPath.current === null) recordNavPush(pathname);
+    lastRevealPath.current = pathname;
+
     const overlay = document.querySelector<HTMLElement>(".world-transition");
     const providerActive = overlay?.dataset.phase === "cover" || overlay?.dataset.phase === "reveal";
     // StrictMode replays the effect; the first page must not steal keyboard focus.
     initialBoot.current ??= isFirstBoot();
+    if (!initialBoot.current) {
+      /* Scroll-Vertrag der Ankunft — vor jedem Reveal/Skip-Zweig, damit auch
+         Welt→Welt (Provider-Overlay aktiv, Sheet-Zweig darunter übersprungen)
+         und Reduced-Motion-Landungen ihn bekommen:
+         Pop → journales Ziel des Eintrags, ankerloser Push → Seitenanfang. */
+      beginScrollCalmWindow();
+      if (popLanding) {
+        window.scrollTo({ top: popLanding.scrollY, behavior: "instant" });
+      } else if (consumePushScrollPending()) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }
     if (!initialBoot.current) beginScrollCalmWindow();
     const skip =
       initialBoot.current ||
@@ -231,6 +304,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
     if (skip) {
       el.style.display = "none";
       el.style.pointerEvents = "none";
+      el.style.willChange = "";
       if (routeFocusPending && !initialBoot.current) {
         routeFocusPending = false;
         requestAnimationFrame(() => {
@@ -249,6 +323,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
     if (label) label.textContent = destinationLabel;
     el.style.display = "block";
     el.style.pointerEvents = "auto";
+    el.style.willChange = "transform, opacity";
     sheetTimeline?.kill();
     gsap.set(el, {
       scaleY: 1,
@@ -264,6 +339,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
       onComplete: () => {
         el.style.display = "none";
         el.style.pointerEvents = "none";
+        el.style.willChange = "";
         routeFocusPending = false;
         window.dispatchEvent(new CustomEvent("ephemora:world-transition", { detail: { active: false } }));
         focusRouteTarget();

@@ -202,3 +202,36 @@ Zusätzliche Kompositions-Hebel, damit die 6 Zonen nicht gleich *gerahmt* sind: 
 5. **P4 — Finish:** Papier-Staub-Finale (§1.2), Motte, Lichtkegel-Staubpunkte, Washi-Tape-Details, Reduced-Motion-Pass durch alle Peaks.
 
 Abnahmetest je P: (P0) drei Graustufen-Screenshots beliebiger Zonen sind unterscheidbar und kein Pixel `#E9E7E2`-Flachfläche ohne Belichtung; (P1) ohne Scrollen mit der Maus per Faden durch die Journey kommen; (P3) Peaks triggern genau einmal und nur in der eigenen Zone; (P4) Reduced-Motion: alles bedienbar, nichts animiert ungewollt.
+
+---
+
+## 6.5 Hintergrund-Tiefenstaffelung + Ambient Life (Lane A, Post-`b9355fd`) — BINDEND
+
+Der Hintergrund ist kein Set-Deko-Rest mehr, sondern eine gestaffelte Papier-Landschaft mit
+Eigenleben. Verbindliche Lesart der Bildebenen (Kamera → Unendlich):
+
+1. **Runway + Ground-Filler** — Planken, Wachssiegel, Blätter/Kiesel/Scraps (instanced, LCG-11),
+   RedThread **gepinnt** (Wachs-Disk + Pin + Stitch-Ticks, `#B32F22`, metalness 0).
+2. **Terrassen** — drei gerissene Bahnen; oberste Bahn `paperWarm #D9D8D3` (nie wieder eine große
+   `#E9E7E2`-Fläche ohne Belichtung), weißer Cardstock-Core **nur** als Deckle-Kante.
+3. **Baumlinie** — Scallop-Bogen je Zone (5–9 Kappen laut Zonentabelle), Facetten-Papierbäume (≤4/Zone).
+4. **Hügel / Far Ridge** — Höhen-Multiplikator je Zone (0.7–1.6), silhouetten-differenziert.
+5. **Zone-Wolken + Deep-Sky-Bank** — dünnes Papier (translucency 0.55, glüht gegen Rim-Licht),
+   26-fache Parallax-Bank y 6.5–15.5.
+6. **Origami-Ranges / Cyclorama** — Bestand (fog-exempt pro Set-Wall-Entscheidung, belichtet).
+7. **Himmel** — LIT Vertex-Gradient (`makeSkyMaterial`, MeshStandard, fog:true).
+   `meshBasicMaterial` im Weltraum bleibt verboten; die ehemalige Himmel-Decal-Verletzung ist repariert.
+
+**Per-Zone-Identität (ersetzt „eine Platte für alle“):** `ZONE_STYLES` in `PaperScenery.tsx`
+(ridge / trees / bunting / cloudY / scallops / terrace / extras, Hand-Tuning zu §6.2). Kernregeln:
+skyline = hoch-jagged, kein Bunting; enterprise = am spärlichsten (Schreibtischlampen-Zone);
+ephe/quburn = baumreichste, Bunting; cell/enterprise/skyline = andächtig ohne Bunting.
+
+**Ambient-Life-Vertrag (`BackdropLife.tsx`):** Das Weltbild atmet ohne Nutzerinput — Vogelzug (44),
+Wolken-Sway, Deep-Sky-Parallax, Bunting-/Streamer-Sway (Amplitude ≤ 0.13 rad, Frequenzen ≤ 1.1 Hz,
+Haus-Charakter, **kein Bounce/Elastic/Back**), ⅓ der Scraps schweben, Papiermotte über skyline
+(§2-Gag). Deterministisch (LCG-11-Basis × Frame-Clock), zero Allokation im Frame, keine neuen
+Sättigungstöne: Rot-Anteile nutzen ausschließlich `#B32F22` (Signal, ~⅕ der Pennants wie bei den
+Wachssiegeln), Amber bleibt Faltkanten-/Fensterlicht vorbehalten. Reduced-Motion:
+`journey.reduced ⇒` eine statische Pose beim Mount, danach keine einzige Mutation → Pixel-Diff 0.000 %.
+`journey.t` wird nie geschrieben, kein Peak gefeuert, die Kamera nie bewegt.

@@ -1,0 +1,20 @@
+/* Touch-Parität auf Welt-Seiten (Lane: ProductPageExperience). Zwei Links
+   lagen unter der WCAG-2.5.8-Mindesttrefferfläche von 24 px (Scroll-Cue 23 px,
+   Footer-Links 16 px). Padding vergrößert nur die Trefferfläche; der
+   negative Margin gleicht es exakt aus, sodass Layout und Optik unverändert
+   bleiben. Nur auf Coarse-/kleinen Screens aktiv — dort, wo der Daumen
+   zielt. */
+
+.cue,
+.footLink {
+  padding-block: 7px;
+  margin-block: -7px;
+}
+
+@media (pointer: fine) and (min-width: 821px) {
+  .cue,
+  .footLink {
+    padding-block: 0;
+    margin-block: 0;
+  }
+}

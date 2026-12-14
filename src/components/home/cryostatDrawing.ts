@@ -83,7 +83,7 @@ export function seg(a: number[], b: number[], n = 8): number[][] {
 export function steady(pts: number[][], wave = 1.1, jitter = 0.35): number[][] {
   if (pts.length < 2) return pts;
   const out: number[][] = [];
-  let phase = rnd() * TAU;
+  const phase = rnd() * TAU;
   for (let i = 0; i < pts.length; i += 1) {
     const p = pts[i];
     const q = pts[Math.min(i + 1, pts.length - 1)];

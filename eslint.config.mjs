@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Lane-Arbeitskopien und ausgelieferte Build-Kopien unter .qoder-*/ sind
+    // maschinell erzeugt, kein Quellcode; sie verdoppeln oder erfinden jeden
+    // Befund dieses Baums (vor dem Fix: 3049 Errors statt 6 in der echten Quelle).
+    ".qoder-*/**",
+    // Sonden-Ablagen: Screenshots, Manifeste, weggeworfene Einmal-Skripte.
+    ".qa-browser/artifacts/**",
   ]),
 ]);
 
