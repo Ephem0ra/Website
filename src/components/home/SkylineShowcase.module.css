@@ -1,0 +1,68 @@
+/* Extensions for the Skyline showcase card. The plate itself (frame, tabs,
+   caption row) stays owned by product-pages.module.css — this module only
+   adds the wider stage, the honesty badge and the metaphor callouts, in the
+   page's own inks (variables scoped on .page, dark scheme follows). */
+
+/* The stage bleeds to the card edge: the screenshot gets the card's full
+   width instead of sitting inside the card padding — a bigger, calmer plate.
+   The etched inner frame (::before on .showcaseFigure) tracks the bleed. */
+.stage {
+  margin-inline: calc(clamp(15px, 3vw, 28px) * -1);
+}
+
+.caption {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+/* The honesty label: "Sample project" / "Separate workspace", boxed like a
+   filing stamp so the caption reads as a label, not a claim. */
+.badge {
+  padding: 2px 8px;
+  border: 1px solid var(--rule);
+  color: var(--accent-ink);
+  letter-spacing: .05em;
+  white-space: nowrap;
+}
+
+/* The metaphor chips: folders → districts, files → buildings, findings →
+   marks to review. The measured half speaks Plex Mono, the said half
+   Newsreader — the page's three-hands rule. */
+.callouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.callouts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid var(--rule);
+}
+
+.calloutTerm {
+  color: var(--accent-ink);
+  font: 500 11px/1.4 var(--font-mono), monospace;
+  letter-spacing: .06em;
+}
+
+.calloutArrow {
+  color: var(--accent);
+  font: 400 13px/1 var(--font-mono), monospace;
+}
+
+.calloutRead {
+  color: var(--muted);
+  font: 400 italic 14px/1.4 var(--font-newsreader), Georgia, serif;
+}
+
+@media (max-width: 640px) {
+  .callouts { gap: 7px; margin-top: 14px; }
+  .callouts li { min-height: 32px; padding: 5px 9px; }
+}

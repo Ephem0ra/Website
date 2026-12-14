@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import IntroBurn from "@/components/home/IntroBurn";
 import TrustHomeScripts from "@/components/home/TrustHomeScripts";
 import ContactRouter from "@/components/home/ContactRouter";
@@ -40,12 +41,37 @@ export const metadata: Metadata = {
 const homeProductIds = ["skyline", "cell", "quburn", "enterprise", "compute"] as const;
 const homeProducts = homeProductIds.map((id) => ({ id, product: productById[id] }));
 
+/* Die drei Phasen der Architektur und der Lauf: welche Produkte an welchem
+   Teil arbeiten. Zuordnungen sind Kompressionen der productTruth-Felder
+   (status/featureList/proofBoundary) — nichts Neues, nichts early als
+   released dargestellt. */
+const philosophyPhases = [
+  {
+    num: "01",
+    word: "Understand",
+    text: "Read the code and its structure before anything runs.",
+    products: "Skyline",
+  },
+  {
+    num: "02",
+    word: "Execute",
+    text: "Run inside limits you set for the program.",
+    products: "Cell · Enterprise · Compute (in development)",
+  },
+  {
+    num: "03",
+    word: "Verify",
+    text: "Keep the record of what happened and check it.",
+    products: "Cell run reports · QuBurn tickets",
+  },
+];
+
 const philosophyItems = [
-  { heading: "Explore", sub: "See software as a city and learn by building", product: "Skyline", href: "/world/skyline" },
-  { heading: "Run", sub: "Set clear limits around a program", product: "Cell", href: "/world/cell" },
-  { heading: "Track", sub: "Connect a quantum job to its result", product: "QuBurn", href: "/world/quburn" },
-  { heading: "Scope", sub: "Shape an engagement around real work", product: "Ephemora Enterprise", href: "/world/enterprise" },
-  { heading: "Plan", sub: "Help shape compute around a job", product: "Compute", href: "/world/compute" },
+  { phase: "01 · Understand", heading: "Explore", sub: "See software as a city and learn by building", product: "Skyline", href: "/world/skyline" },
+  { phase: "02 · Execute", heading: "Run", sub: "Set clear limits around a program", product: "Cell", href: "/world/cell" },
+  { phase: "02 · Execute", heading: "Scope", sub: "Shape an engagement around real work", product: "Ephemora Enterprise", href: "/world/enterprise" },
+  { phase: "02 · Execute (in development)", heading: "Plan", sub: "Help shape compute around a job", product: "Compute", href: "/world/compute" },
+  { phase: "03 · Verify", heading: "Track", sub: "Connect a quantum job to its result", product: "QuBurn", href: "/world/quburn" },
 ];
 
 const whyColumns = [
@@ -99,7 +125,7 @@ const cardCopy: Record<(typeof homeProductIds)[number], { tag: string; text: str
     fig: "ent",
   },
   compute: {
-    tag: "In development · Design partners wanted",
+    tag: "Design partners wanted",
     text: "Describe a job and help shape how compute resources are chosen for it.",
     fig: "compute",
   },
@@ -168,25 +194,30 @@ export default function HomePage() {
               <p className={styles.kicker}>Trust infrastructure for software that acts</p>
               <h1 className={styles.title}>Trust begins at execution.</h1>
               <p className={styles.lead}>
-                EPHEMØRA makes tools that run software inside defined limits and keep a checkable record of what it did — for teams running third-party and generated code they need to trust.
+                We build tools to understand software, control how it executes and preserve verifiable records of what happened.
               </p>
+              {/* Wer es braucht: eine Zeile, komprimiert aus den
+                  audience-Feldern der productTruth (Cell, Skyline). */}
+              <p className={styles.heroAudience}>Built for teams that run third-party and generated code they need to trust.</p>
               {/* Konkret vor abstrakt: die erste Bildschirmsekunde nennt, was
                   heute nutzbar ist. Jede Zeile ist eine Kompression der
-                  freigegebenen productTruth-Texte (keine neuen Claims). */}
+                  freigegebenen productTruth-Texte (keine neuen Claims).
+                  Verfügbares steht als Karte mit gefülltem Badge, das Frühe
+                  als gestrichelte, dezente Randzeile. */}
               <ul className={styles.heroStatus}>
-                <li>
-                  <span className={styles.heroState}>Available today</span>
+                <li data-available="">
+                  <span className={styles.heroState} data-available="">Available today</span>
                   <span>
                     <PortalLink href="/world/cell" world={productById.cell.name}>Cell</PortalLink> — run WebAssembly with clear limits and an optional run report. On PyPI (v1.1.0).
                   </span>
                 </li>
-                <li>
-                  <span className={styles.heroState}>Available today</span>
+                <li data-available="">
+                  <span className={styles.heroState} data-available="">Available today</span>
                   <span>
                     <PortalLink href="/world/skyline" world={productById.skyline.name}>Skyline</PortalLink> — your software project as an explorable 3D city. Open source, Apache-2.0.
                   </span>
                 </li>
-                <li>
+                <li data-early="">
                   <span className={styles.heroState} data-early="">Early &amp; private</span>
                   <span>
                     Quantum job records, scoped enterprise runs, compute requests — built with partners.
@@ -215,8 +246,18 @@ export default function HomePage() {
             <p className={styles.lead}>Each product takes on one layer of the run, from reading the code to verifying what it did.</p>
             <div className={styles.grid2}>
               {homeProducts.map(({ id, product }, index) => (
-                <article key={id} className={styles.card} data-reveal="" data-fig-host="">
-                  <svg className={styles.fig} data-fig={cardCopy[id].fig} viewBox="0 0 200 140" aria-hidden="true" />
+                <article
+                  key={id}
+                  className={styles.card}
+                  data-reveal=""
+                  data-fig-host=""
+                  data-dev={id === "compute" ? "" : undefined}
+                >
+                  {/* Compute (in development) tritt visuell zurück: keine
+                      Figurentafel, kompaktere Karte, letzte Position. */}
+                  {id !== "compute" && (
+                    <svg className={styles.fig} data-fig={cardCopy[id].fig} viewBox="0 0 200 140" aria-hidden="true" />
+                  )}
                   <p className={styles.kicker}>{String(index + 1).padStart(2, "0")}</p>
                   <h3 className={styles.subheading}>{product.name}</h3>
                   <p className={styles.cardStatus}>{product.status}</p>
@@ -234,9 +275,31 @@ export default function HomePage() {
             <p className={styles.kicker}>One architecture</p>
             <h2 className={styles.heading}>Understand. Execute. Verify.</h2>
             <p className={styles.lead}>Every product serves one of the three jobs. Every run stays bounded and every outcome can be checked.</p>
+            {/* Die drei Phasen als Schiene mit Verbindungslinie: der Besucher
+                sieht sofort, wer was beiträgt und wie der Lauf fließt — vom
+                Lesen des Codes über den begrenzten Lauf zum geprüften Record.
+                Links bleiben in den fünf Karten darunter. */}
+            <div className={styles.archRail} data-reveal="">
+              {philosophyPhases.map((phase, index) => (
+                <Fragment key={phase.word}>
+                  {index > 0 && (
+                    <svg className={styles.archArrow} viewBox="0 0 48 24" aria-hidden="true" focusable="false">
+                      <path d="M2 12h40M35 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  )}
+                  <div className={styles.archPhase}>
+                    <p className={styles.archPhaseNum} data-no-write="">{phase.num}</p>
+                    <h3 className={styles.archPhaseWord}>{phase.word}</h3>
+                    <p className={styles.archPhaseText}>{phase.text}</p>
+                    <p className={styles.archPhaseProducts} data-no-write="">{phase.products}</p>
+                  </div>
+                </Fragment>
+              ))}
+            </div>
             <div className={styles.archGrid}>
               {philosophyItems.map((item) => (
                 <PortalLink key={item.product} href={item.href} world={item.product} className={styles.archItem} data-reveal="">
+                  <p className={styles.archPhaseTag} data-no-write="">{item.phase}</p>
                   <h3>{item.heading}</h3>
                   <p>{item.sub}</p>
                   <p className={styles.archProduct}>{item.product}</p>

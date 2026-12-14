@@ -22,11 +22,6 @@ function markSeen() {
 }
 
 /* Stand down immediately: release scroll, record the session, unmount. */
-function standDown(root: HTMLElement): void {
-  markSeen();
-  root.classList.remove("intro-live");
-}
-
 export default function IntroBurn() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const handleRef = useRef<BurnHandle | null>(null);
@@ -38,7 +33,9 @@ export default function IntroBurn() {
     const prevOverflow = document.body.style.overflow;
     /* The gate script decides pre-paint whether the intro plays at all. */
     if (!root.classList.contains("intro-live")) {
-      setGone(true);
+      /* One microtask later: same visible result (the overlay renders
+         nothing without intro-live), no synchronous setState in effect. */
+      queueMicrotask(() => setGone(true));
       return;
     }
 

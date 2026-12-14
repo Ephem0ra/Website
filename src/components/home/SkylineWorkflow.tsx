@@ -1,0 +1,71 @@
+import styles from "./SkylineWorkflow.module.css";
+
+/* The developer route, compressed to five steps: the same route the story
+   sections tell in prose, drawn here as numbered plates with an inked arrow
+   between neighbours. Every copy line stays inside the product truth
+   (src/lib/products.ts): a finding is a lead to review, never proof of an
+   exploit, and Forge is named apart from the city. Static by design — no
+   pretend interactivity, no animation. */
+
+const steps = [
+  {
+    title: "Open local project",
+    copy: "Point Skyline at a project folder on your machine.",
+  },
+  {
+    title: "Generate 3D city",
+    copy: "Skyline turns the structure into a city — folders become districts, files become buildings.",
+  },
+  {
+    title: "Select finding",
+    copy: "A marked building is a lead to review, not proof that code can be exploited.",
+  },
+  {
+    title: "Inspect source",
+    copy: "Open the file behind the marker to see the line and the rule that matched.",
+  },
+  {
+    title: "Review suggested fix",
+    copy: "Read the suggested fix in context and decide what, if anything, to change.",
+  },
+] as const;
+
+export default function SkylineWorkflow() {
+  return (
+    <section className={styles.workflow} aria-labelledby="skyline-workflow-heading">
+      <div className={styles.intro}>
+        <p className={styles.index}>The developer route</p>
+        <h2 id="skyline-workflow-heading">From folder to fix.</h2>
+        <p>
+          Five steps from a local folder to a reviewed finding. The city is the
+          map you walk; the code stays the thing you actually read.
+        </p>
+      </div>
+      <ol className={styles.steps}>
+        {steps.map((step, index) => (
+          <li className={styles.step} key={step.title}>
+            {index > 0 && (
+              <span className={styles.stepArrow} aria-hidden="true">→</span>
+            )}
+            <div className={styles.stepCard}>
+              <span className={styles.stepNumber}>{String(index + 1).padStart(2, "0")}</span>
+              <h3 className={styles.stepTitle}>{step.title}</h3>
+              <p className={styles.stepCopy}>{step.copy}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <aside className={styles.forge} aria-label="Forge, a separate workspace">
+        <div className={styles.forgeHead}>
+          <span className={styles.forgeTag}>Forge — separate workspace</span>
+          <span className={styles.forgeApart}>not part of the 3D city</span>
+        </div>
+        <p className={styles.forgeCopy}>
+          Assembling, testing and exporting a small React app is a different
+          task from exploring a codebase — it happens in Forge, outside the
+          route above.
+        </p>
+      </aside>
+    </section>
+  );
+}

@@ -137,8 +137,12 @@ export default function ContactRouter() {
     const params = new URLSearchParams(window.location.search);
     const intent = resolveIntent(params.get("intent"));
     const product = resolveProduct(params.get("product"));
-    if (intent) setCatId(intent);
-    if (product) setValues((current) => ({ ...current, product }));
+    /* Seed one microtask after mount: identical prefill, but no synchronous
+       setState inside the effect body (cascading-render lint rule). */
+    queueMicrotask(() => {
+      if (intent) setCatId(intent);
+      if (product) setValues((current) => ({ ...current, product }));
+    });
   }, []);
 
   /* The confirmation panel replaces the form; move focus so keyboard and

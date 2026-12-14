@@ -8,6 +8,11 @@ import ProductScrollStory from "@/components/home/ProductScrollStory";
 import ProductSketch from "@/components/home/ProductSketch";
 import PortalLink from "@/components/home/PortalLink";
 import RegionStrip from "@/components/home/RegionStrip";
+import QuBurnTicketDemo from "@/components/home/QuBurnTicketDemo";
+import SkylineWorkflow from "@/components/home/SkylineWorkflow";
+import CellProof from "@/components/home/CellProof";
+import EnterpriseFlow from "@/components/enterprise/EnterpriseFlow";
+import ComputePlanningDialog from "@/components/ComputePlanningDialog";
 import styles from "@/components/home/product-pages.module.css";
 import touch from "@/components/product-page-touch.module.css";
 
@@ -63,7 +68,7 @@ const stories: Record<PublicProductId, {
       { title: "Choose its access", copy: "Decide what the program needs to reach before it runs. Setting access up front makes the boundary part of the task, rather than a question left until someone investigates what the program touched." },
       { title: "Set run limits", copy: "Choose how long the run may last and how many resources it may use. A limit gives the task a defined boundary for that run; it does not replace an independent security evaluation." },
       { title: "Run within those choices", copy: "Cell starts the program with the access, time and resource settings you chose. That makes the run easier to discuss in terms of intended scope, without calling the setup a security certification." },
-      { title: "Keep a run record", copy: "Keep an optional run record for a teammate to review later. It can help people look back at the run, but it is not an independent security assessment. Cell is available on PyPI; its independent security evaluation is still pending." },
+      { title: "Keep a run record", copy: "Keep an optional run record for a teammate to review later. It can help people look back at the run, but it is not an independent security assessment. Cell is available on PyPI; its independent security evaluation is still pending. For the shape of such a record, see the illustrative command, report and limits below." },
     ],
     nextTitle: "Available on PyPI.",
     nextCopy: "Cell 1.1.0 is available on PyPI. An independent security evaluation is still pending.",
@@ -91,7 +96,7 @@ const stories: Record<PublicProductId, {
     ],
     nextTitle: "A private prototype.",
     nextCopy: "QuBurn is not publicly available or ready for production use. The groundwork for an external pilot and an independent security and release review are still open.",
-    evidenceNote: "Its result records come from QuBurn itself. They do not independently confirm which quantum processor ran a job.",
+    evidenceNote: "Its result records come from QuBurn itself. They do not independently confirm which quantum processor ran a job. QuBurn's job logging is not post-quantum encryption: the record makes approval and outcome traceable, but it does not itself protect against quantum attacks — migrating signatures and other cryptography to post-quantum schemes is a separate task.",
     whyNow: (
       <>
         In December 2026, researchers at <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/" target="_blank" rel="noopener noreferrer">OpenAI and Anthropic</a> disclosed weaknesses they had found in some of the cryptography protecting the internet. The <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener noreferrer">NSA, the White House cyber office and CISA</a> answered with a joint call to move to post-quantum encryption; <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" target="_blank" rel="noopener noreferrer">Britain’s NCSC</a> kept its 2031 target for migrating high-priority systems; <a href="https://x.com/Cloudflare/status/2128465067951665343" target="_blank" rel="noopener noreferrer">Cloudflare</a> pulled its full post-quantum deadline from 2029 to 2027; and <a href="https://www.ibm.com/think/news/ibm-advances-quantum-safe-security-nsa-post-quantum-cryptography" target="_blank" rel="noopener noreferrer">IBM</a> laid out how businesses should upgrade their cryptographic defenses as US officials called for faster action. The migration has become a schedule rather than a research agenda. QuBurn is built for the record side of that schedule. Every quantum job is tied to an approval ticket, the returned result is kept beside it, and a reviewer can check both later.
@@ -105,7 +110,7 @@ const stories: Record<PublicProductId, {
        Status — die Status-Pill darüber zeigt ihn bereits wortgleich. */
     eyebrow: "Untrusted code · defined limits",
     headline: "Explore a controlled code run for your workload.",
-    intro: "Enterprise is a private offer for organizations evaluating how untrusted code can run with defined access and resource limits. A non-production evaluation is discussed individually; there is no public package or benchmark.",
+    intro: "Enterprise is a private offer for organizations evaluating how untrusted code can run with defined access and resource limits. Cell, the self-serve tool, puts those limits in your hands per run; Enterprise shapes them into a scoped engagement with a policy-to-proof pipeline and signed evidence records. A non-production evaluation is discussed individually; there is no public package or benchmark.",
     sectionTitle: "How an evaluation takes shape",
     sectionLead: "The first step is a conversation about a real workload. Together, we can map the current setup, define an evaluation and decide what it should answer.",
     sections: [
@@ -129,7 +134,7 @@ const stories: Record<PublicProductId, {
     headline: "Describe the work, not the machine.",
     intro: "Compute is being developed around a simple idea: describe a job and what it needs, then plan how it should run. We are looking for design partners with concrete workloads to help shape those early decisions.",
     sectionTitle: "What we want to make easier",
-    sectionLead: "This product is still being shaped. The story is the design work itself: describe a job, compare constraints, then decide what a useful plan should show.",
+    sectionLead: "This product is still being shaped. The story is the design work itself: describe a job, compare constraints, then decide what a useful plan should show. Below, a sketch of the conversation we want to have with design partners.",
     sections: [
       { title: "Bring a real job", copy: "A design conversation starts with one workload your team understands. It can be a new task or an example of a job you already run, explained at a level appropriate for an early product discussion." },
       { title: "Name the constraints", copy: "List what might shape a plan: time, resources, cost, or other requirements that matter for this work. The aim is to learn which inputs are useful, not to promise a lower bill." },
@@ -225,6 +230,8 @@ export function ProductPageExperience({ id }: { id: PublicProductId }) {
 
         <ProductScrollStory id={id} title={story.sectionTitle} lead={story.sectionLead} beats={story.sections} />
 
+        {id === "skyline" && <SkylineWorkflow />}
+
         {id === "skyline" && (
           <section id="showcase" className={styles.showcaseSection} aria-labelledby="showcase-heading">
             <div className={styles.sectionIntro}>
@@ -236,6 +243,14 @@ export function ProductPageExperience({ id }: { id: PublicProductId }) {
             <a className={styles.textLink} href="https://github.com/MichaelS1011/Ephemora-Skyline" target="_blank" rel="noopener noreferrer">Explore the open-source project <span aria-hidden="true">↗</span></a>
           </section>
         )}
+
+        {id === "quburn" && <QuBurnTicketDemo />}
+
+        {id === "cell" && <CellProof />}
+
+        {id === "enterprise" && <EnterpriseFlow />}
+
+        {id === "compute" && <ComputePlanningDialog />}
 
         <section className={styles.statusSection} aria-labelledby="status-heading">
           <div className={styles.statusLabel}>
