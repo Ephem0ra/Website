@@ -200,6 +200,27 @@
   background: rgba(10, 18, 28, 0.75);
 }
 
+/* End state: the world is built — a full-center panel would sit right on
+   top of it. Compact pill below the scene, above the phase card. */
+.playCueEnd {
+  top: auto;
+  bottom: 196px;
+  transform: translateX(-50%);
+  flex-direction: row;
+  gap: 10px;
+  padding: 11px 18px;
+  border-radius: 999px;
+}
+
+.playCueEnd b {
+  font-size: 17px;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+}
+
+.playCueEnd span {
+  font-size: 11px;
+}
+
 /* ---------- info panel: what / job / connections ---------- */
 
 .infoPanel {
@@ -503,6 +524,8 @@
   }
   .presetBtn { padding: 8px 10px; font-size: 10.5px; }
   .playCue { padding: 20px 24px 16px; }
+  /* End pill: in the empty sky under the phase card, clear of the scene. */
+  .playCueEnd { top: 170px; bottom: auto; }
   .readout { min-width: 0; }
   .day { font-size: 12.5px; }
   /* Phase name lives in the phase card on mobile — free scrubber space. */
