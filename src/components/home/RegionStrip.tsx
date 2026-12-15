@@ -50,10 +50,9 @@ export default function RegionStrip({ id }: { id: PublicProductId }) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    /* Konturen folgen der Platten-Palette: helle Feder auf dunklem Papier im
-       Dark-Scheme (dieselbe Pen-Farbe wie product-pages Dark, --page-pen),
-       damit der Streifen nicht als helles Band auf der dunklen Seite liegt. */
-    const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    /* Konturen in der Platten-Palette: helle Feder auf dunklem Papier
+       (dieselbe Pen-Farbe wie product-pages, --page-pen) — dunkel ist die
+       einzige Variante, der Streifen liegt nie als helles Band. */
     const paint = () => {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
@@ -63,7 +62,7 @@ export default function RegionStrip({ id }: { id: PublicProductId }) {
       canvas.width = Math.max(1, Math.round(w * dpr));
       canvas.height = Math.max(1, Math.round(h * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawContourExcerpt(ctx, w, h, { cx: region.cx, cy: region.cy, stroke: darkQuery.matches ? "#cfc6ae" : "#4a453b" });
+      drawContourExcerpt(ctx, w, h, { cx: region.cx, cy: region.cy, stroke: "#cfc6ae" });
     };
     paint();
     let raf = 0;
@@ -73,11 +72,9 @@ export default function RegionStrip({ id }: { id: PublicProductId }) {
     };
     const onResize = onRepaint;
     window.addEventListener("resize", onResize);
-    darkQuery.addEventListener("change", onRepaint);
     return () => {
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
-      darkQuery.removeEventListener("change", onRepaint);
     };
   }, [region.cx, region.cy]);
 

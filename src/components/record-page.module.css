@@ -1,16 +1,16 @@
 .page {
-  --record-paper: #e9e7e2;
-  --record-paper-deep: #d9d8d3;
-  --record-carbon: #0a0c0f;
-  --record-ink-soft: #2b3034;
-  --record-muted: #52656d;
-  --record-rule: rgb(10 12 15 / 0.2);
-  --record-signal: #c43c2d;
-  --record-blue: #2f6fe4;
+  --record-paper: #1a1915;
+  --record-paper-deep: #201e19;
+  --record-carbon: #ede5d2;
+  --record-ink-soft: #cfc6ae;
+  --record-muted: #b5ab92;
+  --record-rule: rgb(237 229 210 / 0.2);
+  --record-signal: #ff796f;
+  --record-blue: #7ea4ff;
   --record-gold: #d9a82e;
-  /* C4: this sheet never flips with prefers-color-scheme, so pin light and
-     keep any future native controls + the painted scheme coherent. */
-  color-scheme: light;
+  /* C4: the site ships dark-only, so pin dark and keep any future native
+     controls + the painted scheme coherent. */
+  color-scheme: dark;
   min-height: 100vh;
   /* C3: the shared paper tooth from the :root registry in globals.css
      (--paper-grain → src/app/paper-grain.svg). Subtle at the tile's built-in
@@ -44,8 +44,9 @@
   gap: 24px;
   padding: 18px max(24px, calc((100vw - 1472px) / 2));
   border-bottom: 1px solid rgb(233 231 226 / 0.2);
-  background: var(--record-carbon);
-  color: var(--record-paper);
+  /* Band als dunkle Erhebung über dem Blatt (früher invertiert-hell). */
+  background: var(--record-paper-deep);
+  color: var(--record-carbon);
 }
 
 .brand {
@@ -261,13 +262,13 @@
 
 .licenseName h3 a {
   text-decoration: underline;
-  text-decoration-color: rgb(10 12 15 / 0.28);
+  text-decoration-color: rgb(237 229 210 / 0.35);
   text-underline-offset: 5px;
   transition: color 160ms ease, text-decoration-color 160ms ease;
 }
 
 .licenseName h3 a:hover {
-  color: #98271d;
+  color: var(--record-signal);
   text-decoration-color: currentColor;
 }
 
@@ -315,12 +316,12 @@
   font-size: 12px;
   line-height: 1.4;
   text-decoration: underline;
-  text-decoration-color: rgb(10 12 15 / 0.3);
+  text-decoration-color: rgb(237 229 210 / 0.35);
   text-underline-offset: 4px;
 }
 
 .licenseSource a:hover {
-  color: #98271d;
+  color: var(--record-signal);
   text-decoration-color: currentColor;
 }
 
@@ -435,7 +436,7 @@
 }
 
 .contactLink:hover {
-  color: #98271d;
+  color: var(--record-signal);
 }
 
 .finePrint {
@@ -454,8 +455,8 @@
   gap: 32px;
   margin-top: 56px;
   padding: 28px max(24px, calc((100vw - 1472px) / 2));
-  background: var(--record-carbon);
-  color: var(--record-paper);
+  background: var(--record-paper-deep);
+  color: var(--record-carbon);
 }
 
 .footer p {

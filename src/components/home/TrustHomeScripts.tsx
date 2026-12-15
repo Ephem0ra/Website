@@ -463,25 +463,17 @@ export default function TrustHomeScripts() {
         phaseStarts[4] ?? 0.9,
       ];
 
-      /* ---------- Theme-Schnappschuss (D8): Canvas liest Token-Farben neu,
-         wenn das Schema wechselt; Geometrie bleibt gültig. ---------- */
+      /* ---------- Theme-Schnappschuss (D8): Canvas liest die Token-Farben
+         beim Start; dunkel ist die einzige Variante, es gibt kein Schema-
+         Umschalten mehr. Geometrie bleibt gültig. ---------- */
       const readTheme = (): StageTheme => {
         const cs = siteEl ? getComputedStyle(siteEl) : null;
         return {
-          ink: cs?.getPropertyValue("--hp-ink").trim() || "#25211a",
-          pen: cs?.getPropertyValue("--hp-pen").trim() || "#4a453b",
-          cu: cs?.getPropertyValue("--hp-cu").trim() || "#8a4f2e",
+          ink: cs?.getPropertyValue("--hp-ink").trim() || "#ede5d2",
+          pen: cs?.getPropertyValue("--hp-pen").trim() || "#cfc6ae",
+          cu: cs?.getPropertyValue("--hp-cu").trim() || "#d0936a",
         };
       };
-      const darkMq = matchMedia("(prefers-color-scheme: dark)");
-      const onSchemeChange = () => {
-        stage?.setTheme(readTheme());
-        kickLoop();
-      };
-      if (typeof darkMq.addEventListener === "function") {
-        darkMq.addEventListener("change", onSchemeChange);
-        cleanups.push(() => darkMq.removeEventListener("change", onSchemeChange));
-      }
 
       /* ---------- Stempel (Schritt 6, D7): Kupfer-Siegel an den Faltkanten.
          Dokumentverankert im Fluss (kein per-Frame-Sync nötig); Einmal-

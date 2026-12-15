@@ -5,17 +5,19 @@
    module owns its own tokens, so the site tokens in globals.css stay intact. */
 
 .site {
-  /* Light tokens (paper / ink / copper / moss button). */
-  --hp-paper: #f1ead8;
-  --hp-paper-alpha: #f1ead8e6;
-  --hp-ink: #25211a;
-  --hp-mut: #5a5245;
-  --hp-line: #cdc2a6;
-  --hp-cu: #8a4f2e;
-  --hp-pen: #4a453b;
-  --hp-btn: #1e3a2b;
-  --hp-btf: #f6f0e1;
-  --hp-err: #a03426;
+  /* Dunkle Tokens — die einzige Variante (Papier / Tinte / Kupfer / heller
+     Button). Die frühere helle Papierstufe per prefers-color-scheme ist
+     eingestampft: dunkel gilt auf jedem Gerät, ohne Schema-Verzweigung. */
+  --hp-paper: #1a1915;
+  --hp-paper-alpha: #1a1915e6;
+  --hp-ink: #ede5d2;
+  --hp-mut: #b5ab92;
+  --hp-line: #3e392e;
+  --hp-cu: #d0936a;
+  --hp-pen: #cfc6ae;
+  --hp-btn: #ede5d2;
+  --hp-btf: #1a1915;
+  --hp-err: #d98a75;
   /* Pencil offset shadows live at :root in globals.css (shared vocabulary).
      Order of strength: buttons press hardest, sheets/cards carry the plate
      shadow, small panels stay quiet. */
@@ -46,21 +48,6 @@
 @media (prefers-reduced-motion: reduce) {
   .site {
     animation: none !important;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .site {
-    --hp-paper: #1a1915;
-    --hp-paper-alpha: #1a1915e6;
-    --hp-ink: #ede5d2;
-    --hp-mut: #b5ab92;
-    --hp-line: #3e392e;
-    --hp-cu: #d0936a;
-    --hp-pen: #cfc6ae;
-    --hp-btn: #ede5d2;
-    --hp-btf: #1a1915;
-    --hp-err: #d98a75;
   }
 }
 
@@ -1011,22 +998,13 @@
 
 /* ---------- Trio pass: Caveat display, Newsreader prose, Plex Mono labels ---------- */
 .site {
-  --hp-cu: #5f584c;
-  --hp-mark: #c33b36;
-  --hp-btn: #514b41;
-  --hp-btf: #f1ead8;
+  --hp-cu: #cfc6ae;
+  --hp-mark: #ff796f;
+  --hp-btn: #cfc6ae;
+  --hp-btf: #1a1915;
   font-family: var(--font-newsreader), Newsreader, serif;
   font-size: 17px;
   line-height: 1.55;
-}
-
-@media (prefers-color-scheme: dark) {
-  .site {
-    --hp-cu: #cfc6ae;
-    --hp-mark: #ff796f;
-    --hp-btn: #cfc6ae;
-    --hp-btf: #1a1915;
-  }
 }
 
 /* Display: Caveat, used with restraint — page title and section headings only. */
@@ -1915,33 +1893,22 @@ textarea.input {
   white-space: normal;
   max-width: min(86vw, 540px);
 }
+/* Dunkles Papier: der Lichtpool schrumpft auf einen Hauch (ein heller
+   Blob wäre ein Fleck), der Hof trägt warm statt weiß. */
 .inkInvite::before {
   content: "";
   position: absolute;
   inset: -16px -24px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(255 250 234 / 0.9), rgb(255 250 234 / 0));
+  background: radial-gradient(closest-side, rgb(255 240 200 / 0.22), rgb(255 240 200 / 0));
   z-index: -1;
 }
 .inkInvite[data-on] {
   opacity: 0.94;
   transform: translateY(0) rotate(-1.6deg);
   text-shadow:
-    0 0 8px rgb(255 252 240 / 0.95),
-    0 0 20px rgb(255 240 200 / 0.55),
-    0 1px 0 rgb(255 255 252 / 0.6);
-}
-@media (prefers-color-scheme: dark) {
-  /* Dunkles Papier: der Lichtpool schrumpft auf einen Hauch (ein heller
-     Blob wäre ein Fleck), der Hof trägt warm statt weiß. */
-  .inkInvite::before {
-    background: radial-gradient(closest-side, rgb(255 240 200 / 0.22), rgb(255 240 200 / 0));
-  }
-  .inkInvite[data-on] {
-    text-shadow:
-      0 0 8px rgb(255 236 190 / 0.5),
-      0 0 22px rgb(255 220 150 / 0.3);
-  }
+    0 0 8px rgb(255 236 190 / 0.5),
+    0 0 22px rgb(255 220 150 / 0.3);
 }
 /* Während gezeichnet wird: keine Textauswahl, Fadenkreuz statt Pfeil. */
 :global(html[data-inking]),
@@ -1996,11 +1963,11 @@ textarea.input {
   font-size: 22px;
   line-height: 1;
   color: var(--hp-ink);
-  background: rgb(255 252 242 / 0.86);
-  border: 1px solid rgb(28 24 18 / 0.16);
+  background: rgb(38 34 28 / 0.88);
+  border: 1px solid rgb(255 244 214 / 0.22);
   border-radius: 999px;
   padding: 9px 20px 11px;
-  box-shadow: 0 2px 14px rgb(28 24 18 / 0.12);
+  box-shadow: 0 2px 14px rgb(0 0 0 / 0.4);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -2017,14 +1984,6 @@ textarea.input {
 .inkDone:focus-visible {
   outline: 1.5px dashed var(--hp-ink);
   outline-offset: 4px;
-}
-@media (prefers-color-scheme: dark) {
-  .inkDone {
-    background: rgb(38 34 28 / 0.88);
-    border-color: rgb(255 244 214 / 0.22);
-    color: var(--hp-ink);
-    box-shadow: 0 2px 14px rgb(0 0 0 / 0.4);
-  }
 }
 /* D10: Reduced Motion — die Einladung erscheint ohne Übergang oder gar
    nicht (das Skript schaltet sie ab); hier nur der harte Schalter. */

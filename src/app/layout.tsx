@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Inter, Inter_Tight, IBM_Plex_Mono, Fraunces, Newsreader, Caveat } from "next/font/google";
 import "./globals.css";
 import { SITE_BASE, siteUrl } from "@/lib/site";
@@ -69,6 +69,11 @@ export const metadata: Metadata = {
     description: "EPHEMØRA builds infrastructure for trusted software execution, with defined boundaries for every run and checkable records for every outcome.",
     images: [{ url: siteUrl("og/opengraph-image"), width: 1200, height: 630, alt: "EPHEMØRA · Software that knows when to leave." }],
   },
+};
+
+export const viewport: Viewport = {
+  // Dark-only site: the browser chrome (mobile address bar) sits on the paper.
+  themeColor: "#1a1915",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
