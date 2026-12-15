@@ -1886,7 +1886,12 @@ textarea.input {
   color: var(--hp-ink);
   opacity: 0;
   transform: translateY(5px) rotate(-1.6deg);
-  transition: opacity 480ms cubic-bezier(0.22, 0.68, 0.24, 1), transform 480ms cubic-bezier(0.22, 0.68, 0.24, 1);
+  /* visibility statt nur Opacity: unsichtbar ist die Einladung auch
+     wirklich weg — kein Fokus-Ziel, kein unsichtbares Tap-Hindernis an
+     ihrer letzten Position (auf Touch war sie sonst als Geist klickbar
+     und hat zufällig den Pen-Modus ausgelöst). */
+  visibility: hidden;
+  transition: opacity 480ms cubic-bezier(0.22, 0.68, 0.24, 1), transform 480ms cubic-bezier(0.22, 0.68, 0.24, 1), visibility 0s 480ms;
   pointer-events: none;
   /* Der Satz nennt jetzt auch das Wie und ist auf dem Handy zweizeilig —
      die Position misst die echte Breite (Skript), hier nur die Kante. */
@@ -1906,6 +1911,9 @@ textarea.input {
 .inkInvite[data-on] {
   opacity: 0.94;
   transform: translateY(0) rotate(-1.6deg);
+  /* Sofort sichtbar & treffbar (keine visibility-Verzögerung beim Einblenden). */
+  visibility: visible;
+  transition: opacity 480ms cubic-bezier(0.22, 0.68, 0.24, 1), transform 480ms cubic-bezier(0.22, 0.68, 0.24, 1), visibility 0s;
   text-shadow:
     0 0 8px rgb(255 236 190 / 0.5),
     0 0 22px rgb(255 220 150 / 0.3);
@@ -1937,12 +1945,14 @@ textarea.input {
 }
 /* Auf Touch ist die Einladung der Weg in den Modus — tappbar, mit
    Fokus-Affordance; auf Maus-Geräten bleibt sie Dekor (pointer-events
-   kommt aus der Basisklasse). */
+   kommt aus der Basisklasse). Tappbar NUR im sichtbaren Zustand. */
 @media (pointer: coarse) {
   .inkInvite {
-    pointer-events: auto;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+  }
+  .inkInvite[data-on] {
+    pointer-events: auto;
   }
   .inkInvite:focus-visible {
     outline: 1.5px dashed var(--hp-ink);
