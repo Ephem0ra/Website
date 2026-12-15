@@ -66,9 +66,10 @@ export const productTruth: ProductTruth[] = [
       "The city visualizes project structure and marked findings. A marked finding is a lead to review, not proof that code can be exploited.",
     applicationCategory: "DeveloperApplication",
     featureList: [
-      "Explore a software project as a 3D city",
-      "Review marked findings in their project context",
-      "Build and test small apps with Forge",
+      "Explore a software project as a walkable 3D city",
+      "Follow findings to file, line, rule and suggested fix",
+      "Build and test apps in Forge from 163 catalog blocks",
+      "Export Forge projects as runnable Vite projects with library provenance",
       "Learning exercises for schools and universities",
     ],
     seoTitle: "Skyline — software projects as explorable 3D cities",
