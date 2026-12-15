@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The site at https://ephem0ra.github.io is a static export built from the
+The site at https://ephemora.github.io is a static export built from the
 `main` branch of this repository. Only the latest deployed version is
 supported — there are no long-term support branches.
 
@@ -26,7 +26,7 @@ about progress towards a fix.
 
 - The website code in this repository (pages, components, build pipeline,
   GitHub Actions workflows).
-- Anything served from https://ephem0ra.github.io (HTML, JavaScript, CSS,
+- Anything served from https://ephemora.github.io (HTML, JavaScript, CSS,
   static assets).
 - Supply-chain issues in the npm dependencies of this repository.
 

@@ -31,7 +31,7 @@ export function organizationJsonLd() {
     description:
       "Company in formation building tools that help teams understand, shape and run software and computing work.",
     /** GitHub identities the site itself links to or is hosted under. */
-    sameAs: ["https://github.com/Ephem0ra", "https://github.com/MichaelS1011"],
+    sameAs: ["https://github.com/ephemora", "https://github.com/MichaelS1011"],
     ...(email ? { email } : {}),
   };
 }
