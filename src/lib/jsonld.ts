@@ -24,9 +24,14 @@ export function organizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "EPHEMØRA",
+    /** Spelling variants the brand is actually searched and hosted under
+        (footer wordmark "Ephemora", GitHub org "Ephem0ra" with a zero). */
+    alternateName: ["ephemora", "Ephem0ra"],
     url: siteUrl(),
     description:
       "Company in formation building tools that help teams understand, shape and run software and computing work.",
+    /** GitHub identities the site itself links to or is hosted under. */
+    sameAs: ["https://github.com/Ephem0ra", "https://github.com/MichaelS1011"],
     ...(email ? { email } : {}),
   };
 }
@@ -37,6 +42,7 @@ export function websiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "EPHEMØRA",
+    alternateName: ["ephemora", "Ephem0ra"],
     url: siteUrl(),
     inLanguage: "en",
     publisher: { "@type": "Organization", name: "EPHEMØRA", url: siteUrl() },
