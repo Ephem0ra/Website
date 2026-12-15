@@ -1216,7 +1216,7 @@ export default function TrustHomeScripts() {
          Finger zeichnet 1:1, mehrere Striche, bis „done" den Modus beendet.
          Außerhalb des Modus bleibt jede Berührung natives Scrollen. */
       invite.textContent = touchInk
-        ? "tap here, then draw with a finger"
+        ? "hold the paper to draw"
         : "draw something, or write something? press and drag";
       if (touchInk) {
         /* Der Tipp ist der einzige Weg in den Modus — also ein echtes
@@ -1224,7 +1224,7 @@ export default function TrustHomeScripts() {
         invite.removeAttribute("aria-hidden");
         invite.setAttribute("role", "button");
         invite.setAttribute("tabindex", "0");
-        invite.setAttribute("aria-label", "Enter drawing mode: the page pauses scrolling and you draw with a finger");
+        invite.setAttribute("aria-label", "Enter drawing mode and draw with a finger; the page pauses scrolling while you draw. Holding the paper directly also starts drawing.");
       }
       document.body.appendChild(invite);
       const hideInvite = () => {
@@ -1403,6 +1403,14 @@ export default function TrustHomeScripts() {
         armHold(false);
         enterPen();
         if (!penMode) return; /* Sicherheitsnetz, falls enterPen verweigert. */
+        /* Haptische Quittung fürs Arming (Android; iOS ignoriert vibrate) —
+           der Modus beginnt ohne sichtbares UI-Ändern, der Tick bestätigt
+           den Halte-Impuls. */
+        try {
+          navigator.vibrate?.(8);
+        } catch {
+          /* Geräte ohne Vibration: still. */
+        }
         inkDrawing = true;
         document.documentElement.setAttribute("data-inking", "");
         lastInkX = holdX;
