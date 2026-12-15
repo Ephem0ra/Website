@@ -1974,6 +1974,11 @@ textarea.input {
     outline-offset: 6px;
     border-radius: 4px;
   }
+  /* Der Done-Chip ist im Modus der einzige Ausweg — Daumen-Ziel ≥ 44 px
+     (dieselbe Regel wie der Skip-Button im Intro). */
+  .inkDone {
+    min-height: 44px;
+  }
 }
 /* Der „done"-Chip im Pen-Modus: feste Position unten (Safe-Area respektiert
    — das iPhone Home-Indicator-Feld bleibt frei), Handschrift wie die
@@ -1983,6 +1988,11 @@ textarea.input {
   left: 50%;
   bottom: max(20px, env(safe-area-inset-bottom));
   transform: translateX(-50%) translateY(6px) rotate(-0.8deg);
+  /* Bei left:50% bleibt für shrink-to-fit nur die RECHTE Hälfte des Viewports
+     — der Satz brach an der Stelle um. max-content nimmt die volle Satz-
+     breite, translateX(-50%) zentriert weiter. */
+  width: max-content;
+  white-space: nowrap;
   z-index: 41;
   font-family: var(--font-caveat), cursive;
   font-size: 22px;

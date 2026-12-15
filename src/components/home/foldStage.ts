@@ -94,7 +94,9 @@ interface InkStroke {
 const INK_STROKE_MAX = 12; /* Ring: die älteste Zeichnung weicht */
 const INK_POINT_MAX = 400; /* pro Strich; darüber hinaus endet er */
 const INK_FADE_MS = 850; /* weiches Ausblenden beim Scrollen */
-const INK_ALPHA = 0.46; /* Bleistift-Grundton über dem Papier */
+const INK_ALPHA = 0.66; /* Tinte auf DUNKLEM Papier — der alte 0.46-Wert war
+   für Graphit auf hellem Papier gestimmt; Creme-Tinte braucht mehr Kraft,
+   sonst bleibt der Strich ein Geist (Messbefund Mobile-Screenshot). */
 
 /* Lichtregie: eine Quelle für die ganze Komposition, links oben. Knick,
    Wäsche und Prägung leiten ihre Richtung aus diesem Vektor ab — Schatten
@@ -867,9 +869,11 @@ export class FoldStage {
         for (const st of this.inkStrokes) {
           if (st.pts.length === 1) {
             const p0 = st.pts[0];
-            ctx.fillStyle = rgba(ink, INK_ALPHA * 0.8 * alpha);
+            /* Halt-ohne-Zug hinterlässt einen Punkt — der muss lesbar sein
+               (Vollton statt geisterhaftes Stäubchen). */
+            ctx.fillStyle = rgba(ink, INK_ALPHA * alpha);
             ctx.beginPath();
-            ctx.arc(p0.x, p0.docY - syI, 0.7, 0, Math.PI * 2);
+            ctx.arc(p0.x, p0.docY - syI, 1.5, 0, Math.PI * 2);
             ctx.fill();
             continue;
           }
@@ -879,7 +883,7 @@ export class FoldStage {
           ctx.strokeStyle = rgba(ink, INK_ALPHA * alpha);
           ctx.lineWidth = 1.5;
           ctx.stroke();
-          ctx.strokeStyle = rgba(ink, INK_ALPHA * 0.55 * alpha);
+          ctx.strokeStyle = rgba(ink, INK_ALPHA * 0.8 * alpha);
           ctx.lineWidth = 0.7;
           ctx.stroke();
         }
