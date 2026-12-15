@@ -1893,6 +1893,10 @@ textarea.input {
   visibility: hidden;
   transition: opacity 480ms cubic-bezier(0.22, 0.68, 0.24, 1), transform 480ms cubic-bezier(0.22, 0.68, 0.24, 1), visibility 0s 480ms;
   pointer-events: none;
+  /* Die Einladung ist ein Steuerelement, kein Text — Long-Press darauf
+     darf sie nicht „kopieren“. */
+  user-select: none;
+  -webkit-user-select: none;
   /* Der Satz nennt jetzt auch das Wie und ist auf dem Handy zweizeilig —
      die Position misst die echte Breite (Skript), hier nur die Kante. */
   white-space: normal;
@@ -1942,6 +1946,17 @@ textarea.input {
 :global(html[data-pen] *) {
   user-select: none;
   -webkit-user-select: none;
+}
+/* Halte-Fenster (Touch-Direkteinstieg „halten = zeichnen“): iOS beginnt
+   beim stillen Halten Textauswahl + Copy-Callout — genau das, was als
+   „es kopiert einen Text“ erlebt wurde. Während der Arm-Phase (Finger
+   liegt, Entscheidung pending) ist Auswahl aus; wischt oder lässt der
+   Finger los, ist sie sofort wieder frei. */
+:global(html[data-inkarm]),
+:global(html[data-inkarm] *) {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
 }
 /* Auf Touch ist die Einladung der Weg in den Modus — tappbar, mit
    Fokus-Affordance; auf Maus-Geräten bleibt sie Dekor (pointer-events

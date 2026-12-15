@@ -1182,7 +1182,13 @@ export default function TrustHomeScripts() {
          billig, anders als Falten und Staub); Reduced Motion bekommt
          nichts davon (D10). Interaktive Elemente zeichnen nie; Klicks auf
          Content gehen normal durch. */
-      const canInk = () => !motionReduce() && stage !== null;
+      /* Freihand ist direkte Manipulation: der Strich folgt dem Finger, es
+         gibt keinen eigenständigen Bewegungsreiz — Reduce Motion sperrt sie
+         nicht mehr (D10-Änderung; Falten/Staub/Intro bleiben gesperrt, und
+         die Einladung erscheint unter RM ohne Übergang). Ohne diese Änderung
+         bekamen Telefone mit iOS „Bewegung reduzieren“ weder Einladung noch
+         Zeichnen — gar nichts. */
+      const canInk = () => stage !== null;
       /* Das Intro („Der Brandakt“) liegt mit z 60 über der ganzen Seite —
          solange es lebt, geht jeder Tipp auf sein Canvas verloren (die
          Einladung unter dem Blatt ist unkapputbar). Also: Einladung erst
@@ -1367,6 +1373,43 @@ export default function TrustHomeScripts() {
       const inkTargetOk = (t: EventTarget | null) =>
         t instanceof Element &&
         !t.closest("a, button, input, textarea, select, label, summary, [contenteditable='true'], [role='button']");
+      /* -------- Touch-Direkteinstieg: halten = zeichnen --------
+         Der natürliche Instinkt ist „Finger auflegen und halten“. Ein stiller
+         Halter (~400 ms, < 9 px Drift) ist vom Scrollen eindeutig trennbar
+         (Scrollen braucht Bewegung) und startet Pen-Modus + Strich genau am
+         Finger. Wischen bricht das Fenster ab (onInkMove), Tippen und
+         Loslassen ebenso. Während des Fensters blockt data-inkarm die iOS-
+         Textauswahl samt Copy-Callout — genau der „kopierte Text“, den ein
+         Long-Press auf dem Papier sonst auslöst. Links/Buttons armieren nie
+         (deren Zeig klappt vor der Arm-Phase). */
+      const INK_HOLD_MS = 400;
+      const INK_HOLD_MOVE = 9;
+      let holdTimer = 0;
+      let holdX = 0;
+      let holdY = 0;
+      const armHold = (on: boolean) => {
+        if (on) document.documentElement.setAttribute("data-inkarm", "");
+        else document.documentElement.removeAttribute("data-inkarm");
+      };
+      const cancelHold = () => {
+        if (holdTimer) {
+          window.clearTimeout(holdTimer);
+          holdTimer = 0;
+        }
+        armHold(false);
+      };
+      const fireHold = () => {
+        holdTimer = 0;
+        armHold(false);
+        enterPen();
+        if (!penMode) return; /* Sicherheitsnetz, falls enterPen verweigert. */
+        inkDrawing = true;
+        document.documentElement.setAttribute("data-inking", "");
+        lastInkX = holdX;
+        lastInkY = holdY;
+        stage?.beginInk(holdX, holdY + window.scrollY);
+        kickLoop();
+      };
       const onInkDown = (e: PointerEvent) => {
         if (!canInk() || inkDrawing) return;
         if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -1379,9 +1422,15 @@ export default function TrustHomeScripts() {
           armIdle();
           return;
         }
-        /* Touch zeichnet nur im Pen-Modus; sonst bleibt die Berührung
-           vollständig beim nativen Scrollen (keine Fragment-Striche mehr). */
-        if (e.pointerType !== "mouse" && !penMode) return;
+        /* Touch draußen im Pen-Modus: Halte-Fenster armieren — 400 ms still
+           = zeichnen. Wischen/Tippen bleiben natives Scrollen bzw. nichts. */
+        if (e.pointerType !== "mouse" && !penMode) {
+          holdX = e.clientX;
+          holdY = e.clientY;
+          armHold(true);
+          holdTimer = window.setTimeout(fireHold, INK_HOLD_MS);
+          return;
+        }
         inkDrawing = true;
         hideInvite();
         if (idleTimer) {
@@ -1403,6 +1452,8 @@ export default function TrustHomeScripts() {
         kickLoop();
       };
       const onInkMove = (e: PointerEvent) => {
+        /* Fingerbewegung im Halte-Fenster = Scroll-Intent, kein Zeichnen. */
+        if (holdTimer && M.hypot(e.clientX - holdX, e.clientY - holdY) > INK_HOLD_MOVE) cancelHold();
         lastInkX = e.clientX;
         lastInkY = e.clientY;
         hideInvite();
@@ -1414,6 +1465,7 @@ export default function TrustHomeScripts() {
         kickLoop();
       };
       const onInkScroll = () => {
+        cancelHold();
         hideInvite();
         /* Pen-Modus scrollt nicht (data-pen); ein vereinzelt durchsackendes
            Scroll-Event (iOS Rubber-Band) darf die frische Zeichnung nicht
@@ -1427,18 +1479,24 @@ export default function TrustHomeScripts() {
       };
       const onInkKey = (e: KeyboardEvent) => {
         if (e.key === "Escape") exitPen();
+        cancelHold();
         hideInvite();
         armIdle();
       };
       const onInkBlur = () => {
+        cancelHold();
         hideInvite();
         endStroke();
         exitPen();
       };
+      const onInkUp = () => {
+        cancelHold();
+        endStroke();
+      };
       addEventListener("pointerdown", onInkDown);
       addEventListener("pointermove", onInkMove, { passive: true });
-      addEventListener("pointerup", endStroke, { passive: true });
-      addEventListener("pointercancel", endStroke, { passive: true });
+      addEventListener("pointerup", onInkUp, { passive: true });
+      addEventListener("pointercancel", onInkUp, { passive: true });
       addEventListener("scroll", onInkScroll, { passive: true });
       addEventListener("keydown", onInkKey, { passive: true });
       addEventListener("blur", onInkBlur);
@@ -1449,13 +1507,15 @@ export default function TrustHomeScripts() {
         if (idleTimer) clearTimeout(idleTimer);
         removeEventListener("pointerdown", onInkDown);
         removeEventListener("pointermove", onInkMove);
-        removeEventListener("pointerup", endStroke);
-        removeEventListener("pointercancel", endStroke);
+        removeEventListener("pointerup", onInkUp);
+        removeEventListener("pointercancel", onInkUp);
         removeEventListener("scroll", onInkScroll);
         removeEventListener("keydown", onInkKey);
         removeEventListener("blur", onInkBlur);
+        cancelHold();
         document.documentElement.removeAttribute("data-inking");
         document.documentElement.removeAttribute("data-pen");
+        document.documentElement.removeAttribute("data-inkarm");
         invite.remove();
         penDone?.remove();
       });
