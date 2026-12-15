@@ -92,7 +92,7 @@ const stories: Record<PublicProductId, {
       { title: "Approve the handoff", copy: "The approval creates a ticket tied to that job. QuBurn's prototype uses the ticket to connect the authorization with the handoff that follows." },
       { title: "Accept the ticket once", copy: "Once a ticket is used, the same QuBurn database will not accept it again. The replay guard is limited to that database; this page does not claim global or cross-system protection." },
       { title: "Return the result", copy: "QuBurn keeps the returned result beside the accepted job record. People can look at the request and outcome together without losing the relationship between them." },
-      { title: "What the record shows", copy: "The record reflects what QuBurn captured itself. It does not independently confirm which quantum processor executed the job, and the product remains a private prototype." },
+      { title: "What the record shows", copy: "QuBurn has already produced signed receipts from real IBM Quantum hardware runs, from November to December 2026. The record reflects what QuBurn captured itself; it does not independently confirm which quantum processor executed a job, and the product remains a private prototype." },
     ],
     nextTitle: "A private prototype.",
     nextCopy: "QuBurn is not publicly available or ready for production use. The groundwork for an external pilot and an independent security and release review are still open.",
