@@ -2,12 +2,18 @@
   --accent: #c43c2d;
   --accent-soft: rgb(196 60 45 / .1);
   --accent-ink: #76251e;
-  --paper: #e9e7e2;
-  --paper-raised: #f3f1ec;
-  --carbon: #0a0c0f;
-  --ink: #252a2d;
-  --muted: #596164;
-  --rule: rgb(10 12 15 / .2);
+  /* Dunkle Tokens — die einzige Variante. Die frühere helle Papierstufe per
+     prefers-color-scheme ist eingestampft: dunkel gilt auf jedem Gerät. */
+  --paper: #1a1915;
+  --paper-raised: #201e19;
+  --carbon: #ede5d2;
+  --ink: #ede5d2;
+  --muted: #b5ab92;
+  --rule: #3e392e;
+  --paper-alpha: #1a1915e6;
+  --page-contact: #24221d;
+  --page-pen: #cfc6ae;
+  --page-mark: #ff796f;
   min-height: 100vh;
   background: var(--paper);
   color: var(--carbon);
@@ -321,50 +327,30 @@
 /* Product pages share the homepage's graphite-on-paper visual language while
    keeping their own diagrams, order, and product accent. */
 .page {
-  --paper: #f1ead8;
-  --paper-raised: #f1ead8;
-  --carbon: #25211a;
-  --ink: #25211a;
-  --muted: #5a5245;
-  --rule: #cdc2a6;
-  --paper-alpha: #f1ead8e6;
-  --page-contact: #e6dece;
-  --page-pen: #4a453b;
-  /* Rote Mark-Tinte: #c33b36 erreichte auf dem Welt-Papier nur 4,38:1 —
-     unter AA (4,5) für den 17-px-Pfeil im Hero-Button. Ein Hauch tiefer
-     ins Zinnober trägt die Marke und trägt überall auf Papier. */
-  --page-mark: #b93a31;
+  --paper: #1a1915;
+  --paper-raised: #201e19;
+  --carbon: #ede5d2;
+  --ink: #ede5d2;
+  --muted: #b5ab92;
+  --rule: #3e392e;
+  --paper-alpha: #1a1915e6;
+  --page-contact: #24221d;
+  --page-pen: #cfc6ae;
+  /* Rote Mark-Tinte: auf dem dunklen Welt-Papier trägt das aufgehellte
+     Korall (#ff796f) die Marke und bleibt überall lesbar; die frühere
+     Zinnober-Stufe (#b93a31) war auf hellem Papier dimensioniert. */
+  --page-mark: #ff796f;
   min-height: 100vh;
   color: var(--carbon);
   font: 400 19px/1.55 var(--font-newsreader), Georgia, serif;
   background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.skyline { --accent: #60797b; --accent-soft: rgb(96 121 123 / .12); --accent-ink: #3c595b; }
-.cell { --accent: #a03426; --accent-soft: rgb(160 52 38 / .1); --accent-ink: #76251e; }
-.quburn { --accent: #65704f; --accent-soft: rgb(101 112 79 / .12); --accent-ink: #46513a; }
-.enterprise { --accent: #776e5d; --accent-soft: rgb(119 110 93 / .12); --accent-ink: #574e40; }
-.compute { --accent: #a16a31; --accent-soft: rgb(161 106 49 / .13); --accent-ink: #714820; }
-
-@media (prefers-color-scheme: dark) {
-  .page {
-    --paper: #1a1915;
-    --paper-raised: #201e19;
-    --carbon: #ede5d2;
-    --ink: #ede5d2;
-    --muted: #b5ab92;
-    --rule: #3e392e;
-    --paper-alpha: #1a1915e6;
-    --page-contact: #24221d;
-    --page-pen: #cfc6ae;
-    --page-mark: #ff796f;
-  }
-  .skyline { --accent: #9ab5b4; --accent-soft: rgb(154 181 180 / .15); --accent-ink: #c1d3d0; }
-  .cell { --accent: #ff796f; --accent-soft: rgb(255 121 111 / .12); --accent-ink: #ffaaa1; }
-  .quburn { --accent: #bdc69b; --accent-soft: rgb(189 198 155 / .13); --accent-ink: #d3dbb7; }
-  .enterprise { --accent: #c8bda7; --accent-soft: rgb(200 189 167 / .12); --accent-ink: #ddd2bc; }
-  .compute { --accent: #d39a67; --accent-soft: rgb(211 154 103 / .14); --accent-ink: #e4b98f; }
-}
+.skyline { --accent: #9ab5b4; --accent-soft: rgb(154 181 180 / .15); --accent-ink: #c1d3d0; }
+.cell { --accent: #ff796f; --accent-soft: rgb(255 121 111 / .12); --accent-ink: #ffaaa1; }
+.quburn { --accent: #bdc69b; --accent-soft: rgb(189 198 155 / .13); --accent-ink: #d3dbb7; }
+.enterprise { --accent: #c8bda7; --accent-soft: rgb(200 189 167 / .12); --accent-ink: #ddd2bc; }
+.compute { --accent: #d39a67; --accent-soft: rgb(211 154 103 / .14); --accent-ink: #e4b98f; }
 
 /* Three roles, one job each: Caveat is the hand that drew the page, Newsreader
    is what it says, Plex Mono is what it measured. */
@@ -690,12 +676,6 @@
 
 @media (max-width: 900px) {
   .heroPlate { margin-top: clamp(30px, 6vw, 46px); }
-}
-
-@media (prefers-color-scheme: dark) {
-  .showcaseFigure { background: #d7ddda; }
-  .showcaseFigure img { display: block; }
-  .showcaseFigure figcaption { background: var(--paper-raised); }
 }
 
 @media (max-width: 640px) {

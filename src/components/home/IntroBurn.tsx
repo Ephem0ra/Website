@@ -77,12 +77,12 @@ export default function IntroBurn() {
     }
 
     /* Palette and faces come from the page's own tokens, so the intro sits
-       on exactly the paper the homepage uses — dark mode included. */
+       on exactly the paper the homepage uses — the dark sheet is the only
+       variant. */
     const site = document.querySelector("main")?.parentElement;
     const siteStyle = site ? getComputedStyle(site) : null;
     const readVar = (name: string, fallback: string) =>
       (siteStyle?.getPropertyValue(name) || "").trim() || fallback;
-    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
     const rootStyle = getComputedStyle(root);
     const handFamily =
       (rootStyle.getPropertyValue("--font-caveat") || "").trim() || "Caveat, cursive";
@@ -91,10 +91,10 @@ export default function IntroBurn() {
 
     const handle = createIntroBurn(canvas, {
       palette: {
-        paper: readVar("--hp-paper", dark ? "#1a1915" : "#f1ead8"),
-        ink: readVar("--hp-ink", dark ? "#ede5d2" : "#25211a"),
-        mut: readVar("--hp-mut", dark ? "#b5ab92" : "#5a5245"),
-        pen: readVar("--hp-pen", dark ? "#cfc6ae" : "#4a453b"),
+        paper: readVar("--hp-paper", "#1a1915"),
+        ink: readVar("--hp-ink", "#ede5d2"),
+        mut: readVar("--hp-mut", "#b5ab92"),
+        pen: readVar("--hp-pen", "#cfc6ae"),
         ember: "#e8543f",
       },
       handFamily,

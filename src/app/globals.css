@@ -20,8 +20,10 @@
   --c-sage: #5c7a52;
   --c-slate: #4a6d8c;
   --c-clay: #b5651d;
-  --background: var(--c-paper-warm);
-  --foreground: var(--c-carbon);
+  /* Dunkel ist die einzige Variante: Body-Grund = Home-Papier, damit
+     Overscroll und Ladeblitz auf keinem Gerät hell aufblitzen. */
+  --background: #1a1915;
+  --foreground: #ede5d2;
   /* Pencil offset shadows — the shared plate vocabulary for every page
      (homepage .site tokens alias these; product/record sheets use them directly).
      Buttons press hardest, sheets/cards carry the plate shadow, small panels stay quiet. */
@@ -88,14 +90,12 @@
   }
 }
 
-/* C4 · Native controls follow the paper. "light dark" lets the UA pick the
-   scheme from prefers-color-scheme, so text inputs, selects, textareas,
-   scrollbars and (iOS) native pickers no longer glare white on the dark
-   homepage theme — every page whose paper flips (home, product pages) gets
-   coherent controls automatically. Pages whose palette does NOT flip pin
-   their scheme locally (record-page.module.css .page stays light). */
+/* C4 · Native controls follow the paper. The site ships dark-only, so the
+   root pins `dark`: text inputs, selects, textareas, scrollbars and (iOS)
+   native pickers render coherent on every page — no scheme branching left
+   anywhere in the codebase. */
 html {
-  color-scheme: light dark;
+  color-scheme: dark;
   /* Quer-Overflow wird an der Wurzel beschnitten, nicht versteckt: hidden
      lässt den scrollbaren Überlauf weiter in scrollWidth einfließen, und
      genau der löst auf Handys das shrink-to-fit aus (Seite rendert 0.63×
