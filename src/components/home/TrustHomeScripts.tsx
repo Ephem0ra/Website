@@ -1183,6 +1183,12 @@ export default function TrustHomeScripts() {
          nichts davon (D10). Interaktive Elemente zeichnen nie; Klicks auf
          Content gehen normal durch. */
       const canInk = () => !motionReduce() && stage !== null;
+      /* Das Intro („Der Brandakt“) liegt mit z 60 über der ganzen Seite —
+         solange es lebt, geht jeder Tipp auf sein Canvas verloren (die
+         Einladung unter dem Blatt ist unkapputbar). Also: Einladung erst
+         armen, wenn das Intro abgebaut ist; showInvite retryt, bis der
+         Gate fällt. */
+      const introLive = () => document.documentElement.classList.contains("intro-live");
       const INK_IDLE_MS = 2500;
       let idleTimer = 0;
       let lastInkX = NaN;
@@ -1239,9 +1245,23 @@ export default function TrustHomeScripts() {
             bl.push({ top: r.top, bottom: r.bottom, x: r.x, w: r.width });
           }
         }
-        /* Kollision mit 8 px Puffer; oben ab 64 px (Sticky-Header-Luft). */
+        /* Der Sticky-Header ist tatsächliche Kopfluft UND Blocker: er liegt
+           über der Einladung (z 5 > 4) und schluckt deren Tap — hinter ihm
+           ist der „tap here“-Satz tot. Die alte 64px-Luft reichte nicht,
+           das Band ist auf Mobil deutlich höher (dort saß die Einladung
+           unkapputbar unter dem Header und jeder Tipp verschwand). */
+        let topFloor = 64;
+        const headerEl = document.querySelector("header");
+        if (headerEl) {
+          const hr = headerEl.getBoundingClientRect();
+          if (hr.height >= 10) {
+            topFloor = M.max(topFloor, hr.bottom + 8);
+            bl.push({ top: hr.top, bottom: hr.bottom, x: hr.x, w: hr.width });
+          }
+        }
+        /* Kollision mit 8 px Puffer. */
         const fits = (x: number, y: number) =>
-          x >= 12 && y >= 64 && x + w <= vw - 12 && y + h <= vh - 12 &&
+          x >= 12 && y >= topFloor && x + w <= vw - 12 && y + h <= vh - 12 &&
           !bl.some((b) =>
             b.top - 8 < y + h && y - 8 < b.bottom &&
             b.x - 8 < x + w && x - 8 < b.x + b.w);
@@ -1257,11 +1277,17 @@ export default function TrustHomeScripts() {
             if (fits(cx, y)) return { x: cx, y };
           }
         }
-        return { x: clampX(vw - w - 24), y: M.max(64, vh - h - 24) };
+        return { x: clampX(vw - w - 24), y: M.max(topFloor, vh - h - 24) };
       };
       const showInvite = () => {
         idleTimer = 0;
         if (!canInk() || inkDrawing || editableActive() || penMode) return;
+        if (introLive()) {
+          /* Intro steht noch: kurz später wieder versuchen (Fade + Abbau
+             dauern ~0.5s nach dem Brandakt). */
+          idleTimer = window.setTimeout(showInvite, 800);
+          return;
+        }
         /* F-A: freien Randplatz suchen statt fester Bildmitte — die alte
            Position (vh 0.62 ohne Hand) saß mitten im Hero-Absatz. Breite
            UND Höhe messen (der Satz ist auf dem Handy zweizeilig). */
