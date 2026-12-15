@@ -262,7 +262,7 @@ export function ProductPageExperience({ id }: { id: PublicProductId }) {
           </div>
         {id === "skyline" ? (
           <div className={styles.statusCard}>
-            <Image src={publicAssetPath("product/skyline/code-city.png")} width={1280} height={720} sizes="(max-width: 760px) 100vw, 40vw" unoptimized alt="A view of Skyline’s sample city project." />
+            <Image src={publicAssetPath("product/skyline/city-demo.webp")} width={1280} height={720} sizes="(max-width: 760px) 100vw, 40vw" unoptimized alt="Skyline's demo city with districts, red beacons and severity counters." />
             <div className={styles.statusCardCopy}>
               <strong>{product.name}</strong>
               <p>{product.tagline}</p>

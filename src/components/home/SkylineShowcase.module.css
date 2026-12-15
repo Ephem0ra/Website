@@ -1,38 +1,173 @@
-/* Extensions for the Skyline showcase card. The plate itself (frame, tabs,
-   caption row) stays owned by product-pages.module.css — this module only
-   adds the wider stage, the honesty badge and the metaphor callouts, in the
-   page's own inks (variables scoped on .page, dark scheme follows). */
+/* The Skyline gallery: five plates hung in a grid, opened full-size in a
+   lightbox. Everything keeps the page's own inks (variables scoped on .page,
+   dark scheme follows): mono index labels, Newsreader captions, one red
+   accent. The lightbox is a solid ink sheet — no backdrop filters, no
+   external requests, transitions only where reduced motion allows. */
 
-/* The stage bleeds to the card edge: the screenshot gets the card's full
-   width instead of sitting inside the card padding — a bigger, calmer plate.
-   The etched inner frame (::before on .showcaseFigure) tracks the bleed. */
-.stage {
-  margin-inline: calc(clamp(15px, 3vw, 28px) * -1);
-}
-
-.caption {
+/* Head: one lead line and the live-demo door, set apart by a hairline. */
+.galleryHead {
+  display: flex;
   flex-wrap: wrap;
-  gap: 6px 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
 }
 
-/* The honesty label: "Sample project" / "Separate workspace", boxed like a
-   filing stamp so the caption reads as a label, not a claim. */
-.badge {
-  padding: 2px 8px;
-  border: 1px solid var(--rule);
+.lead {
+  margin: 0;
+  max-width: 46ch;
+  font: 400 16px/1.55 var(--font-body), Georgia, serif;
+  color: var(--ink);
+}
+
+.demoLink {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 14px;
+  border: 1px solid var(--accent);
   color: var(--accent-ink);
-  letter-spacing: .05em;
+  font: 500 13px/1.4 var(--font-mono), monospace;
+  letter-spacing: .04em;
+  text-decoration: none;
   white-space: nowrap;
 }
 
-/* The metaphor chips: folders → districts, files → buildings, findings →
-   marks to review. The measured half speaks Plex Mono, the said half
-   Newsreader — the page's three-hands rule. */
+.demoLink small {
+  font: 400 11px/1.4 var(--font-mono), monospace;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+
+.demoLink:hover small,
+.demoLink:focus-visible small {
+  color: var(--accent-ink);
+}
+
+/* The grid: the demo city opens as a wide plate, four views follow two-up. */
+.grid {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 16px;
+}
+
+.item {
+  margin: 0;
+  min-width: 0;
+}
+
+.itemLead {
+  grid-column: 1 / -1;
+}
+
+/* A plate: the image sits in an etched frame; the caption block below reads
+   like a gallery label — mono index and group chip, title, one sentence. */
+.open {
+  display: block;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: #0d0f11;
+  cursor: zoom-in;
+}
+
+.open img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0);
+  transition: box-shadow 160ms ease;
+}
+
+.open:hover::after,
+.open:focus-visible::after {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  background: rgba(10, 11, 13, .78);
+  color: #fff;
+  font: 500 11px/1 var(--font-mono), monospace;
+  letter-spacing: .06em;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.open:hover .zoom,
+.open:focus-visible .zoom {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .zoom {
+    opacity: 1;
+  }
+}
+
+.plateCaption {
+  margin-top: 9px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 4px;
+}
+
+.index {
+  font: 500 11px/1 var(--font-mono), monospace;
+  letter-spacing: .1em;
+  color: var(--accent);
+}
+
+.group {
+  padding: 2px 8px;
+  border: 1px solid var(--rule);
+  color: var(--accent-ink);
+  font: 500 10px/1.4 var(--font-mono), monospace;
+  letter-spacing: .08em;
+}
+
+.title {
+  margin: 0;
+  font: 600 17px/1.3 var(--font-body), Georgia, serif;
+  color: var(--ink);
+}
+
+.read {
+  margin: 3px 0 0;
+  font: 400 14px/1.55 var(--font-body), Georgia, serif;
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+/* The metaphor chips (folders → districts …) keep their filing-strip look. */
 .callouts {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 16px 0 0;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -58,11 +193,189 @@
 }
 
 .calloutRead {
-  color: var(--muted);
-  font: 400 italic 14px/1.4 var(--font-newsreader), Georgia, serif;
+  font: 400 13px/1.4 var(--font-body), Georgia, serif;
+  color: var(--ink);
 }
 
-@media (max-width: 640px) {
-  .callouts { gap: 7px; margin-top: 14px; }
-  .callouts li { min-height: 32px; padding: 5px 9px; }
+/* The measured facts: one mono rail, dated, with the guard-test note. */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin: 22px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font: 500 12px/1.6 var(--font-mono), monospace;
+  letter-spacing: .05em;
+  color: var(--ink);
+}
+
+.fact {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.factDot {
+  color: var(--accent);
+}
+
+.factsNote {
+  margin: 6px 0 0;
+  font: 400 12px/1.6 var(--font-body), Georgia, serif;
+  color: var(--muted);
+}
+
+/* The lightbox: a solid ink sheet over everything, the plate centred with
+   its gallery label beneath. Fixed positioning through a portal — page-level
+   reveal transforms can never re-anchor it. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 3vw, 40px);
+  background: rgba(9, 10, 12, .95);
+  animation: plate-fade 180ms ease;
+}
+
+.lightboxFigure {
+  margin: 0;
+  max-width: min(1480px, 94vw, calc((100vh - 200px) * 16 / 9));
+}
+
+.lightboxFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, .28);
+}
+
+.lightboxBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  margin-top: 12px;
+  color: #fff;
+}
+
+.lightboxMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.lightboxMeta .group {
+  border-color: rgba(255, 255, 255, .4);
+  color: #fff;
+}
+
+.lightboxText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lightboxText strong {
+  font: 600 16px/1.35 var(--font-body), Georgia, serif;
+}
+
+.lightboxText span {
+  font: 400 13px/1.5 var(--font-body), Georgia, serif;
+  color: rgba(255, 255, 255, .82);
+}
+
+.lightboxBtn {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  background: rgba(15, 17, 20, .72);
+  color: #fff;
+  font: 400 22px/1 var(--font-mono), monospace;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.lightboxBtn:hover,
+.lightboxBtn:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0a0b0d;
+}
+
+.close {
+  top: 14px;
+  right: 14px;
+}
+
+.prev,
+.next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.prev {
+  left: 14px;
+}
+
+.next {
+  right: 14px;
+}
+
+@keyframes plate-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .galleryHead {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .demoLink {
+    align-self: flex-start;
+  }
+
+  .prev,
+  .next {
+    top: auto;
+    bottom: 18px;
+    transform: none;
+  }
+
+  .prev {
+    left: 14px;
+  }
+
+  .next {
+    right: 14px;
+  }
+
+  .lightbox {
+    place-items: end center;
+    padding-bottom: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .open::after,
+  .zoom,
+  .lightboxBtn {
+    animation: none;
+    transition: none;
+  }
 }
