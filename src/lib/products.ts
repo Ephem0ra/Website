@@ -204,7 +204,7 @@ ephemora-cell --help`,
     license: "Proprietary. Commercial license on request; no public package or public license is provided.",
     access: "private-commercial",
     primarySource: { label: "Founder contact", href: "mailto:ephem0ra@proton.me" },
-    cta: { label: "Discuss an engagement with the founder", href: "mailto:ephem0ra@proton.me" },
+    cta: { label: "Request a Confidential Introduction", href: "mailto:ephem0ra@proton.me" },
     proofBoundary:
       "Private measurements and run records are not published as public evidence. No public benchmark, audit or security guarantee is claimed.",
     featureList: [
