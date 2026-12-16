@@ -121,6 +121,25 @@ export function worldTransitionRecent(): boolean {
   return typeof at === "number" && Date.now() - at < 1600;
 }
 
+/* Ankunfts-Choreografie (Lehre „ankommen statt Vorhang“): der Schalter
+   html[data-arrive] lässt die Helden-Elemente der Zielseite sich DABEI
+   drucken, während das Blatt hebt (Produktseiten: product-pages.module.css).
+   Wird in Layout-Effekten gesetzt — also vor dem ersten Paint der
+   Zielseite — und nach ~1,6 s wieder entfernt. Der harte Seitenaufruf setzt
+   den Schalter nicht: kein Doppel-Intro, kein Flash unformatierter Helden.
+   Reduced Motion: das CSS gated selbst; wir setzen trotzdem nur hier, wo
+   Bewegung ohnehin spielt. */
+let arriveTimer: ReturnType<typeof setTimeout> | null = null;
+export function markArrivalChoreo(): void {
+  const html = document.documentElement;
+  html.setAttribute("data-arrive", "");
+  if (arriveTimer !== null) clearTimeout(arriveTimer);
+  arriveTimer = setTimeout(() => {
+    arriveTimer = null;
+    html.removeAttribute("data-arrive");
+  }, 1600);
+}
+
 /* Navigations-Spur für die Pop-Richtung (Browser zurück/vor). Jeder SPA-Push
    trägt sein Ziel ein; ein Pop, dessen Ziel der linke oder rechte Nachbar des
    Zeigers ist, ist zurück bzw. vorwärts. Reine Heuristik — sie entscheidet
@@ -340,7 +359,9 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   /* Paper folds shut first, then the ink hairline draws, then the destination
-     label and the single wax-red Ø stamp land. ~400 ms, all eased. */
+     label and the single wax-red Ø stamp land. Kurzes Cover (Lehre 1:
+     „ankommen statt Vorhang“ — ~0,3 s statt 0,4 s; die Ankunft ist der
+     interessante Teil, nicht das Zudecken). */
   const animateCover = useCallback((onComplete: () => void) => {
     const { left, right, seam, label, rule, seal } = parts();
     if (!left || !right) {
@@ -354,12 +375,12 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
       .set(label, { opacity: 0, y: 10 })
       .set(rule, { opacity: 0, scaleX: 0, transformOrigin: "left center" })
       .set(seal, { opacity: 0, scale: 0.62, rotation: -22, transformOrigin: "center center" })
-      .to(left, { xPercent: 0, skewX: 0, duration: 0.36, ease: "power3.inOut" }, 0)
-      .to(right, { xPercent: 0, skewX: 0, duration: 0.36, ease: "power3.inOut" }, 0.015)
-      .to(seam, { scaleY: 1, duration: 0.22, ease: "power2.out" }, 0.10)
-      .to(label, { opacity: 1, y: 0, duration: 0.20, ease: "power2.out" }, 0.12)
-      .to(rule, { opacity: 1, scaleX: 1, duration: 0.20, ease: "power2.out" }, 0.16)
-      .to(seal, { opacity: 1, scale: 1, rotation: -8, duration: 0.22, ease: "back.out(1.7)" }, 0.18);
+      .to(left, { xPercent: 0, skewX: 0, duration: 0.24, ease: "power3.inOut" }, 0)
+      .to(right, { xPercent: 0, skewX: 0, duration: 0.24, ease: "power3.inOut" }, 0.015)
+      .to(seam, { scaleY: 1, duration: 0.16, ease: "power2.out" }, 0.06)
+      .to(label, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 0.08)
+      .to(rule, { opacity: 1, scaleX: 1, duration: 0.16, ease: "power2.out" }, 0.10)
+      .to(seal, { opacity: 1, scale: 1, rotation: -8, duration: 0.18, ease: "back.out(1.7)" }, 0.12);
     return tl;
   }, [parts]);
 
@@ -437,11 +458,11 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
     gsap.set(slipRef.current, { opacity: 0, y: 12 });
     pinFoldStates(foldTrRef.current, foldBlRef.current, true);
     const tl = gsap.timeline({ onComplete });
-    tl.to(proxy, { r: R, duration: 0.38, ease: "power2.in", onUpdate: () => setPortalClips(origin.x, origin.y, proxy.r) }, 0)
-      .to(washRef.current, { opacity: 1, duration: 0.16, ease: "power1.out" }, 0)
-      .to(foldTrRef.current, { opacity: 1, x: 0, y: 0, duration: 0.22, ease: "power2.out" }, 0.08)
-      .to(foldBlRef.current, { opacity: 1, x: 0, y: 0, duration: 0.22, ease: "power2.out" }, 0.12)
-      .to(slipRef.current, { opacity: 1, y: 0, duration: 0.20, ease: "power2.out" }, 0.14);
+    tl.to(proxy, { r: R, duration: 0.30, ease: "power2.in", onUpdate: () => setPortalClips(origin.x, origin.y, proxy.r) }, 0)
+      .to(washRef.current, { opacity: 1, duration: 0.12, ease: "power1.out" }, 0)
+      .to(foldTrRef.current, { opacity: 1, x: 0, y: 0, duration: 0.18, ease: "power2.out" }, 0.06)
+      .to(foldBlRef.current, { opacity: 1, x: 0, y: 0, duration: 0.18, ease: "power2.out" }, 0.10)
+      .to(slipRef.current, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 0.10);
     return tl;
   }, []);
 
@@ -457,10 +478,10 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
     gsap.set(slipRef.current, { opacity: 0, y: 12 });
     pinFoldStates(foldTrRef.current, foldBlRef.current, true);
     const tl = gsap.timeline({ onComplete });
-    tl.to(proxy, { r: R, duration: 0.38, ease: "power2.inOut", onUpdate: () => setPortalClips(origin.x, origin.y, proxy.r) }, 0)
-      .to(foldTrRef.current, { opacity: 1, x: 0, y: 0, duration: 0.22, ease: "power2.out" }, 0.10)
-      .to(foldBlRef.current, { opacity: 1, x: 0, y: 0, duration: 0.22, ease: "power2.out" }, 0.14)
-      .to(slipRef.current, { opacity: 1, y: 0, duration: 0.20, ease: "power2.out" }, 0.16);
+    tl.to(proxy, { r: R, duration: 0.30, ease: "power2.inOut", onUpdate: () => setPortalClips(origin.x, origin.y, proxy.r) }, 0)
+      .to(foldTrRef.current, { opacity: 1, x: 0, y: 0, duration: 0.18, ease: "power2.out" }, 0.08)
+      .to(foldBlRef.current, { opacity: 1, x: 0, y: 0, duration: 0.18, ease: "power2.out" }, 0.11)
+      .to(slipRef.current, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 0.12);
     return tl;
   }, []);
 
@@ -576,6 +597,7 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
       beginPortal();
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setWorld(pending.world);
+      markArrivalChoreo();
       setPhase("reveal");
       revealTimeline.current = portalReveal(pending.origin, pending.dir ?? "forward", () => {
         focusPending.current = true;
@@ -584,6 +606,7 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
       return;
     }
     setWorld(pending.world);
+    markArrivalChoreo();
     setPhase("reveal");
     revealTimeline.current = animateReveal(() => {
       focusPending.current = true;
@@ -593,7 +616,10 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
 
   /* Layout effect: run before paint so the destination never flashes bare. */
   useLayoutEffect(() => {
-    if (phase === "cover" && origin.current !== null && pathname !== origin.current) reveal();
+    if (phase === "cover" && origin.current !== null && pathname !== origin.current) {
+      markArrivalChoreo();
+      reveal();
+    }
   }, [pathname, phase, reveal]);
 
   useEffect(() => {
@@ -733,6 +759,8 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
     if (routeSheet) {
       const label = routeSheet.querySelector<HTMLElement>(".world-transition__route-label");
       const rule = routeSheet.querySelector<HTMLElement>(".world-transition__route-rule");
+      const kicker = routeSheet.querySelector<HTMLElement>(".world-transition__route-kicker");
+      const seal = routeSheet.querySelector<HTMLElement>(".world-transition__route-seal");
       if (label) label.textContent = nextWorld;
       routeSheet.style.display = "block";
       routeSheet.style.pointerEvents = "auto";
@@ -750,13 +778,17 @@ export function WorldTransitionProvider({ children }: { children: ReactNode }) {
       });
       gsap.set(label, { opacity: 0, y: 8 });
       gsap.set(rule, { opacity: 0, scaleX: 0, transformOrigin: "left center" });
+      if (kicker) gsap.set(kicker, { opacity: 0, y: 6 });
+      if (seal) gsap.set(seal, { opacity: 0, scale: 0.62, rotation: -22, transformOrigin: "center center" });
       closeTimeline.current = gsap.timeline({
         onComplete: () => requestAnimationFrame(() => requestAnimationFrame(() => router.push(href))),
       });
       closeTimeline.current
-        .to(routeSheet, { yPercent: 0, duration: 0.34, ease: "power3.inOut" }, 0)
-        .to(label, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.10)
-        .to(rule, { opacity: 1, scaleX: 1, duration: 0.20, ease: "power2.out" }, 0.14);
+        .to(routeSheet, { yPercent: 0, duration: 0.24, ease: "power3.inOut" }, 0)
+        .to(kicker ?? [], { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.06)
+        .to(label, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 0.08)
+        .to(rule, { opacity: 1, scaleX: 1, duration: 0.16, ease: "power2.out" }, 0.10)
+        .to(seal ?? [], { opacity: 1, scale: 1, rotation: -8, duration: 0.18, ease: "back.out(1.7)" }, 0.12);
       timers.current.push(setTimeout(() => {
         if (!routeSheet.isConnected) return;
         closeTimeline.current?.kill();
