@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
-import { WorldTransitionProvider, worldTransitionRecent, beginScrollCalmWindow, labelForPath, recordNavPush, markPushScrollPending, consumePushScrollPending, journalScrollNow, resolvePopLanding, hashPopScrollTarget } from "@/components/WorldTransition";
+import { WorldTransitionProvider, worldTransitionRecent, beginScrollCalmWindow, labelForPath, recordNavPush, markPushScrollPending, consumePushScrollPending, journalScrollNow, resolvePopLanding, hashPopScrollTarget, markArrivalChoreo } from "@/components/WorldTransition";
 
 /* Module state survives template remounts (client navigation re-instantiates
    the template but keeps this module alive). It carries the cover→reveal
@@ -129,6 +129,8 @@ export default function Template({ children }: { children: React.ReactNode }) {
       const el = sheet.current;
       const label = el.querySelector<HTMLElement>(".world-transition__route-label");
       const rule = el.querySelector<HTMLElement>(".world-transition__route-rule");
+      const kicker = el.querySelector<HTMLElement>(".world-transition__route-kicker");
+      const seal = el.querySelector<HTMLElement>(".world-transition__route-seal");
       if (label) label.textContent = destinationLabel;
       el.style.display = "block";
       el.style.pointerEvents = "auto";
@@ -146,11 +148,15 @@ export default function Template({ children }: { children: React.ReactNode }) {
       });
       gsap.set(label, { opacity: 0, y: 8 });
       gsap.set(rule, { opacity: 0, scaleX: 0, transformOrigin: "left center" });
+      if (kicker) gsap.set(kicker, { opacity: 0, y: 6 });
+      if (seal) gsap.set(seal, { opacity: 0, scale: 0.62, rotation: -22, transformOrigin: "center center" });
       sheetTimeline = gsap.timeline({ onComplete: () => router.push(target) });
       sheetTimeline
-        .to(el, { yPercent: 0, duration: 0.34, ease: "power3.inOut" }, 0)
-        .to(label, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.10)
-        .to(rule, { opacity: 1, scaleX: 1, duration: 0.20, ease: "power2.out" }, 0.14);
+        .to(el, { yPercent: 0, duration: 0.24, ease: "power3.inOut" }, 0)
+        .to(kicker ?? [], { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.06)
+        .to(label, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 0.08)
+        .to(rule, { opacity: 1, scaleX: 1, duration: 0.16, ease: "power2.out" }, 0.10)
+        .to(seal ?? [], { opacity: 1, scale: 1, rotation: -8, duration: 0.18, ease: "back.out(1.7)" }, 0.12);
 
       window.setTimeout(() => { covering = false; }, 2200);
     };
@@ -284,6 +290,10 @@ export default function Template({ children }: { children: React.ReactNode }) {
     // StrictMode replays the effect; the first page must not steal keyboard focus.
     initialBoot.current ??= isFirstBoot();
     if (!initialBoot.current) {
+      /* Ankunfts-Choreografie (Lehre 1): die Helden-Elemente der Zielseite
+         drucken sich, WÄHREND das Blatt hebt. Vor jedem Reveal gesetzt —
+         das CSS gated Reduced Motion selbst. */
+      markArrivalChoreo();
       /* Scroll-Vertrag der Ankunft — vor jedem Reveal/Skip-Zweig, damit auch
          Welt→Welt (Provider-Overlay aktiv, Sheet-Zweig darunter übersprungen)
          und Reduced-Motion-Landungen ihn bekommen:
@@ -317,6 +327,8 @@ export default function Template({ children }: { children: React.ReactNode }) {
 
     const label = el.querySelector<HTMLElement>(".world-transition__route-label");
     const rule = el.querySelector<HTMLElement>(".world-transition__route-rule");
+    const kicker = el.querySelector<HTMLElement>(".world-transition__route-kicker");
+    const seal = el.querySelector<HTMLElement>(".world-transition__route-seal");
     /* History pops arrive here without a click handler having set a label,
        so always derive it from the route that actually landed. */
     destinationLabel = labelForPath(pathname);
@@ -334,6 +346,8 @@ export default function Template({ children }: { children: React.ReactNode }) {
     });
     gsap.set(label, { opacity: 1, y: 0 });
     gsap.set(rule, { opacity: 1, scaleX: 1 });
+    if (kicker) gsap.set(kicker, { opacity: 1, y: 0 });
+    if (seal) gsap.set(seal, { opacity: 1, scale: 1, rotation: -8 });
 
     sheetTimeline = gsap.timeline({
       onComplete: () => {
@@ -348,13 +362,16 @@ export default function Template({ children }: { children: React.ReactNode }) {
 
     if (direction === "forward") {
       sheetTimeline
-        .to([label, rule].filter(Boolean), { opacity: 0, y: -8, duration: 0.14, ease: "power2.out" }, 0)
+        .to([kicker, label, rule, seal].filter(Boolean), { opacity: 0, y: -8, duration: 0.14, ease: "power2.out" }, 0)
         .to(rule, { scaleX: 0, duration: 0.14, ease: "power2.out" }, 0)
         .to(el, { scaleY: 0, duration: 0.42, ease: "power3.inOut" }, 0.04);
     } else {
+      /* Das Blatt bleibt bis zum Schluss DECKEND und gleitet nur raus —
+         Papier wird nicht transparent (der halbtransparente Grau-Schleier
+         beim alten Lift las die Ankunft wie ein Overlay-Fade lesen). */
       sheetTimeline
-        .to([label, rule].filter(Boolean), { opacity: 0, duration: 0.12, ease: "power2.out" }, 0)
-        .to(el, { yPercent: 102, rotationX: -3, opacity: 0, duration: 0.44, ease: "power3.inOut" }, 0.04);
+        .to([kicker, label, rule, seal].filter(Boolean), { opacity: 0, duration: 0.12, ease: "power2.out" }, 0)
+        .to(el, { yPercent: 102, rotationX: -3, duration: 0.44, ease: "power3.inOut" }, 0.04);
     }
     return () => { sheetTimeline?.kill(); };
   }, [pathname]);
@@ -370,8 +387,10 @@ export default function Template({ children }: { children: React.ReactNode }) {
         className="world-transition__route-sheet"
       >
         <span className="world-transition__route-mark">
+          <span className="world-transition__route-kicker">EPHEMØRA</span>
+          <strong className="world-transition__route-label" />
           <span className="world-transition__route-rule" />
-          <span className="world-transition__route-label" />
+          <span className="world-transition__route-seal" aria-hidden="true">Ø</span>
         </span>
       </div>
     </WorldTransitionProvider>
