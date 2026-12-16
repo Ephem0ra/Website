@@ -17,7 +17,12 @@
   --c-ember: #e8543f;     /* the Ø · pull highlight */
   --c-cobalt: #2f6fed;    /* electric cobalt · the technical accent */
   --c-amber: #f0b45e;     /* light at a folded edge */
-  --c-sage: #5c7a52;
+  --c-sage: #5c7a52;      /* die zweite Tinte · bestätigt/erledigt — 3,6:1 auf dem dunklen
+                             Blatt: nur Akzent, Linien, große Zeichen; nie Fließtext */
+  --c-sage-soft: #b4cdc2; /* Glaucous Green (Wada Nr. 207) — helle Lesestufe für dunkles
+                             Papier (~10:1), wenn erledigt-Momente Text tragen */
+  --c-sage-deep: #1a7444; /* Diamine Green (Wada Nr. 242) — dieselbe Rolle auf hellen
+                             Papierwelten (~4,6:1, AA) */
   --c-slate: #4a6d8c;
   --c-clay: #b5651d;
   /* Dunkel ist die einzige Variante: Body-Grund = Home-Papier, damit
@@ -68,6 +73,8 @@
   --color-cobalt: var(--c-cobalt);
   --color-amber: var(--c-amber);
   --color-sage: var(--c-sage);
+  --color-sage-soft: var(--c-sage-soft);
+  --color-sage-deep: var(--c-sage-deep);
   --color-slate: var(--c-slate);
   --color-clay: var(--c-clay);
   --color-background: var(--background);
@@ -492,6 +499,11 @@ canvas[data-canvas-look]:focus-visible { outline-offset: -4px; }
   --w-ink-dim: rgb(237 229 210 / 0.6);
   --w-wax: #ff796f;
   --w-copper: #b06a3f;
+  /* Dieselbe zweite Tinte wie die Startseite (--hp-ok) — eine Sprache über
+     alle Welten. Heute ohne Einsatz auf Produktseiten; sobald dort ein
+     erledigt-Moment entsteht, erscheint automatisch dasselbe Grün. */
+  --w-ok: #5c7a52;
+  --w-ok-soft: #b4cdc2;
   --w-edge: rgb(237 229 210 / 0.09);
 }
 .world-transition {
