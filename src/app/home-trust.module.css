@@ -18,6 +18,10 @@
   --hp-btn: #ede5d2;
   --hp-btf: #1a1915;
   --hp-err: #d98a75;
+  --hp-ok: #5c7a52;       /* die zweite Tinte · bestätigt/erledigt — 3,6:1 auf dem
+                             Blatt: nur Linien, Zeichen, große Beschriftung */
+  --hp-ok-soft: #b4cdc2;  /* helle Lesestufe (Wada, Glaucous Green) — ~10:1, darf
+                             Fließtext tragen, wenn erledigt-Momente Text brauchen */
   /* Pencil offset shadows live at :root in globals.css (shared vocabulary).
      Order of strength: buttons press hardest, sheets/cards carry the plate
      shadow, small panels stay quiet. */
@@ -1465,12 +1469,30 @@ textarea.input {
 .sentPanel {
   margin-top: 6px;
   border: 1px solid var(--hp-line);
+  /* Die zweite Tinte tritt nur hier auf: eine kräftige Kante markiert das
+     Blatt als „erledigt" — dieselbe Rolle, die das rote Ø für „wichtig"
+     spielt. Textfarben bleiben unangetastet. */
+  border-left: 2px solid var(--hp-ok);
   background: transparent;
   padding: 30px 32px 34px;
   box-shadow: var(--hp-shadow-quiet);
 }
 .sentPanel .subheading {
   margin: 0 0 12px;
+}
+/* Das Häkchen: die zweite Tinte als kurzer, kräftiger Strich — volle Deckung,
+   kein Transparenz-Spiel. Border-Trick statt Font-Glyph, damit es in jeder
+   Fallback-Kette identisch zeichnet. */
+.sentPanel .subheading::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 18px;
+  border-right: 3.5px solid var(--hp-ok);
+  border-bottom: 3.5px solid var(--hp-ok);
+  border-radius: 1px;
+  transform: translateY(-1px) rotate(45deg);
+  margin-right: 12px;
 }
 .sentPanel .subheading:focus {
   outline: none;
