@@ -17,7 +17,7 @@ import styles from "@/components/home/product-pages.module.css";
 import touch from "@/components/product-page-touch.module.css";
 
 type PublicProductId = "skyline" | "cell" | "quburn" | "enterprise" | "compute";
-type Intent = "design" | "technology" | "evaluation" | "pilot" | "strategic" | "community";
+type Intent = "design" | "technology" | "evaluation" | "pilot" | "strategic" | "introduction" | "community";
 
 const stories: Record<PublicProductId, {
   eyebrow: string;
@@ -29,6 +29,16 @@ const stories: Record<PublicProductId, {
   nextTitle: string;
   nextCopy: string;
   evidenceNote?: string;
+  /* Optional index override for the current-stage section (enterprise reads
+     "CURRENT AVAILABILITY" instead of the shared "CURRENT STAGE"). */
+  statusIndex?: string;
+  /* Optional overrides for the closing section when a product needs its own
+     access framing (enterprise: "Private enterprise access"); every product
+     falls back to the shared "Work with us" copy. */
+  buildIndex?: string;
+  buildTitle?: string;
+  buildCopy?: string;
+  buildCta?: string;
   /* Why-now margin note, set in the page's own hand (Caveat). Prose, not a
      citation card: it names this month's events in one breath and ties them
      to the product. Inline links point at the primary statements themselves
@@ -108,26 +118,31 @@ const stories: Record<PublicProductId, {
   enterprise: {
     /* Eyebrow beschreibt die Funktion (Muster wie cell/quburn), nicht den
        Status — die Status-Pill darüber zeigt ihn bereits wortgleich. */
-    eyebrow: "Untrusted code · defined limits",
-    headline: "Explore a controlled code run for your workload.",
-    intro: "Enterprise is a private offer for organizations evaluating how untrusted code can run with defined access and resource limits. Cell, the self-serve tool, puts those limits in your hands per run; Enterprise shapes them into a scoped engagement with a policy-to-proof pipeline and signed evidence records. A non-production evaluation is discussed individually; there is no public package or benchmark.",
-    sectionTitle: "How an evaluation takes shape",
-    sectionLead: "The first step is a conversation about a real workload. Together, we can map the current setup, define an evaluation and decide what it should answer.",
+    eyebrow: "Controlled execution · commercial engagement",
+    headline: "Define how sensitive work runs — and what record it leaves.",
+    intro: "Ephemora Enterprise is a commercial offering for organizations with sensitive workloads: untrusted code and assistant actions that must run inside defined terms. At its core is a policy-to-proof pipeline — guarded execution with explicit limits and signed evidence records your team reviews. Delivery is through individual commercial engagements, each scoped to one workload and its environment.",
+    sectionTitle: "A private enterprise engagement",
+    sectionLead: "Each engagement moves through four steps, from a first conversation to a decision both sides can act on. The process can end after any of them.",
     sections: [
-      { title: "Start with one workload", copy: "Bring a concrete task your team wants to evaluate. We can first clarify what the code does, what access it needs and which constraints would matter in a controlled run." },
-      { title: "Map today's setup", copy: "Walk through where the task runs now and what it depends on. That conversation identifies integration questions to answer before anyone proposes a scope." },
-      { title: "Agree an evaluation", copy: "If there is a useful next step, define what will be examined in a non-production setting, which questions matter and how the team will review the result. Any evaluation is planned by arrangement." },
-      { title: "Review what it answers", copy: "A focused evaluation should help both sides decide whether the approach fits the workload and what remains unresolved. It is not a benchmark, production-readiness statement or promise of a particular outcome." },
+      { title: "Initial Discussion", copy: "The first conversation establishes the organization’s requirements, objectives and areas of interest. One workload your team already runs anchors it: what the work does, what it needs and which questions a controlled run should answer. Nothing is committed at this stage." },
+      { title: "Private Assessment", copy: "Both sides assess whether the offering is appropriate for the intended environment: where the work runs today, what it depends on and which integration questions a controlled run would raise. If the fit is not there, this is the step where the process ends." },
+      { title: "Defined Engagement", copy: "If the assessment is positive, the engagement is written down: commercial scope, applicable conditions and the evaluation framework. Permissions, limits and the records your team will review are agreed before any run takes place." },
+      { title: "Confidential Review", copy: "After an evaluation, both sides discuss the outcome and possible next steps under confidentiality. The next step — a broader engagement, a further evaluation or none at all — is decided on what the records support." },
     ],
-    nextTitle: "Evaluation by arrangement.",
-    nextCopy: "There is no public package or benchmark. Productive use requires a separate commercial license, and pilot terms are still being prepared.",
+    nextTitle: "Private evaluation by arrangement.",
+    nextCopy: "Ephemora Enterprise is currently available for individually arranged, non-production evaluations. There is no public package, no self-service access and no public benchmark release. Technical information, product access and commercial deployment sit under the confidentiality and licensing arrangements of each engagement, and review by the organization’s own evaluators is arranged within the engagement. Production use requires a separate commercial agreement and a technical review.",
+    statusIndex: "CURRENT AVAILABILITY",
     whyNow: (
       <>
         Since September 2026, the <a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act" target="_blank" rel="noopener noreferrer">Cyber Resilience Act</a> requires manufacturers to report an actively exploited vulnerability within 24 hours, and its main obligations apply from December 2027. The teams that will meet that date calmly are the ones that can already show what their software did, under which code, within which limits. Enterprise is built to make that demonstration the default. It runs untrusted code under controlled limits and keeps a record a reviewer or a regulator can read.
       </>
     ),
-    intent: "evaluation",
-    primary: { label: "Discuss an Enterprise evaluation", href: "/?product=enterprise&intent=evaluation#contact" },
+    intent: "introduction",
+    primary: { label: "Request a Confidential Introduction", href: "/?product=enterprise&intent=introduction#contact" },
+    buildIndex: "PRIVATE ENTERPRISE ACCESS",
+    buildTitle: "Start a confidential conversation.",
+    buildCopy: "Organizations interested in evaluating Ephemora Enterprise can request a private introduction. Every inquiry is handled individually, starting with a conversation about the workload in question.",
+    buildCta: "Request a Confidential Introduction",
   },
   compute: {
     eyebrow: "Describe a job · plan the run",
@@ -254,7 +269,7 @@ export function ProductPageExperience({ id }: { id: PublicProductId }) {
 
         <section className={styles.statusSection} aria-labelledby="status-heading">
           <div className={styles.statusLabel}>
-            <p className={styles.sectionIndex}>CURRENT STAGE</p>
+            <p className={styles.sectionIndex}>{story.statusIndex ?? "CURRENT STAGE"}</p>
             <h2 id="status-heading">{story.nextTitle}</h2>
             <p>{story.nextCopy}</p>
             {story.whyNow && <p className={styles.whyNow}>{story.whyNow}</p>}
@@ -283,13 +298,13 @@ export function ProductPageExperience({ id }: { id: PublicProductId }) {
 
         <section id="build" className={styles.buildSection} aria-labelledby="build-heading">
           <div className={styles.buildIntro}>
-            <p className={styles.sectionIndex}>WORK WITH US</p>
-            <h2 id="build-heading">Build with EPHEMØRA.</h2>
-            <p>One conversation is enough. We’ll include {product.name} in the inquiry so you don’t have to start from scratch.</p>
+            <p className={styles.sectionIndex}>{story.buildIndex ?? "WORK WITH US"}</p>
+            <h2 id="build-heading">{story.buildTitle ?? "Build with EPHEMØRA."}</h2>
+            <p>{story.buildCopy ?? `One conversation is enough. We’ll include ${product.name} in the inquiry so you don’t have to start from scratch.`}</p>
           </div>
           <div className={styles.closingRow}>
             <Link className={styles.primaryButton} href={contactHref(id, story.intent)}>
-              Start the conversation <span aria-hidden="true">↗</span>
+              {story.buildCta ?? "Start the conversation"} <span aria-hidden="true">↗</span>
             </Link>
             <Link className={styles.nextProduct} href={`/world/${nextProductId[id]}`}>
               <span>Next product</span>

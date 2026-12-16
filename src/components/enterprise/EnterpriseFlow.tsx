@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import Link from "next/link";
 import styles from "./enterprise-flow.module.css";
 
@@ -6,40 +5,35 @@ import styles from "./enterprise-flow.module.css";
    ProductPageExperience between the scroll story and the current-stage
    section. Two jobs, both conceptual on purpose:
 
-   1. The engagement's architecture as one chain — Customer Workload →
-      Defined Access → Execution Boundary → Run Record → Review — five nodes,
-      one short sentence each. It states how the pieces fit; it claims no
-      product screenshot.
+   1. Enterprise applications — four settings where the engagement's one
+      capability set (policy-to-proof pipeline, guarded execution, signed
+      evidence records) is usually the deciding requirement. It states where
+      the offering applies; it claims no product screenshot.
    2. The compact, truthful difference to Cell, the self-serve tool. Every
       line stays inside the approved product truth (src/lib/products.ts,
       ids "cell" and "enterprise"): no benchmark, audit or security
       guarantee is claimed for either side. */
 
-const flowNodes = [
+const applications = [
   {
     step: "01",
-    title: "Customer Workload",
-    copy: "One concrete task your team already runs is where the engagement starts.",
+    title: "Sensitive Digital Operations",
+    copy: "Workloads whose terms of execution — access, resources, duration — must be fixed before the run and documented for review afterwards.",
   },
   {
     step: "02",
-    title: "Defined Access",
-    copy: "What the work may reach is agreed and written down before a run.",
+    title: "AI Infrastructure",
+    copy: "For teams evaluating how AI-generated or third-party code can run under agreed terms, and what evidence those runs should leave. The policy-to-proof pipeline is built for exactly this kind of untrusted work.",
   },
   {
     step: "03",
-    title: "Execution Boundary",
-    copy: "The workload runs guarded, inside those explicit limits.",
+    title: "Security and Governance",
+    copy: "For organizations whose governance asks what may run, inside which limits, and who reviews the record afterwards. The engagement answers with written boundaries and checkable records.",
   },
   {
     step: "04",
-    title: "Run Record",
-    copy: "Each run leaves a signed, checkable evidence record.",
-  },
-  {
-    step: "05",
-    title: "Review",
-    copy: "Your team reads the record and weighs what the run showed.",
+    title: "Guarded Execution Environments",
+    copy: "For organizations assessing whether untrusted work can run inside a boundary that is agreed before the run and documented after it. The boundary is explicit per engagement, and the record shows what actually ran.",
   },
 ];
 
@@ -68,54 +62,38 @@ const comparison = [
   },
 ];
 
-function FlowArrow() {
-  return (
-    <span aria-hidden="true" className={styles.flowArrow}>
-      {/* Hand-led line with a slight bow — pencil, not CAD. Pure inline SVG:
-          no external request, no script. */}
-      <svg viewBox="0 0 44 12" focusable="false">
-        <path d="M1 6.6 C 12 4.6, 30 7.4, 41 6.1 M41 6.1 l-6.6 -4.1 M41 6.1 l-6.4 4.3" />
-      </svg>
-    </span>
-  );
-}
-
 export default function EnterpriseFlow() {
   return (
     <>
       <section className={styles.flowSection} aria-labelledby="enterprise-flow-heading">
         <div className={styles.sectionHead}>
-          <p className={styles.kicker}>How the pieces fit</p>
-          <h2 id="enterprise-flow-heading" className={styles.sectionTitle}>From workload to review, in one line.</h2>
+          <p className={styles.kicker}>Enterprise applications</p>
+          <h2 id="enterprise-flow-heading" className={styles.sectionTitle}>Designed for demanding environments.</h2>
           <p className={styles.sectionLead}>
-            A conceptual reading of the engagement, not a product screenshot: untrusted work passes from an
-            agreed policy to a record your team can check.
+            One capability set carries every application: a policy-to-proof pipeline for untrusted work, guarded
+            execution with explicit limits, and signed, checkable evidence records. Four settings where that is
+            usually the deciding requirement.
           </p>
         </div>
-        <figure className={styles.flowFigure}>
-          <div className={styles.flowChain}>
-            {flowNodes.map((node, index) => (
-              <Fragment key={node.step}>
-                <article className={styles.flowNode}>
-                  <span className={styles.nodeStep}>{node.step}</span>
-                  <h3 className={styles.nodeTitle}>{node.title}</h3>
-                  <p className={styles.nodeCopy}>{node.copy}</p>
-                </article>
-                {index < flowNodes.length - 1 && <FlowArrow />}
-              </Fragment>
-            ))}
-          </div>
-          <figcaption className={styles.flowCaption}>Conceptual diagram of the engagement’s shape — not a product screenshot.</figcaption>
-        </figure>
+        <div className={styles.appGrid}>
+          {applications.map((card) => (
+            <article key={card.step} className={styles.appCard}>
+              <span className={styles.appStep}>{card.step}</span>
+              <h3 className={styles.appTitle}>{card.title}</h3>
+              <p className={styles.appCopy}>{card.copy}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className={styles.compareSection} aria-labelledby="enterprise-beyond-heading">
         <div className={styles.sectionHead}>
           <p className={styles.kicker}>Beyond the self-serve tool</p>
-          <h2 id="enterprise-beyond-heading" className={styles.sectionTitle}>What the engagement adds over Cell.</h2>
+          <h2 id="enterprise-beyond-heading" className={styles.sectionTitle}>A proprietary enterprise offering.</h2>
           <p className={styles.sectionLead}>
-            Cell is the tool teams install themselves. Enterprise is the scoped engagement built around one
-            workload. The compact difference:
+            Ephemora Enterprise is a privately developed commercial technology offering. It is distinct from
+            Ephemora Cell and not distributed as a public self-service product: Cell installs from a package,
+            Enterprise starts from an agreement. Access follows individual commercial arrangements.
           </p>
         </div>
         <div className={styles.compareGrid}>
