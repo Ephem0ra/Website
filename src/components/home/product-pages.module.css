@@ -349,7 +349,10 @@
 .skyline { --accent: #9ab5b4; --accent-soft: rgb(154 181 180 / .15); --accent-ink: #c1d3d0; }
 .cell { --accent: #ff796f; --accent-soft: rgb(255 121 111 / .12); --accent-ink: #ffaaa1; }
 .quburn { --accent: #bdc69b; --accent-soft: rgb(189 198 155 / .13); --accent-ink: #d3dbb7; }
-.enterprise { --accent: #c8bda7; --accent-soft: rgb(200 189 167 / .12); --accent-ink: #ddd2bc; }
+/* Enterprise kehrt zu seiner Slate-Stimme zurück (das helle Schema hatte
+   einst #315f7b/#20475f) — jetzt schema-richtig aus Wada Nr. 237: Salvia
+   Blue als Kante, das hellere Light Glaucous Blue als Text (9:1 auf dem Blatt). */
+.enterprise { --accent: #97acc8; --accent-soft: rgb(151 172 200 / .12); --accent-ink: #a5c8d1; }
 .compute { --accent: #d39a67; --accent-soft: rgb(211 154 103 / .14); --accent-ink: #e4b98f; }
 
 /* Three roles, one job each: Caveat is the hand that drew the page, Newsreader
