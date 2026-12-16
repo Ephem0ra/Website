@@ -22,6 +22,10 @@
                              Blatt: nur Linien, Zeichen, große Beschriftung */
   --hp-ok-soft: #b4cdc2;  /* helle Lesestufe (Wada, Glaucous Green) — ~10:1, darf
                              Fließtext tragen, wenn erledigt-Momente Text brauchen */
+  --hp-amber: #f0b45e;    /* Licht an der gefalteten Kante — beim Hover wandert es
+                             als feine Kante in die Bleistift-Schatten-Vokabel */
+  --hp-slate: #97acc8;    /* Salvia Blue (Wada Nr. 237) — Struktur-Stimme der
+                             How-Sektion; #4a6d8c wäre auf dem Blatt zu dunkel (3,2:1) */
   /* Pencil offset shadows live at :root in globals.css (shared vocabulary).
      Order of strength: buttons press hardest, sheets/cards carry the plate
      shadow, small panels stay quiet. */
@@ -910,7 +914,10 @@
 .pipelineStepNum {
   font: 500 12px var(--font-inter), sans-serif;
   letter-spacing: 0.2em;
-  color: var(--hp-cu);
+  /* Die Slate-Stimme (Wada Nr. 237): die Schrittzahlen tragen die Struktur,
+     während Wachs und Kupfer außen vor bleiben — Rot+Braun+Slate-Blau als
+     Wadas Paarung. */
+  color: var(--hp-slate);
   margin: 0 0 8px;
 }
 .pipelineStep h3 {
@@ -1061,6 +1068,7 @@
   min-height: 46px;
   border-color: var(--hp-pen);
   box-shadow: var(--hp-shadow-btn);
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 .site button.btn {
   background: transparent;
@@ -1069,6 +1077,10 @@
 .site button.btn:hover {
   background: rgb(74 69 59 / 0.08);
   color: var(--hp-ink);
+  /* Das Amber-Licht: dieselbe Schatten-Vokabel, nur wärmer — die Oberkante
+     fängt beim Darüberfahren Licht, die Quelle sitzt oben links. */
+  box-shadow: var(--hp-shadow-btn),
+    inset 1px 1px 0 0 color-mix(in srgb, var(--hp-amber) 45%, transparent);
 }
 /* Primary carries the fill: an ink block on paper, pencil shadow kept from
    .btn. Declared AFTER the generic hover so it wins the equal-specificity
@@ -1083,6 +1095,8 @@
   background: color-mix(in srgb, var(--hp-btn) 86%, var(--hp-ink));
   border-color: color-mix(in srgb, var(--hp-btn) 86%, var(--hp-ink));
   color: var(--hp-btf);
+  box-shadow: var(--hp-shadow-btn),
+    inset 1px 1px 0 0 color-mix(in srgb, var(--hp-amber) 55%, transparent);
 }
 .grid2 {
   gap: 20px;
@@ -1353,10 +1367,12 @@
   background: transparent;
   cursor: pointer;
   box-shadow: var(--hp-shadow-plate);
-  transition: background 200ms cubic-bezier(0.2, 0.72, 0.2, 1), border-color 200ms cubic-bezier(0.2, 0.72, 0.2, 1);
+  transition: background 200ms cubic-bezier(0.2, 0.72, 0.2, 1), border-color 200ms cubic-bezier(0.2, 0.72, 0.2, 1), box-shadow 200ms cubic-bezier(0.2, 0.72, 0.2, 1);
 }
 .inquiryCard:hover {
   background: rgb(74 69 59 / 0.06);
+  box-shadow: var(--hp-shadow-plate),
+    inset 1px 1px 0 0 color-mix(in srgb, var(--hp-amber) 40%, transparent);
 }
 .inquiryCard:has(.inquiryRadio:focus-visible) {
   outline: 2px solid var(--hp-mark);
